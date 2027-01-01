@@ -1,4 +1,4 @@
-# Zweite Ergänzung zu Runde 41 (G363 bis G373)
+# Zweite Ergänzung zu Runde 41 (G363 bis G374)
 
 Status: Nachauftrag, freigegeben von Spock am 01.01.2027, nach einem Gespräch mit Grinsel. **Gebaut wird erst, wenn Grinsel es wieder freischaltet**, er teilt sein Kontingent gerade ein.
 
@@ -11,7 +11,7 @@ Grinsel hat 2.9.0 ausprobiert. Die Vorschau gefällt beiden sehr, sie soll mehr 
 | Block | Was | Nummern |
 |---|---|---|
 | 1 | Fehler und Kleines | G343 bis G350, G359, G363, G364, G365, G369, G370, G371 |
-| 2 | Spieler und Tester | G360, G361, G362, G351, G352 |
+| 2 | Spieler und Tester | G374, G360, G361, G362, G351, G352 |
 | 3 | Ereignisketten in der Vorschau | G366, G372 |
 | 4 | Verstehen und Anleitungen | G353, G355, G356, G357, G358 |
 | 5 | Auswertung der Logs im Werkzeug | G354 mit der Ergänzung unten |
@@ -203,6 +203,32 @@ Jede Technologie für sich sieht richtig aus. Man findet so etwas nur, wenn man 
 
 Diese Prüfung braucht den gezeichneten Baum nicht. Sie darf deshalb **vor G367** kommen, denn sie findet sofort echte Fehler.
 
+### G374: Ungeprüftes von der KI ist im Bericht gekennzeichnet
+
+Rückmeldung an Spock: Wer „Experte“ einschaltet, ohne sich auszukennen, könnte die Entwickler mit Berichten überschütten, in denen nur steht, was eine KI behauptet. KI ist ein Werkzeug. Wer meldet, soll selbst nachgesehen haben oder ehrlich dazuschreiben, dass er es nicht hat.
+
+**Was es schon gibt:** `proof.py` sperrt Unbestätigtes aus M.I.D.A.S., und der Bericht beginnt dann mit „Unconfirmed suspicion: …“. `casereport.guessed` setzt vor die Ursache „Assumption by an AI, not verified:“.
+
+**Die Lücke, am Code von 2.9.0 gesehen:** `guessed` verlangt das Ergebnis „unklar“. Hat Claude oder eine andere KI allein untersucht und niemand gegengeprüft, steht dort aber `cases.SOLO`. Dann geht die Ursache **ohne Hinweis** hinaus. Bitte auch ansehen: eingefügte Antworten und Text, den jemand nur leicht umgeschrieben hat.
+
+**Was die Webseite ab 1.22 kann** (Spock lädt sie gerade hoch): Sie fragt in „New report“ mit „Found by“, wie der Fehler gefunden wurde. Aus der Antwort oder aus den beiden Sätzen oben macht sie das Label `ai: unchecked` oder `ai: cause`. Das Team nimmt es mit `AI: checked` in einem Kommentar weg.
+
+Gewünscht im Werkzeug:
+
+- **Eine Frage vor dem Melden**, im Schritt „Bericht“ und auch für Anfänger: „Wie hast du den Fehler gefunden?“ Ohne Antwort geht nichts hinaus, vorausgewählt ist nichts. Die Antwort gehört zum Fall und wird nur einmal gefragt.
+- **Sie geht mit**, als Feld `### Found by` mit genau einem dieser drei Texte, sonst erkennt die Webseite sie nicht:
+  - `I saw it in the game`
+  - `I found it in the files or in a log`
+  - `An AI or a tool told me. I have not checked it`
+- **In Discord** steht beim dritten Fall oben eine Zeile dazu.
+- **Der Hinweis vor der Ursache** kommt bei jeder Ursache von einer KI, die kein Mensch geprüft hat, auch bei `SOLO`. Eine Gegenprüfung durch eine zweite KI ist gut, ersetzt den Menschen aber nicht: Dann „Assumption by an AI, checked by a second AI, not by a person:“. Achtung, die Webseite erkennt bisher nur den Anfang „Assumption by an AI, not verified“. Die neue Form lernt sie, sobald das gebaut ist, darum kümmert sich Claude für Spock.
+- **Neben der Ursache ein Haken** „Ich habe das selbst geprüft“. Dann fällt der Hinweis weg. Ist die Antwort „Eine KI oder ein Werkzeug sagt das“, passt der Haken nicht dazu, dann kurz nachfragen.
+- **Beim ersten Wechsel zu „Experte“** einmal ein kurzer Kasten: „KI ist ein Werkzeug und liegt oft falsch. Sieh im Spiel nach, bevor du meldest. Ungeprüftes wird im Bericht gekennzeichnet.“
+- **In „Aufgaben“ und „Meldungen“** ist das Label zu sehen und zu filtern. Entwickler nehmen es mit einem Klick weg, das schreibt `AI: checked` als Kommentar.
+- Fälle, die schon gemeldet sind, bleiben, wie sie sind. Es wird niemand gesperrt und nichts versteckt.
+- Tests: jede Herkunft der Ursache (lokal, Claude allein, gegengeprüft, eingefügt, selbst geschrieben) mit dem richtigen Hinweis, und die drei Texte Zeichen für Zeichen.
+- Anleitungen in allen Sprachen gleich mit, dort mit dem Satz, dass KI ein Werkzeug ist und kein Beweis.
+
 ### Noch ein Blick: Speicher
 
 Nach dem ersten Suchen in „Texte & Vorschau“ stieg der Speicher bei Grinsel von 96 auf 755 MB. Bitte prüfen, ob er nach einer Weile wieder frei wird, so wie beim Index der Fehlersuche. Gehört zu G345.
@@ -211,4 +237,4 @@ Nach dem ersten Suchen in „Texte & Vorschau“ stieg der Speicher bei Grinsel 
 
 Für alles gilt wie immer: nur lesen in Mod, Spiel und Spielständen, nur die Standardbibliothek, Tests dazu, Anleitungen gleich mit, und was nicht sicher ist, steht als Vermutung da.
 
-Nächste freie Nummer: G374.
+Nächste freie Nummer: G375.
