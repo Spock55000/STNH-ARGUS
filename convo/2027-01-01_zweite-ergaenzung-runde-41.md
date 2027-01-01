@@ -1,4 +1,4 @@
-# Zweite Ergänzung zu Runde 41 (G363 bis G375)
+# Zweite Ergänzung zu Runde 41 (G363 bis G378)
 
 Status: Nachauftrag, freigegeben von Spock am 01.01.2027, nach einem Gespräch mit Grinsel. **Gebaut wird erst, wenn Grinsel es wieder freischaltet**, er teilt sein Kontingent gerade ein.
 
@@ -10,7 +10,7 @@ Grinsel hat 2.9.0 ausprobiert. Die Vorschau gefällt beiden sehr, sie soll mehr 
 
 | Block | Was | Nummern |
 |---|---|---|
-| 1 | Fehler und Kleines | G343 bis G350, G359, G363, G364, G365, G369, G370, G371 |
+| 1 | Fehler und Kleines | G343 bis G350, G359, G363, G364, G365, G369, G370, G371, **G376, G377, G378** |
 | 2 | Spieler und Tester | G374, G360, G361, G362, G351, G352 |
 | 2b | „▶ Im Spiel testen“, zuerst nur der Versuch | G375 |
 | 3 | Ereignisketten in der Vorschau | G366, G372 |
@@ -286,12 +286,55 @@ Klappt das nicht zuverlässig, **hier aufhören** und das Ergebnis aufschreiben.
 
 **Anleitungen** in allen Sprachen. Überall, wo steht, dass das Werkzeug am Spiel nichts ändert, muss diese eine Ausnahme ehrlich dabeistehen.
 
+### G376: Der Ergebnis-Kasten verdeckt die ganze KI-Analyse
+
+Gefunden von Spock am 01.01.2027 in 2.9.0, hoher Bildschirm mit großer Vergrößerung. Ein Fall mit sechs Punkten: Der gelbe Kasten füllt das ganze Feld „KI-Analyse“. Punkt 5 und 6 sind abgeschnitten, und vom Text der Analyse (9.659 Zeichen, sie ist da) ist **keine Zeile zu sehen**. Nichts verrät, dass darunter noch etwas steht.
+
+Ursache am Code: `glance.Box` wird über das Textfeld gepackt und hat keine Höchsthöhe. Je Punkt kommt eine Zeile dazu (`for n, x in enumerate(d.get("points") …)`), mit Umbruch sind es zwei. Was nicht passt, schneidet `pack` weg.
+
+- Der Kasten nimmt höchstens etwa 40 % der Höhe. Darunter sind immer mehrere Zeilen der Analyse zu sehen.
+- Was mehr ist, lässt sich im Kasten scrollen, oder besser: Die drei Antworten bleiben stehen, und die Punkte stehen zusammengeklappt darunter: „▸ 6 Punkte: 6 noch zu klären“. Bei gemischtem Ergebnis zählt die Zeile jede Stufe.
+- Ein Klick auf einen Punkt springt zu seiner Stelle in der Analyse, wenn es sie gibt.
+- Dass ein Klick auf die farbige Zeile den Kasten einklappt, ist kaum zu erkennen. Rechts in die Zeile ein Wort dazu: „einklappen“ und „ausklappen“. Die Wahl bleibt, auch beim nächsten Fall.
+- Auch prüfen: kleines Fenster, großes Fenster („⤢ Großes Fenster“), Vergrößerung 100 %, 150 % und 250 %, 12 Punkte. Als Test: Das Textfeld hat danach immer eine Mindesthöhe.
+
+### G377: Gleiche Fehler aus dem Log werden zu einzelnen Punkten, und „(+5)“ auch
+
+Derselbe Fall, angelegt nach dem Spielen aus dem `error.log`. Es waren **zehn** Meldungen, die sich nur in der Schiffsgröße unterscheiden: `Name list [LITHOID2] failed to generate a ship class name for ship size […]`. Daraus wurden sechs Schritte:
+
+- Fünf einzelne, obwohl alle dieselbe Ursache haben. Die lokale KI hat fünfmal fast dasselbe untersucht.
+- Der sechste heißt wörtlich **„… (+5)“**. `aftergame.draft` schreibt nur fünf Meldungen aus (`FEW`) und hängt diese Zeile an, `stages.points` hält sie für einen Punkt. `logpage` macht es genauso. Die übrigen fünf Schiffsgrößen stehen nicht in der Beschreibung.
+- Zusammen 722 Sekunden und 626.074 Token.
+
+Gewünscht:
+
+- **Gleichartige Meldungen sind eine Zeile**, mit allen Werten dahinter: „`Name list [LITHOID2] failed to generate a ship class name for ship size […]`, 10 ×: saber, sovereign, steamrunner, …“. Die „Bedeutung“ steht dann einmal da und nicht fünfmal. Die Gruppen gibt es in der Auswertung der Logs schon.
+- **Nichts fehlt mehr still.** Ist die Liste wirklich lang, bekommt die KI sie trotzdem vollständig.
+- **Eine Zeile „… (+5)“ ist nie ein Punkt**, auch nicht in Fällen von früher.
+- Im Fenster „In mehreren Schritten analysieren“: Sind sich Punkte sehr ähnlich, schlägt es vor: „Diese 5 Punkte sehen gleich aus. Zusammen untersuchen?“ Vorausgewählt ist Ja.
+- Kommen nach dem Spielen verschiedene Arten von Fehlern zusammen, bleiben es verschiedene Punkte.
+- Im selben Log stand dieselbe Meldung auch für `AVI3`. Gleiche Meldung, andere Namensliste: beides in einem Fall anbieten, denn die Ursache ist wahrscheinlich dieselbe.
+
+### G378: Drei Programmfehler beim Öffnen von „In mehreren Schritten analysieren“, und ein falscher Rat
+
+**1. `TypeError: 'dict' object is not callable`**, dreimal in derselben Sekunde (`zoom.clamp`, `places.fit`, `places.settled`). `stages.Window` legt den Stand in `self.state` ab und überdeckt damit `state()` des Fensters. Folge: Größe und Platz des Fensters werden weder begrenzt noch gemerkt. Die Analyse lief danach normal.
+
+- Umbenennen, zum Beispiel in `self.plan`.
+- Dasselbe Muster gibt es in `settings.Settings` (`self.keys`) und `merge.Window` (`self.group`). Ein Fehler ist daraus noch nicht bekannt, bitte gleich mit umbenennen.
+- Ein Test, der alle Fensterklassen durchgeht: Kein Attribut darf eine Methode von `tk.Toplevel` überdecken. Eigene Methoden wie `destroy`, die das mit Absicht tun, stehen auf einer kurzen Liste.
+
+**2. „Der Fall ist schon gemeldet“ bei einem Entwurf.** Der Fall hatte den Status „Entwurf“ und keinen Link. Ursache: `gui._show_fields` zeigt den Kasten, **bevor** `report_page.load_status` den Status des neuen Falls lädt. Der Kasten sieht deshalb noch den vorigen Fall, und der war gemeldet. Umgekehrt ist es schlimmer: Ein gemeldeter Fall kann so den Rat „melden“ bekommen.
+
+- Erst den Status laden, dann den Kasten zeigen.
+- Test: einen gemeldeten Fall öffnen, dann einen Entwurf, dann wieder den gemeldeten. Der Rat muss jedes Mal passen.
+- Bitte nachsehen, ob in `_show_fields` noch etwas anderes den vorigen Fall liest.
+
 ### Noch ein Blick: Speicher
 
-Nach dem ersten Suchen in „Texte & Vorschau“ stieg der Speicher bei Grinsel von 96 auf 755 MB. Bitte prüfen, ob er nach einer Weile wieder frei wird, so wie beim Index der Fehlersuche. Gehört zu G345.
+Nach dem ersten Suchen in „Texte & Vorschau“ stieg der Speicher bei Grinsel von 96 auf 755 MB. Bitte prüfen, ob er nach einer Weile wieder frei wird, so wie beim Index der Fehlersuche. Gehört zu G345. Bei Spock waren es am 01.01.2027 mit 2.9.0 nach einer Viertelstunde 981 MB.
 
 ---
 
 Für alles gilt wie immer: nur lesen in Mod, Spiel und Spielständen (einzige Ausnahme: G375), nur die Standardbibliothek, Tests dazu, Anleitungen gleich mit, und was nicht sicher ist, steht als Vermutung da.
 
-Nächste freie Nummer: G376.
+Nächste freie Nummer: G379.
