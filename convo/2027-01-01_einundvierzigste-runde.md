@@ -16,6 +16,8 @@ Status: Auftrag, freigegeben von Spock am 01.01.2027.
 
 ### G343: „Nach dem Spielen“ verliert Meldungen
 
+**baut Claude für Spock** (02.01.2027). Bitte hier nicht bauen.
+
 Spock hat zehn Meldungen zu `LITHOID2` markiert (im Protokoll: „10 markiert“) und auf „→ Entwurf anlegen“ geklickt. Erwartet hat er mehrere Fälle, bekommen hat er einen.
 
 - **Am Code gesehen:** `aftergame.draft` nennt nur die ersten `FEW` Meldungen im Text und schreibt „… (+5)“. Die Kennungen sind alle da, die fünf anderen Schiffsgrößen stehen aber nirgends lesbar. Ein Entwickler bräuchte sie.
@@ -25,6 +27,8 @@ Spock hat zehn Meldungen zu `LITHOID2` markiert (im Protokoll: „10 markiert“
 - **Bitte nachsehen:** In diesem Fall steht oben die Mod-Version `b834c4ad`, im Bericht aber `1a1a2984`. Vermutung: Die Beta wurde aktualisiert, während A.R.G.U.S. lief, und `app.version` blieb auf dem Stand vom Start. Dann wäre auch die Version bei `keep_logs` falsch. Gelten muss die Fassung, mit der gespielt wurde.
 
 ### G344: Rot und alte Namen
+
+**baut Claude für Spock** (02.01.2027). Bitte hier nicht bauen.
 
 - **„Mod-Versionen“:** Die Zeile „1 zuerst“ ist noch dunkelrot hinterlegt. Das ist kein Fehler, also bitte eine andere Farbe, die auch für Farbenblinde zu unterscheiden ist.
 - **„Abbrechen“ im Kopf:** Um die runden Ecken ist ein dunkles Viereck zu sehen, weil dahinter der Verlauf des Kopfs liegt. Der Knopf selbst bleibt weinrot.
@@ -42,6 +46,8 @@ Aus Spocks Protokoll: Die Einstellungen brauchen vom Klick bis „offen“ rund 
 - Die gute Nachricht: In 75 Minuten gab es beim Wechsel der Seiten nur zwei Zeilen über 150 ms (Bericht 200, Start 224).
 
 ### G346: Debug-Verlauf wieder unten
+
+**baut Claude für Spock** (02.01.2027). Bitte hier nicht bauen.
 
 Er ist nur noch über die Suche und „Problem melden“ zu erreichen. Spock möchte ihn wieder unten in der Leiste haben, ein Symbol genügt. „Protokoll“ daneben ebenfalls als Symbol, beide mit Hinweis.
 
