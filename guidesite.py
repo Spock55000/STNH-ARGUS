@@ -30,6 +30,7 @@ LEVELS = {"anfaenger": "Anfänger", "fortgeschritten": "Fortgeschritten", "exper
 BUILT_ON = {"experte": "fortgeschritten"}         # diese Anleitung ergänzt nur die andere, deren Kapitel stehen darum mit im Inhaltsverzeichnis
 LANGUAGES = {"de": "Deutsch", "en": "English", "fr": "Français", "fi": "Suomi", "es": "Español", "it": "Italiano", "pt": "Português (Brasil)", "pl": "Polski", "ru": "Русский", "cy": "Cymraeg"}      # Reihenfolge der Auswahl. Klingonisch hat keine eigene Anleitung
 HOME, REPORTS = ourrepo.HOME, ourrepo.PAGES + "/stnh-reports/"
+GET = HOME + "/releases/latest"                   # zeigt immer auf die neueste Veröffentlichung, muss darum nie angepasst werden
 POLICY = "default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'"
 AI_MADE = "Mit KI übersetzt, nicht von Muttersprachlern geprüft."
 
@@ -244,6 +245,8 @@ class Site:
         if g.lang != "de":
             url = f"{HOME}/issues/new?" + urllib.parse.urlencode({"title": f"[Translation] {lang}: {LEVELS[level]}"}, quote_via=urllib.parse.quote)
             notes += f'<p class="note">{self.button(AI_MADE, lang)} <a href="{html.escape(url, quote=True)}" rel="noopener">{self.button("✏ Falschen Text melden …", lang)}</a></p>'
+        # Oben auf jeder Seite ein Knopf, für Anfänger dazu groß mit einem Satz, was danach zu tun ist
+        big = f'<p class="get"><a href="{GET}" rel="noopener">⬇ {say("get")}</a><span>{say("gethint")}</span></p>\n' if level == "anfaenger" else ""
         current = ' aria-current="page"'
         return f"""<!DOCTYPE html>
 <html lang="{lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="{POLICY}">
@@ -253,12 +256,13 @@ class Site:
 <body data-lang="{lang}" data-level="{level}" data-heads="{html.escape(where, quote=True)}" data-light="{say("light")}" data-dark="{say("dark")}" data-none="{say("none")}">
 <a class="skip" href="#text">{say("skip")}</a>
 <header class="top"><div><img class="logo" src="../argus.png" alt="" width="44" height="44"><a class="home" href="anfaenger.html">A.R.G.U.S.<small>{say("about")}</small></a>
+<a class="load" href="{GET}" rel="noopener">⬇ {say("get")}</a>
 <details id="lang"><summary aria-label="{say("language")}"><img src="../flaggen/{lang}.svg" alt="">{LANGUAGES[lang]}</summary><div>{"".join(f'<a href="../{c}/{level}.html" lang="{c}" hreflang="{c}"{current if c == lang else ""}><img src="../flaggen/{c}.svg" alt="">{name}</a>' for c, name in LANGUAGES.items())}</div></details>
 <button type="button" id="theme" hidden></button>
 <nav aria-label="{say("levels")}">{"".join(f'<a href="{x}.html"{current if x == level else ""}>{level_name(x)}</a>' for x in LEVELS)}</nav></div></header>
 <div class="both"><aside><div id="search" hidden><input type="search" id="find" placeholder="{say("search")}" aria-label="{say("search")}" autocomplete="off"><div id="hits" aria-live="polite"></div></div>
 <details id="toc" open><summary>{say("contents")}</summary>{before}<ul>{"".join(toc)}</ul></details></aside>
-<main id="text">{notes}
+<main id="text">{big}{notes}
 {body}
 </main></div>
 <a class="up" href="#" hidden aria-label="{say("up")}" title="{say("up")}">↑</a>

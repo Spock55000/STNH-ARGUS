@@ -126,6 +126,15 @@ class Built(unittest.TestCase):
                     self.assertEqual(self.site.words["fallback"][lang] in text, g.lang != lang)
                     self.assertEqual(any("issues/new" in x for x in self.pages[f"{lang}/{level}.html"].links), g.lang != "de")
 
+    def test_the_download_is_on_every_page(self):
+        """Oben immer, für Anfänger dazu groß mit Erklärung."""
+        for lang in gs.LANGUAGES:
+            for level in gs.LEVELS:
+                text = (self.out / lang / f"{level}.html").read_text(encoding="utf-8")
+                with self.subTest(lang=lang, level=level):
+                    self.assertIn(f'<a class="load" href="{gs.GET}"', text)
+                    self.assertEqual('<p class="get">' in text, level == "anfaenger")
+
     def test_own_words_in_every_language(self):
         self.assertEqual({k for k, v in self.site.words.items() if set(v) != set(gs.LANGUAGES) or not all(v.values())}, set())
 

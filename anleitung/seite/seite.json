@@ -190,5 +190,29 @@
   "pl": "Do góry",
   "ru": "Наверх",
   "cy": "Yn ôl i'r brig"
+ },
+ "get": {
+  "de": "A.R.G.U.S. herunterladen",
+  "en": "Download A.R.G.U.S.",
+  "fr": "Télécharger A.R.G.U.S.",
+  "fi": "Lataa A.R.G.U.S.",
+  "es": "Descargar A.R.G.U.S.",
+  "it": "Scarica A.R.G.U.S.",
+  "pt": "Baixar o A.R.G.U.S.",
+  "pl": "Pobierz A.R.G.U.S.",
+  "ru": "Скачать A.R.G.U.S.",
+  "cy": "Lawrlwytho A.R.G.U.S."
+ },
+ "gethint": {
+  "de": "Kostenlos, für Windows, du musst nichts installieren. Auf der nächsten Seite unter „Assets“ auf ARGUS_….zip klicken.",
+  "en": "Free, for Windows, nothing to install. On the next page, click ARGUS_….zip under “Assets”.",
+  "fr": "Gratuit, pour Windows, rien à installer. Sur la page suivante, clique sur ARGUS_….zip sous « Assets ».",
+  "fi": "Ilmainen, Windowsille, mitään ei tarvitse asentaa. Napsauta seuraavalla sivulla kohdan ”Assets” alta tiedostoa ARGUS_….zip.",
+  "es": "Gratis, para Windows, sin instalar nada. En la página siguiente, haz clic en ARGUS_….zip, debajo de «Assets».",
+  "it": "Gratis, per Windows, niente da installare. Nella pagina successiva fai clic su ARGUS_….zip sotto «Assets».",
+  "pt": "Grátis, para Windows, sem instalar nada. Na próxima página, clique em ARGUS_….zip, abaixo de “Assets”.",
+  "pl": "Za darmo, dla Windows, bez instalowania. Na następnej stronie kliknij ARGUS_….zip pod „Assets”.",
+  "ru": "Бесплатно, для Windows, ничего устанавливать не нужно. На следующей странице нажми ARGUS_….zip под «Assets».",
+  "cy": "Am ddim, ar gyfer Windows, heb osod dim. Ar y dudalen nesaf, clicia ar ARGUS_….zip o dan “Assets”."
  }
 }
