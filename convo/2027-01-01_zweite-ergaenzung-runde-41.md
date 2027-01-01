@@ -1,4 +1,4 @@
-# Zweite Ergänzung zu Runde 41 (G363 bis G374)
+# Zweite Ergänzung zu Runde 41 (G363 bis G375)
 
 Status: Nachauftrag, freigegeben von Spock am 01.01.2027, nach einem Gespräch mit Grinsel. **Gebaut wird erst, wenn Grinsel es wieder freischaltet**, er teilt sein Kontingent gerade ein.
 
@@ -12,6 +12,7 @@ Grinsel hat 2.9.0 ausprobiert. Die Vorschau gefällt beiden sehr, sie soll mehr 
 |---|---|---|
 | 1 | Fehler und Kleines | G343 bis G350, G359, G363, G364, G365, G369, G370, G371 |
 | 2 | Spieler und Tester | G374, G360, G361, G362, G351, G352 |
+| 2b | „▶ Im Spiel testen“, zuerst nur der Versuch | G375 |
 | 3 | Ereignisketten in der Vorschau | G366, G372 |
 | 4 | Verstehen und Anleitungen | G353, G355, G356, G357, G358 |
 | 5 | Auswertung der Logs im Werkzeug | G354 mit der Ergänzung unten |
@@ -229,12 +230,68 @@ Gewünscht im Werkzeug:
 - Tests: jede Herkunft der Ursache (lokal, Claude allein, gegengeprüft, eingefügt, selbst geschrieben) mit dem richtigen Hinweis, und die drei Texte Zeichen für Zeichen.
 - Anleitungen in allen Sprachen gleich mit, dort mit dem Satz, dass KI ein Werkzeug ist und kein Beweis.
 
+### G375: „▶ Im Spiel testen“
+
+Idee von Grinsel, freigegeben von Spock am 01.01.2027. Heute heißt Nachtesten: Steam öffnen, Stellaris starten, auf den Launcher warten, Playset wählen, wieder warten, Spielstand suchen, laden. Das soll ein Klick am Fall werden.
+
+**Ausnahme von „nur lesen“, nur für diesen Knopf.** Spock erlaubt, dass A.R.G.U.S. im Stellaris-Ordner unter „Dokumente“ genau dies schreibt, und nur nach einem Klick:
+
+1. `dlc_load.json` (welche Mod an ist)
+2. `continue_game.json` (welcher Spielstand geladen wird)
+3. eine **Kopie** des Spielstands in einen eigenen Ordner unter `save games`, am Namen als Kopie von A.R.G.U.S. zu erkennen
+
+Mod, Workshop, Spielordner, vorhandene Spielstände und die Datenbank des Launchers bleiben tabu, die Datenbank darf nur gelesen werden.
+
+**Was bekannt ist.** Nicht selbst ausprobiert, gelesen im offenen Quelltext von [Pdx-Unlimiter](https://github.com/crschnick/pdx_unlimiter) (`GameInstallType.java`, Teil Stellaris):
+
+- Start mit `-gdpr-compliant --continuelastsave`
+- `continue_game.json` enthält `title` (Name des Spielstands ohne Endung), `desc` und `date`
+- `dlc_load.json` enthält `enabled_mods` und `disabled_dlcs`
+
+**Nur die Idee übernehmen, keinen Code von dort.**
+
+**Schritt 1: der Versuch.** Erst ein kleines Skript, noch kein Knopf. Auf einem PC mit Stellaris, mit Grinsel oder Spock, klären und hier aufschreiben:
+
+- Was schreibt das Spiel selbst in `continue_game.json`, wenn man speichert? Diese Form gilt, nicht die oben. Offen ist vor allem, wie der Ordner der Partie gemeint ist, wenn zwei Partien gleichnamige Spielstände haben.
+- Lädt es wirklich die Kopie und die gewählte Fassung? Beweis ist das Log oder das Spiel, nicht nur, dass es startet.
+- Läuft `stellaris.exe` direkt, wenn Steam schon offen ist? Was geschieht, wenn Steam zu ist? Kommt doch der Launcher, den Weg über Steam probieren.
+- Setzt der Launcher beim nächsten normalen Start das eigene Playset wieder ein?
+
+Klappt das nicht zuverlässig, **hier aufhören** und das Ergebnis aufschreiben. Dann gibt es als kleine Lösung nur die Startbedingung und den Nachtest von unten.
+
+**Schritt 2: der Knopf**, am Fall, in „Meldungen“ und im Testplan, für „Fortgeschritten“ und „Experte“:
+
+- **Welche Fassung?** Release, Beta oder Entwicklung. Nur was auf dem PC liegt und dem Launcher bekannt ist. Die letzte Wahl ist vorausgewählt.
+- **Andere Mods:** Lassen sich die Playsets lesen, eines zur Wahl anbieten. Sonst bleibt alles, was an ist, samt Reihenfolge, und nur STNH wird getauscht. Dazu ein Haken „nur STNH“. Nie zwei Fassungen von STNH zugleich.
+- **Spielstand:** der aus dem Fall, sonst einen wählen. Begann er mit einer anderen Version oder braucht der Fehler ein neues Spiel (`newgame.advice`), steht das vor dem Start da. Fehlen in der Fassung oder auf dem PC nötige Erweiterungen, auch.
+- **Startbedingung**, ein Feld am Fall: was zu tun ist („Event sth_borg.1007 auslösen“, „bis 2210 warten“) und auf Wunsch ein Konsolenbefehl. Er wird beim Start kopiert, einfügen muss man ihn selbst. Das Werkzeug tippt nichts ins Spiel.
+- **Neues Spiel nötig?** Dann ohne Spielstand starten und die Einstellungen der Galaxie aus dem Fall anzeigen.
+- **Danach:** Endet das Spiel, fragt das Werkzeug „Geht es jetzt, oder ist der Fehler noch da?“ und füllt damit den Nachtest vor, mit der getesteten Fassung und Version. Abgeschickt wird nichts von selbst.
+
+**Schritt 3: wenn etwas schiefgeht**
+
+- Läuft Stellaris schon, startet nichts, und es wird nichts geschrieben.
+- Vor dem Schreiben beide Dateien sichern. Nach dem Spiel kommen sie zurück, auch nach einem Absturz des Spiels. Wurde das Werkzeug vorher beendet, holt es das beim nächsten Start nach.
+- Nur zurückschreiben, wenn dort noch steht, was wir geschrieben haben. Hat der Launcher oder der Spieler inzwischen etwas geändert, gilt das Neue.
+- Erst die neue Datei fertig schreiben, dann tauschen. Es darf nie eine halbe zurückbleiben.
+- Ist das Spiel nach einer Minute nicht da, alles zurücksetzen und sagen: „Hat nicht geklappt, bitte wie gewohnt über den Launcher starten.“
+- Spielt jemand in der Kopie weiter und speichert, bleibt sie. Eine unveränderte Kopie darf das Werkzeug wieder wegräumen, in den Papierkorb und nur im eigenen Ordner.
+- Ein Spielstand aus einem fremden Bericht wird nie von selbst geladen oder entpackt. Erst holt ihn der Nutzer, dann gelten die üblichen Prüfungen aus `guard`.
+- Gestartet wird nur die gefundene `stellaris.exe`, mit fester Liste von Angaben und ohne Shell. Nichts aus einem Bericht kommt in den Aufruf.
+- Mehrspieler: nicht anbieten.
+
+**Abschalten:** Unter **⚙ Einstellungen** ein Haken „Im Spiel testen“. Ist er aus, ist der Knopf überall weg, und es wird nichts geschrieben außer einer noch offenen Rückstellung. Beim allerersten Klick steht einmal da, was geschrieben wird. Gilt erst einmal als „Versuch“.
+
+**Tests** mit erfundenem Ordner und einem Ersatz für das Spiel: normaler Lauf, Absturz, Werkzeug mittendrin beendet, Launcher hat inzwischen geändert, Spiel startet nicht, Datei fehlt oder ist kaputt, Haken aus. Nach jedem davon müssen die eigenen Spielstände Byte für Byte gleich sein.
+
+**Anleitungen** in allen Sprachen. Überall, wo steht, dass das Werkzeug am Spiel nichts ändert, muss diese eine Ausnahme ehrlich dabeistehen.
+
 ### Noch ein Blick: Speicher
 
 Nach dem ersten Suchen in „Texte & Vorschau“ stieg der Speicher bei Grinsel von 96 auf 755 MB. Bitte prüfen, ob er nach einer Weile wieder frei wird, so wie beim Index der Fehlersuche. Gehört zu G345.
 
 ---
 
-Für alles gilt wie immer: nur lesen in Mod, Spiel und Spielständen, nur die Standardbibliothek, Tests dazu, Anleitungen gleich mit, und was nicht sicher ist, steht als Vermutung da.
+Für alles gilt wie immer: nur lesen in Mod, Spiel und Spielständen (einzige Ausnahme: G375), nur die Standardbibliothek, Tests dazu, Anleitungen gleich mit, und was nicht sicher ist, steht als Vermutung da.
 
-Nächste freie Nummer: G375.
+Nächste freie Nummer: G376.
