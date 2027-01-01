@@ -1,10 +1,11 @@
 """
 Baut aus den Anleitungen eine kleine Webseite: anleitung/*.md (Deutsch) und anleitung/<Sprache>/*.md.
 
-  python guidesite.py <Zielordner>
+  python guidesite.py <Zielordner> [issues.json releases.json]
 
   page      eine Seite je Sprache und Stufe, zum Beispiel fr/experte.html, mit Inhaltsverzeichnis, Umschalter für Stufe und Sprache
   search    dazu je Sprache eine Datei mit allen Abschnitten aller drei Stufen, darin sucht seite.js im Browser
+  problems  probleme.html je Sprache: gemeldete Probleme mit dem Werkzeug und ihr Stand (toolissues.py). Ohne die beiden Dateien fehlt die Seite samt dem Verweis darauf
   index     wählt beim ersten Besuch die Sprache des Browsers
 
 Die .md-Dateien sind die einzige Quelle, hier steht kein Text aus ihnen. Fehlt eine Übersetzung, zeigt die Seite die englische und sagt das.
@@ -23,10 +24,12 @@ import urllib.parse
 from pathlib import Path
 
 import ourrepo
+import toolissues
 
 ROOT = Path(__file__).resolve().parent
 GUIDES, OWN = ROOT / "anleitung", ROOT / "anleitung" / "seite"
 LEVELS = {"anfaenger": "Anfänger", "fortgeschritten": "Fortgeschritten", "experte": "Experte"}
+PROBLEMS = "probleme"                             # probleme.html, neben den Seiten der Stufen
 BUILT_ON = {"experte": "fortgeschritten"}         # diese Anleitung ergänzt nur die andere, deren Kapitel stehen darum mit im Inhaltsverzeichnis
 LANGUAGES = {"de": "Deutsch", "en": "English", "fr": "Français", "fi": "Suomi", "es": "Español", "it": "Italiano", "pt": "Português (Brasil)", "pl": "Polski", "ru": "Русский", "cy": "Cymraeg"}      # Reihenfolge der Auswahl. Klingonisch hat keine eigene Anleitung
 HOME, REPORTS = ourrepo.HOME, ourrepo.PAGES + "/stnh-reports/"
@@ -178,8 +181,8 @@ class Writer:
 
 
 class Site:
-    def __init__(self, guides: Path = GUIDES):
-        self.folder = guides
+    def __init__(self, guides: Path = GUIDES, problems: list[toolissues.Row] | None = None):
+        self.folder, self.found = guides, problems
         self.words = json.loads((OWN / "seite.json").read_text(encoding="utf-8"))
         table = json.loads((ROOT / "sprachen.json").read_text(encoding="utf-8"))
         self.tool = {"en": {k: v["en"] for k, v in table.items()}, "fi": {k: v["fi"] for k, v in table.items()}, "de": {}} | {c: json.loads((ROOT / "sprachen" / f"{c}.json").read_text(encoding="utf-8")) for c in LANGUAGES if c not in ("de", "en", "fi")}
@@ -238,35 +241,48 @@ class Site:
         if base := BUILT_ON.get(level):
             rows = "".join(f'<li><a href="{base}.html#{urllib.parse.quote(mark)}">{html.escape(text)}</a></li>' for deep, text, mark in self.guide(lang, base).heads if deep == 2)
             before = f'<details class="also" open><summary>{named("also", base)}</summary><ul>{rows}</ul></details><p class="only">{named("only", level)}</p>'
-        where = json.dumps([h[2] for h in g.heads], ensure_ascii=False)
         notes = ""
         if g.lang != lang:
             notes += f'<p class="note">{say("fallback")}</p>'
         if g.lang != "de":
             url = f"{HOME}/issues/new?" + urllib.parse.urlencode({"title": f"[Translation] {lang}: {LEVELS[level]}"}, quote_via=urllib.parse.quote)
             notes += f'<p class="note">{self.button(AI_MADE, lang)} <a href="{html.escape(url, quote=True)}" rel="noopener">{self.button("✏ Falschen Text melden …", lang)}</a></p>'
-        # Oben auf jeder Seite ein Knopf, für Anfänger dazu groß mit einem Satz, was danach zu tun ist
+        # Für Anfänger der Knopf von oben noch einmal groß, mit einem Satz, was danach zu tun ist
         big = f'<p class="get"><a href="{GET}" rel="noopener">⬇ {say("get")}</a><span>{say("gethint")}</span></p>\n' if level == "anfaenger" else ""
+        foot = f'<a href="{HOME}/blob/master/{g.file.resolve().relative_to(self.folder.resolve().parent).as_posix()}" rel="noopener">{say("markdown")}</a>'
+        return self.frame(lang, level, html.escape(g.title), [h[2] for h in g.heads], [c for c in LANGUAGES if (c, level) in self.guides], f'{before}<ul>{"".join(toc)}</ul>', f"{big}{notes}\n{body}", foot)
+
+    def problems(self, lang: str) -> str:
+        say = lambda key: self.say(key, lang)
+        text = toolissues.body(self.found, HOME, REPORTS, self.button("🛠 Problem melden", lang), say)
+        if lang != "de":
+            text = f'<p class="note">{self.button(AI_MADE, lang)}</p>\n' + text
+        toc = "".join(f'<li><a href="#{mark}">{say(key)}</a></li>' for mark, key in (("open", "p_open"), ("done", "p_done"), ("status", "p_status")))
+        return self.frame(lang, PROBLEMS, say("p_title"), ["top", "open", "done", "status"], list(LANGUAGES), f"<ul>{toc}</ul>", text, f'<a href="{HOME}/issues" rel="noopener">GitHub Issues</a>')
+
+    def frame(self, lang: str, level: str, title: str, heads: list[str], there: list[str], toc: str, text: str, foot: str) -> str:
+        """Was alle Seiten gemeinsam haben. level: Name der Datei, heads: Sprungmarken in ihrer Reihenfolge, there: Sprachen mit eigenem Text."""
+        say = lambda key: self.say(key, lang)
         current = ' aria-current="page"'
+        extra = f'<a class="apart" href="{PROBLEMS}.html"{current if level == PROBLEMS else ""}>🛠 {say("p_nav")}</a>' if self.found is not None else ""
         return f"""<!DOCTYPE html>
 <html lang="{lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="{POLICY}">
-<title>{html.escape(g.title)}</title><meta name="description" content="{say("about")}"><meta name="theme-color" content="#14224a"><link rel="icon" href="../argus.png" type="image/png">
+<title>{title}</title><meta name="description" content="{say("about")}"><meta name="theme-color" content="#14224a"><link rel="icon" href="../argus.png" type="image/png">
 <script src="../seite.js?v={self.stamp}"></script><script src="suche.js?v={self.stamp}" defer></script><link rel="stylesheet" href="../style.css?v={self.stamp}">
-{"".join(f'<link rel="alternate" hreflang="{c}" href="../{c}/{level}.html">' for c in LANGUAGES if (c, level) in self.guides)}</head>
-<body data-lang="{lang}" data-level="{level}" data-heads="{html.escape(where, quote=True)}" data-light="{say("light")}" data-dark="{say("dark")}" data-none="{say("none")}">
+{"".join(f'<link rel="alternate" hreflang="{c}" href="../{c}/{level}.html">' for c in there)}</head>
+<body data-lang="{lang}" data-level="{level}" data-heads="{html.escape(json.dumps(heads, ensure_ascii=False), quote=True)}" data-light="{say("light")}" data-dark="{say("dark")}" data-none="{say("none")}">
 <a class="skip" href="#text">{say("skip")}</a>
 <header class="top"><div><img class="logo" src="../argus.png" alt="" width="44" height="44"><a class="home" href="anfaenger.html">A.R.G.U.S.<small>{say("about")}</small></a>
 <a class="load" href="{GET}" rel="noopener">⬇ {say("get")}</a>
 <details id="lang"><summary aria-label="{say("language")}"><img src="../flaggen/{lang}.svg" alt="">{LANGUAGES[lang]}</summary><div>{"".join(f'<a href="../{c}/{level}.html" lang="{c}" hreflang="{c}"{current if c == lang else ""}><img src="../flaggen/{c}.svg" alt="">{name}</a>' for c, name in LANGUAGES.items())}</div></details>
 <button type="button" id="theme" hidden></button>
-<nav aria-label="{say("levels")}">{"".join(f'<a href="{x}.html"{current if x == level else ""}>{level_name(x)}</a>' for x in LEVELS)}</nav></div></header>
+<nav aria-label="{say("levels")}">{"".join(f'<a href="{x}.html"{current if x == level else ""}>{self.button(name, lang)}</a>' for x, name in LEVELS.items())}{extra}</nav></div></header>
 <div class="both"><aside><div id="search" hidden><input type="search" id="find" placeholder="{say("search")}" aria-label="{say("search")}" autocomplete="off"><div id="hits" aria-live="polite"></div></div>
-<details id="toc" open><summary>{say("contents")}</summary>{before}<ul>{"".join(toc)}</ul></details></aside>
-<main id="text">{big}{notes}
-{body}
+<details id="toc" open><summary>{say("contents")}</summary>{toc}</details></aside>
+<main id="text">{text}
 </main></div>
 <a class="up" href="#" hidden aria-label="{say("up")}" title="{say("up")}">↑</a>
-<footer class="foot"><span>{say("version")} {self.version}</span><a href="{HOME}" rel="noopener">{say("source")}</a><a href="{REPORTS}" rel="noopener">STNH Reports</a><a href="{HOME}/blob/master/{g.file.resolve().relative_to(self.folder.resolve().parent).as_posix()}" rel="noopener">{say("markdown")}</a></footer>
+<footer class="foot"><span>{say("version")} {self.version}</span><a href="{HOME}" rel="noopener">{say("source")}</a><a href="{REPORTS}" rel="noopener">STNH Reports</a>{foot}</footer>
 </body></html>
 """
 
@@ -280,6 +296,8 @@ class Site:
             (out / lang).mkdir(exist_ok=True)
             for level in LEVELS:
                 (out / lang / f"{level}.html").write_text(self.page(lang, level), encoding="utf-8")
+            if self.found is not None:
+                (out / lang / f"{PROBLEMS}.html").write_text(self.problems(lang), encoding="utf-8")
             names = {x: html.unescape(self.button(name, lang)) for x, name in LEVELS.items()}
             (out / lang / "suche.js").write_text(f"window.GUIDE={json.dumps({'levels': names, 'parts': self.search(lang)}, ensure_ascii=False)}\n", encoding="utf-8")
         for f in ("style.css", "seite.js"):
@@ -297,7 +315,7 @@ class Site:
 
 
 def main(args: list[str]) -> None:
-    site = Site()
+    site = Site(problems=toolissues.rows(*(toolissues.load(Path(f)) for f in args[1:3])) if len(args) > 2 else None)
     site.build(Path(args[0]))
     print(f"{len(LANGUAGES) * len(LEVELS)} Seiten, davon {len(site.guides)} mit eigenem Text")
 

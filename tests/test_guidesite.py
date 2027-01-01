@@ -14,10 +14,17 @@ from pathlib import Path
 sys.path[:0] = [str(Path(__file__).resolve().parent.parent), str(Path(__file__).resolve().parent)]
 
 import guidesite as gs  # noqa: E402
+import toolissues as ti  # noqa: E402
 
 EMPTY = {"meta", "link", "img", "input", "br"}
 # Ein Wort je Sprache, das jemand wohl eintippt, manche ohne Akzent
 TYPED = {"de": "Spielstand", "en": "save", "fr": "sauvegarde", "fi": "tallennus", "es": "partida", "it": "salvataggio", "pt": "jogo salvo", "pl": "zapis", "ru": "сохранен", "cy": "gem"}
+
+issue = lambda no, title, labels=(), closed="", why=None, **more: {"number": no, "title": title, "state": "closed" if closed else "open", "state_reason": why, "closed_at": closed or None, "created_at": "2027-01-02T10:00:00Z", "labels": [{"name": x} for x in labels], "user": {"login": "geheim"}} | more
+ISSUES = [issue(1, "[A.R.G.U.S.] <script>alert(1)</script>", body="Davor\n\n### Version\r\n\r\n2.9.0\r\nWindows 11"), issue(2, "zwei", ["seen"], reactions={"+1": 3}), issue(3, "drei", ["Seen", "in progress"]), issue(4, "vier", ["question"]),
+          issue(5, "fuenf", closed="2027-01-03T10:00:00Z", why="completed"), issue(6, "sechs", closed="2027-02-03T10:00:00Z"), issue(7, "sieben", closed="2027-01-03T10:00:00Z", why="not_planned"),
+          issue(8, "acht", closed="2027-01-03T10:00:00Z", why="duplicate"), issue(9, "Werbung", ["invalid"]), issue(10, "ein Pull", pull_request={})]
+RELEASES = [{"tag_name": "v3.0.0", "published_at": "2027-01-20T10:00:00Z"}, {"tag_name": "v2.10.0", "published_at": "2027-01-10T10:00:00Z"}, {"tag_name": "v2.9.0", "published_at": "2027-01-01T10:00:00Z"}, {"tag_name": "v2.9.9", "published_at": None, "draft": True}]
 
 
 class Page(HTMLParser):
@@ -51,7 +58,7 @@ class Built(unittest.TestCase):
     def setUpClass(cls):
         cls.tmp = tempfile.TemporaryDirectory()
         cls.out = Path(cls.tmp.name)
-        cls.site = gs.Site()
+        cls.site = gs.Site(problems=ti.rows(ISSUES, RELEASES))
         cls.site.build(cls.out)
         cls.pages = {f.relative_to(cls.out).as_posix(): Page(f.read_text(encoding="utf-8")) for f in cls.out.rglob("*.html")}
 
@@ -60,7 +67,7 @@ class Built(unittest.TestCase):
         cls.tmp.cleanup()
 
     def test_one_page_for_every_language_and_level(self):
-        self.assertEqual(set(self.pages), {"index.html", *(f"{c}/{x}.html" for c in gs.LANGUAGES for x in gs.LEVELS)})
+        self.assertEqual(set(self.pages), {"index.html", *(f"{c}/{x}.html" for c in gs.LANGUAGES for x in (*gs.LEVELS, gs.PROBLEMS))})
         self.assertEqual({n: p.faults for n, p in self.pages.items() if p.faults}, {})
         self.assertEqual({n for n, p in self.pages.items() if len(set(p.ids)) < len(p.ids)}, set())
 
@@ -134,6 +141,28 @@ class Built(unittest.TestCase):
                 with self.subTest(lang=lang, level=level):
                     self.assertIn(f'<a class="load" href="{gs.GET}"', text)
                     self.assertEqual('<p class="get">' in text, level == "anfaenger")
+
+    def test_problems_with_their_state(self):
+        self.assertEqual([(r.number, r.state, r.since) for r in ti.rows(ISSUES, RELEASES)],
+                         [(8, "twice", ""), (7, "no", ""), (6, "fixed", ""), (5, "fixed", "2.10.0"), (4, "question", ""), (3, "work", ""), (2, "seen", ""), (1, "new", "")])
+        text = (self.out / "de" / "probleme.html").read_text(encoding="utf-8")
+        for there in ("Offen (4)", "Erledigt (4)", "Behoben ab 2.10.0", "&lt;script&gt;alert(1)", "A.R.G.U.S. 2.9.0</small>", "👍 3"):
+            self.assertIn(there, text)
+        for never in ("<script>alert", "Werbung", "ein Pull", "geheim", "{}"):
+            self.assertNotIn(never, text)
+
+    def test_without_the_list_there_is_no_page_and_no_link(self):
+        with tempfile.TemporaryDirectory() as d:
+            gs.Site().build(Path(d))
+            self.assertFalse((Path(d) / "de" / "probleme.html").exists())
+            self.assertNotIn("probleme.html", (Path(d) / "de" / "anfaenger.html").read_text(encoding="utf-8"))
+
+    def test_the_list_may_come_in_parts(self):
+        with tempfile.TemporaryDirectory() as d:
+            f = Path(d) / "x.json"
+            for data in ([[{"a": 1}], [{"a": 2}]], [{"a": 1}, {"a": 2}]):
+                f.write_text(json.dumps(data), encoding="utf-8")
+                self.assertEqual(ti.load(f), [{"a": 1}, {"a": 2}])
 
     def test_own_words_in_every_language(self):
         self.assertEqual({k for k, v in self.site.words.items() if set(v) != set(gs.LANGUAGES) or not all(v.values())}, set())

@@ -1,12 +1,17 @@
-# Diese Datei gehört nach .github/workflows/anleitung.yml. Bitte selbst anlegen, siehe Rundenbrief 31, Abschnitt „Dateien für .github“.
+# Ersetzt .github/workflows/anleitung.yml
 # Baut aus den Dateien im Ordner anleitung die Webseite und veröffentlicht sie über GitHub Pages dieses Repos.
+# Dazu die Seite mit den Problemen: Sie entsteht neu, sobald sich an einer Meldung etwas ändert, und einmal am Tag.
 name: Anleitung
 
 on:
   push:
     branches: [master]
-    paths: ["anleitung/**", "guidesite.py", "gui.py", "sprachen.json", "sprachen/**", "icons/argus-fadenkreuz-128.png", ".github/workflows/anleitung.yml"]
-  workflow_dispatch:                 # auch von Hand: Actions, Anleitung, Run workflow
+    paths: ["anleitung/**", "guidesite.py", "toolissues.py", "gui.py", "sprachen.json", "sprachen/**", "icons/argus-fadenkreuz-128.png", ".github/workflows/anleitung.yml"]
+  issues:
+    types: [opened, edited, closed, reopened, labeled, unlabeled, deleted]
+  schedule:
+    - cron: "23 4 * * *"            # einmal am Tag, für Daumen und neue Versionen
+  workflow_dispatch:                 # auch von Hand: Actions, Anleitung, Run workflow. Legt dabei auch die Labels an
 
 permissions:
   contents: read
@@ -19,6 +24,9 @@ jobs:
   bauen:
     runs-on: ubuntu-latest
     timeout-minutes: 5
+    permissions:
+      contents: read
+      issues: read
     steps:
       - uses: actions/checkout@v7
         with:
@@ -29,7 +37,14 @@ jobs:
       - run: python -X utf8 -m unittest -v test_guidesite
         env:
           PYTHONPATH: tests
-      - run: python -X utf8 guidesite.py seite
+      # Nur lesen. Was in den Meldungen steht, landet in Dateien und nie in einem Befehl
+      - run: |
+          gh api --paginate --slurp "repos/$GH_REPO/issues?state=all&per_page=100" > "$RUNNER_TEMP/issues.json"
+          gh api --paginate --slurp "repos/$GH_REPO/releases?per_page=100" > "$RUNNER_TEMP/releases.json"
+          python -X utf8 guidesite.py seite "$RUNNER_TEMP/issues.json" "$RUNNER_TEMP/releases.json"
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
       - uses: actions/upload-pages-artifact@v5
         with:
           path: seite
@@ -47,3 +62,19 @@ jobs:
     steps:
       - id: seite
         uses: actions/deploy-pages@v5
+
+  labels:
+    if: github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      issues: write                  # nur dieser Teil darf Labels anlegen, und er führt nichts aus dem Repo aus
+    steps:
+      - run: |
+          gh label create "seen" --color 3d8bfd --description "Gelesen, steht auf der Liste" --force
+          gh label create "in progress" --color 8a5cf6 --description "Wird gerade behoben" --force
+          gh label create "question" --color ffb454 --description "Es fehlt eine Angabe" --force
+          gh label create "invalid" --color 5b6472 --description "Nicht auf der Webseite zeigen" --force
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
