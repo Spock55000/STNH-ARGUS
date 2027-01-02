@@ -614,7 +614,7 @@
   "kind": "Teil",
   "items": [
    "Auch ins Berichte-Repo",
-   "Aus Fehlersuche",
+   "Aus dem Fall",
    "Braucht ein neues Spiel",
    "Dateien …",
    "Es gibt keinen Absturzbericht",
@@ -634,7 +634,7 @@
    "↗ Forum",
    "↶ Deutsch zurück",
    "↺ von vorn",
-   "⇦ Aus Fehlersuche übernehmen",
+   "⇦ Aus dem Fall übernehmen",
    "⌨ Mit Taste {}",
    "✕",
    "⧉",
@@ -1169,7 +1169,7 @@
   "items": [
    "Ansehen",
    "Herausnehmen",
-   "In der Fehlersuche verwenden",
+   "Im Fall als Suchbegriff verwenden",
    "Schlüssel kopieren",
    "nur fehlende / unübersetzte",
    "→ Bugreport",

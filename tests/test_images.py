@@ -108,7 +108,7 @@ class IntoTheReport(AppCase):
         a.set_image(self.pics[1])
         self.look()
         self.assertEqual(r.shots, self.pics)
-        self.assertIn("1 Bild aus der Fehlersuche", a.var_info.get())
+        self.assertIn("1 Bild aus dem Fall", a.var_info.get())
         self.reopen()
         third = self.pics[0].with_name("c.png")
         third.write_bytes(b"c")

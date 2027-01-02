@@ -117,7 +117,7 @@ Kliknięcie trafienia pokazuje tylko to miejsce. **← Wszystkie dopasowania** n
 
 Obszar **🐞 Przypadek**, krok **Zgłoszenie**. Pośrodku są pola w czterech blokach: „Sprawa”, „Gdzie i kiedy”, „Rozgrywka” i „Komputer”. W wąskim oknie jest mniej kolumn. Po prawej widać, czego jeszcze brakuje, oraz gotowy post.
 
-1. **⇦ Pobierz z szukania błędów** przenosi tytuł, wydarzenie, problem (twój tekst), zapis i zrzut ekranu. Potwierdzone znaleziska zostają w **Dopasowania**, bo są po niemiecku.
+1. **⇦ Pobierz ze sprawy** przenosi tytuł, wydarzenie, problem (twój tekst), zapis i zrzut ekranu. Potwierdzone znaleziska zostają w **Dopasowania**, bo są po niemiecku.
 2. Wypełnij pola po angielsku.
    - **Rodzaj błędu** (nieobowiązkowe): Text, Event, Crash, Balance lub Graphics. Wtedy widać tylko potrzebne pola, a **▸ Więcej pól** pokazuje resztę. To, co wypełnione, zostaje widoczne.
    - **Imperium**: po pierwszej literze pojawiają się propozycje, najpierw z twoich spraw, potem z twoich zapisów, na końcu imperia z moda. Możesz też pisać dowolnie.
@@ -134,7 +134,7 @@ Obszar **🐞 Przypadek**, krok **Zgłoszenie**. Pośrodku są pola w czterech b
    - **Możliwa przyczyna** tylko wtedy, gdy możesz ją udowodnić. Jeśli żadna poprawka nie została sprawdzona, napisz krótkie pytanie do dewelopera i usuń zaznaczenie **Poprawka sprawdzona w modzie testowym**.
    - Problem i przyczyna są na forum w ramce (pole **Problem i przyczyna w ramce**).
 4. **Tagi** to słowa kluczowe na forum. Narzędzie proponuje pasujące na podstawie rodzaju błędu, wydarzenia, „Co / gdzie”, przyczyny i znalezionych plików. Jeśli nie rozpozna tematu, jest tylko „Bug”. Przyciskiem **🏷 Zmień …** wybierasz ręcznie i twój wybór zostaje. **Gotowe** przyjmuje to, co zaznaczone, także niezmienioną propozycję. Esc tylko zamyka. Discord pozwala na pięć tagów na post, „Open” też się liczy.
-5. Dołącz to, co pomaga: zapisy, zrzuty ekranu, `error.log` i **wycinek game.log** (wiersze z ID wydarzenia, automatycznie). Obrazy z szukania błędów dochodzą same przy otwarciu karty, także te dodane później. Jeśli zmienisz tu listę ręcznie, zostaje tak, a kolejne pobierzesz przez **Z szukania błędów**. ✕ usuwa obraz tylko ze zgłoszenia, w szukaniu błędów zostaje.
+5. Dołącz to, co pomaga: zapisy, zrzuty ekranu, `error.log` i **wycinek game.log** (wiersze z ID wydarzenia, automatycznie). Obrazy z szukania błędów dochodzą same przy otwarciu karty, także te dodane później. Jeśli zmienisz tu listę ręcznie, zostaje tak, a kolejne pobierzesz przez **Ze sprawy**. ✕ usuwa obraz tylko ze zgłoszenia, w szukaniu błędów zostaje.
 6. Spójrz na sygnalizator po prawej nad postem. Niczego nie blokuje.
    - Pomarańczowy: brakuje czegoś koniecznego (tytuł, problem, wersja moda, przy „Crash” raport o awarii) albo został jeszcze tekst po niemiecku.
    - Szary: brakuje zapisu, zrzutu ekranu, kroków do odtworzenia lub streszczenia albo istnieje już sprawa na ten temat.
@@ -385,11 +385,11 @@ Obszar **🔄 Wersje** pokazuje, co się różni między dwiema wersjami moda. D
 
 Jeśli narzędzie działa obok podczas gry, po zamknięciu Stellaris pokazuje krótki przegląd:
 
-- Nowe komunikaty w `error.log`: takie, których nie było w żadnym wcześniejszym logu. Zaznaczone trafią do szkicu, pierwszych pięć jest już zaznaczonych. Za pierwszym razem nie ma jeszcze porównania.
+- Nowe komunikaty w `error.log`: takie, których nie było w żadnym wcześniejszym logu. Zaznaczone trafią do szkicu, pierwszych pięć rodzajów jest już zaznaczonych. Za pierwszym razem nie ma jeszcze porównania.
 - Ostatni zapis i nowe zrzuty ekranu od uruchomienia, z gry (F11) i z Windows. Odznacz to, co tu nie pasuje.
 - Jeśli Stellaris miało awarię, widać to na górze, z datą i godziną. Po zaznaczeniu pola raport o awarii trafia do szkicu.
 - Czy warto robić szkic? Znane komunikaty narzędzie wyjaśnia prostymi słowami po kliknięciu wiersza. Mówi tylko to, co mówi sam komunikat. Nieznane zostają bez wyjaśnienia.
-- **→ Utwórz szkic** robi z tego sprawę w „Zgłoszenia”. Otwarta sprawa zostaje bez zmian.
+- **→ Utwórz szkic** robi z tego sprawę w „Zgłoszenia”. Otwarta sprawa zostaje bez zmian. Komunikaty różniące się tylko jedną wartością są w szkicu w jednym wierszu, ze wszystkimi wartościami. Poniżej wybierasz **Jedna sprawa zbiorcza** lub **Osobna sprawa na przyczynę**. Przycisk mówi, ile szkiców powstanie.
 
 Wyłączanie: pole **Pokazuj po graniu** w oknie albo **Przegląd po graniu** w **⚙ Ustawienia**. W trybie dla początkujących się nie pojawia. Narzędzie nic nie zmienia w grze, sprawdza tylko, czy działa.
 
@@ -436,7 +436,7 @@ Wszędzie ta sama zasada. Zawsze jest też słowo albo znak.
 
 ## 16. Dziennik i problemy z narzędziem
 
-Na dole po prawej są **Dziennik**, **🛠 Zgłoś problem** i numer wersji. Dziennik debugowania otworzysz z „Zgłoś problem” albo przez wyszukiwarkę:
+Na dole po prawej są **🗒** (dziennik), **🩺** (dziennik debugowania), **🛠 Zgłoś problem** i numer wersji. Wskaż symbol, aby zobaczyć jego nazwę:
 
 - **Dziennik**: wszystkie komunikaty stanu od uruchomienia.
 - **Dziennik debugowania**: co zostało kliknięte w narzędziu i co działa w tle, na żywo i tylko do odczytu. „Pokaż” wybiera rodzaj, np. sprawa, błędy są zawsze widoczne. Ctrl + F szuka, **📂 Otwórz folder** prowadzi do plików. Po przewinięciu w górę można spokojnie czytać. Oba okna pamiętają swoje miejsce i otwierają się przy następnym uruchomieniu, jeśli były otwarte przy zamykaniu. Wybór „Błąd” pokazuje tylko to, co w narzędziu poszło źle, ze szczegółami. Po błędzie czerwony przycisk prowadzi od razu tam.

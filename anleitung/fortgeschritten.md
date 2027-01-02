@@ -117,7 +117,7 @@ Ein Klick auf einen Treffer zeigt nur diese Stelle. **← Alle Fundstellen** dar
 
 Bereich **🐞 Fall**, Schritt **Bericht**. In der Mitte stehen die Felder in vier Blöcken: „Fall“, „Wo und wann“, „Partie“ und „Rechner“. In einem schmalen Fenster sind es weniger Spalten. Rechts siehst du, was noch fehlt, und den fertigen Beitrag.
 
-1. **⇦ Aus Fehlersuche übernehmen** holt Titel, Event, Problem (dein Text), Spielstand und Screenshot. Gesicherte Befunde bleiben hier unter **Fundstellen**, denn sie sind deutsch.
+1. **⇦ Aus dem Fall übernehmen** holt Titel, Event, Problem (dein Text), Spielstand und Screenshot. Gesicherte Befunde bleiben hier unter **Fundstellen**, denn sie sind deutsch.
 2. Fülle die Felder auf Englisch aus.
    - **Art des Fehlers** (freiwillig): Text, Event, Absturz, Balance oder Grafik. Dann stehen nur die nötigen Felder da, **▸ Weitere Felder** zeigt den Rest. Was ausgefüllt ist, bleibt sichtbar.
    - **Reich**: Nach dem ersten Buchstaben kommen Vorschläge, zuerst aus deinen Fällen, dann aus deinen Spielständen, dann die Reiche der Mod. Du kannst auch frei schreiben.
@@ -134,7 +134,7 @@ Bereich **🐞 Fall**, Schritt **Bericht**. In der Mitte stehen die Felder in vi
    - **Mögliche Ursache** nur, wenn du sie belegen kannst. Ist keine Lösung getestet, schreibst du eine kurze Frage an den Entwickler und entfernst den Haken **Lösung in der Testmod getestet**.
    - Problem und Ursache stehen im Forum als Kasten (Haken **Problem und Ursache als Kasten**).
 4. **Tags** sind die Schlagwörter im Forum. Das Werkzeug schlägt passende aus Fehlerart, Event, „Was / Wo“, Ursache und den gefundenen Dateien vor. Erkennt es kein Thema, steht dort nur „Bug“. Mit **🏷 Ändern …** wählst du selbst, deine Wahl bleibt. **Fertig** übernimmt, was angekreuzt ist, auch den unveränderten Vorschlag. Esc schließt nur. Discord erlaubt fünf je Beitrag, „Open“ zählt mit.
-5. Hänge an, was hilft: Spielstände, Screenshots, `error.log` und den **game.log-Auszug** (Zeilen mit der Event-ID, automatisch). Bilder aus der Fehlersuche kommen beim Öffnen des Reiters von selbst dazu, auch später angehängte. Änderst du die Liste hier selbst, bleibt sie so, weitere holst du dann mit **Aus Fehlersuche**. ✕ nimmt ein Bild nur aus dem Bericht, in der Fehlersuche bleibt es.
+5. Hänge an, was hilft: Spielstände, Screenshots, `error.log` und den **game.log-Auszug** (Zeilen mit der Event-ID, automatisch). Bilder aus der Fehlersuche kommen beim Öffnen des Reiters von selbst dazu, auch später angehängte. Änderst du die Liste hier selbst, bleibt sie so, weitere holst du dann mit **Aus dem Fall**. ✕ nimmt ein Bild nur aus dem Bericht, in der Fehlersuche bleibt es.
 6. Sieh auf die Ampel rechts über dem Beitrag. Sie sperrt nichts.
    - Orange: Es fehlt etwas Nötiges (Titel, Problem, Mod-Version, bei „Crash“ der Absturzbericht), oder es steht noch deutscher Text da.
    - Grau: Spielstand, Screenshot, Schritte zum Nachstellen oder Kurzfassung fehlen, oder es gibt schon einen Fall dazu.
@@ -385,11 +385,11 @@ Der Bereich **🔄 Versionen** zeigt, was zwischen zwei Fassungen der Mod anders
 
 Läuft das Werkzeug beim Spielen nebenher, zeigt es nach dem Beenden von Stellaris eine kurze Übersicht:
 
-- Neue Meldungen im `error.log`: solche, die in keinem früheren Log standen. Markierte kommen in den Entwurf, die ersten fünf sind schon markiert. Beim allerersten Mal gibt es noch keinen Vergleich.
+- Neue Meldungen im `error.log`: solche, die in keinem früheren Log standen. Markierte kommen in den Entwurf, die ersten fünf Arten sind schon markiert. Beim allerersten Mal gibt es noch keinen Vergleich.
 - Letzter Spielstand und neue Screenshots seit dem Start, aus dem Spiel (F11) und von Windows. Was nicht dazugehört, bitte abwählen.
 - Ist Stellaris abgestürzt, steht das oben, mit Datum und Uhrzeit. Mit dem Haken kommt der Absturzbericht in den Entwurf.
 - Lohnt sich ein Entwurf? Bekannte Meldungen erklärt das Werkzeug in einfachen Worten, wenn du die Zeile anklickst. Es sagt nur, was die Meldung selbst sagt. Unbekannte bleiben ohne Erklärung.
-- **→ Entwurf anlegen** macht daraus einen Fall in „Meldungen“. Der offene Fall bleibt, wie er ist.
+- **→ Entwurf anlegen** macht daraus einen Fall in „Meldungen“. Der offene Fall bleibt, wie er ist. Unterscheiden sich Meldungen nur in einem Wert, stehen sie im Entwurf in einer Zeile mit allen Werten. Darunter wählst du **Ein Sammelfall** oder **Je Ursache ein Fall**, der Knopf sagt, wie viele Entwürfe entstehen.
 
 Abschalten: Haken **Nach dem Spielen zeigen** im Fenster oder **Übersicht nach dem Spielen** unter **⚙ Einstellungen**. Im Anfänger-Modus erscheint sie nicht. Am Spiel ändert das Werkzeug nichts, es sieht nur nach, ob es läuft.
 
@@ -436,7 +436,7 @@ Darunter steht, wie viele Sekunden ein Spieljahr gebraucht hat und ab wann es l�
 
 ## 16. Protokoll und Probleme mit dem Werkzeug
 
-Unten rechts stehen **Protokoll**, **🛠 Problem melden** und die Versionsnummer. Den Debug-Verlauf öffnest du aus „Problem melden“ oder über die Suche:
+Unten rechts stehen **🗒** (Protokoll), **🩺** (Debug-Verlauf), **🛠 Problem melden** und die Versionsnummer. Zeigst du auf ein Zeichen, steht der Name da:
 
 - **Protokoll**: alle Statusmeldungen seit dem Start.
 - **Debug-Verlauf**: was du im Werkzeug bedient hast und was im Hintergrund läuft, live und nur zum Lesen. „Zeigen“ wählt eine Art, z. B. Fall, Fehler stehen immer dabei. Strg + F sucht, **📂 Ordner öffnen** führt zu den Dateien. Wer hochrollt, liest in Ruhe weiter. Beide Fenster merken sich ihren Platz und gehen beim nächsten Start wieder auf, wenn sie beim Beenden offen waren. Die Auswahl „Fehler“ zeigt nur, was im Werkzeug schiefging, mit den Einzelheiten. Nach einem Fehler führt der rote Knopf gleich dorthin.

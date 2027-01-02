@@ -396,7 +396,7 @@ class TextPage:
         m.add_command(label=tr("Schlüssel kopieren"), command=lambda: app.copy_str(key))
         for name, text in ((f"Text kopieren: {loclang.name(self.lang)}", de), ("Englischen Text kopieren", en)):
             m.add_command(label=tr(name), command=lambda text=text: app.copy_str(text), state="normal" if text else "disabled")
-        m.add_command(label=tr("In der Fehlersuche verwenden"), command=lambda: app.add_term(key))
+        m.add_command(label=tr("Im Fall als Suchbegriff verwenden"), command=lambda: app.add_term(key))
         m.add_separator()
 
     # ---------- Angefangenes ----------
@@ -667,7 +667,7 @@ class TextPage:
         self.render()
         self.app.var_info.set(
             f"In der Sammlung: {self.key} ({len(self._keys())} Texte). Zum Prüfen das Spiel neu starten."
-            if other == case else f"{self.key} gehört schon zu einem anderen Fall – dort aktualisiert (Reiter Testmod).")
+            if other == case else f"{self.key} gehört schon zu einem anderen Fall – dort aktualisiert (unter „Testmod“).")
 
     def remove(self):
         keys = self._sel()

@@ -162,7 +162,7 @@ Mae'r hyn mae [Hela namau](fortgeschritten.md#2-hela-namau) yn ei ddweud am ddis
 
 ### Dadansoddi
 
-Uwchben y canlyniad mae blwch lliw: Beth yw e? Beth yw'r trwsiad? Beth wyt ti'n ei wneud nawr? Mae clic ar y llinell liw yn ei gau. Nid yw'n mynd i'r adroddiad nam.
+Uwchben y canlyniad mae blwch lliw: Beth yw e? Beth yw'r trwsiad? Beth wyt ti'n ei wneud nawr? Mae clic ar y llinell liw yn ei gau. Nid yw'n mynd i'r adroddiad nam. Mae'r blwch yn cymryd tua 40% o'r uchder ar y mwyaf, ac mae'r dadansoddiad i'w weld oddi tano bob amser. Gellir sgrolio yr hyn nad yw'n ffitio. Gyda sawl pwynt mae un llinell yn eu crynhoi, gyda “▸” o'i blaen. Mae clic yn ei hagor, a chlic ar bwynt yn mynd i'w le yn y dadansoddiad.
 
 - ✓ Gwyrdd: rheswm wedi'i ganfod a'i gadarnhau.
 - ◐ Melyn: wedi'i ganfod, mae pwyntiau unigol ar agor (maen nhw wedi'u nodi), hefyd pob dadansoddiad heb groeswiriad.
@@ -225,7 +225,7 @@ Os wyt ti'n gweithio gyda Claude Code neu Codex ar yr un cyfrifiadur, gallan nhw
 
 Mae'r meysydd yn y [canllaw ar gyfer y lefel uwch](fortgeschritten.md#3-adroddiad-nam). Ar y lefel hon rwyt ti'n eu llenwi yn dy iaith di ac yn cyfieithu ar y diwedd.
 
-1. Mae **⇦ Cymryd o Hela namau** hefyd yn rhoi'r rheswm posibl i mewn (AI a chanfyddiadau sicr). Gwiria fe: os yw esboniad yr AI yn anghywir, rho'r testun sydd wedi'i brofi yn ei le. Ar ôl dadansoddiad AI mae awgrym Saesneg yn y crynodeb, gwiria a haddasa fe. Nid yw'r offeryn yn trosysgrifo dy destun dy hun.
+1. Mae **⇦ Cymryd o'r achos** hefyd yn rhoi'r rheswm posibl i mewn (AI a chanfyddiadau sicr). Gwiria fe: os yw esboniad yr AI yn anghywir, rho'r testun sydd wedi'i brofi yn ei le. Ar ôl dadansoddiad AI mae awgrym Saesneg yn y crynodeb, gwiria a haddasa fe. Nid yw'r offeryn yn trosysgrifo dy destun dy hun.
 2. Mae **Σ O'r achos cyfan …** (wrth ymyl “Problem”) yn cymryd pob rownd yn lle'r ateb olaf yn unig: crynhoi yn lleol neu gyda Claude, darllen a newid yn y rhagolwg, ticio, derbyn. Ar y gwaelod mae'n dweud beth a adawyd allan. Lle mae rhywbeth eisoes, mae'r tic wedi'i ddiffodd. Mae'r hyn oedd yno o'r blaen wedyn yn log dadfygio yr achos (`bugreport_vorher.json`).
 3. Daw'r trwsiad o'r mod prawf, gweler [Adran 7](#7-mod-prawf).
 4. **🌐 Cyfieithu'r meysydd i'r Saesneg (lleol)**: mae cod, `Schlüssel` a thestunau'r gêm mewn “…” yn aros heb eu newid. Mae dy deitl yn aros, ac mae'r un Saesneg yn mynd i'r maes **Teitl yn y fforwm (Saesneg)**. Hwnnw sy'n cyfrif yn y postiad, ac mae dy restri'n dal i ddangos dy un di. Mae **↶ Dadwneud y cyfieithiad** yn nôl y fersiwn Almaeneg. Mae'r rhybudd “Almaeneg o hyd” yn dangos gweddillion. Gyda **AI arall** wrth ei ymyl rwyt ti'n defnyddio un arall sydd wedi'i osod.

@@ -162,7 +162,7 @@ Was die [Fehlersuche](fortgeschritten.md#2-fehlersuche) über Beschreibung und S
 
 ### Analysieren
 
-Über dem Ergebnis steht ein farbiger Kasten: Was ist es? Was ist die Lösung? Was machst du jetzt? Ein Klick auf die farbige Zeile klappt ihn ein. In den Bugreport kommt er nicht.
+Über dem Ergebnis steht ein farbiger Kasten: Was ist es? Was ist die Lösung? Was machst du jetzt? Ein Klick auf die farbige Zeile klappt ihn ein. In den Bugreport kommt er nicht. Der Kasten nimmt höchstens etwa 40 % der Höhe, darunter steht immer die Analyse. Was nicht hineinpasst, lässt sich darin rollen. Bei mehreren Punkten steht dort eine Zeile wie „▸ 6 Punkte: 6 noch zu klären“. Ein Klick klappt sie auf, ein Klick auf einen Punkt springt zu seiner Stelle in der Analyse.
 
 - ✓ Grün: Ursache gefunden und bestätigt.
 - ◐ Gelb: gefunden, einzelne Punkte sind offen (sie stehen dabei), auch jede Analyse ohne Gegenprüfung.
@@ -225,7 +225,7 @@ Arbeitest du mit Claude Code oder Codex auf demselben PC, können sie im Werkzeu
 
 Die Felder stehen in der [Anleitung für Fortgeschrittene](fortgeschritten.md#3-bugreport). In dieser Stufe füllst du sie auf Deutsch aus und übersetzt am Ende.
 
-1. **⇦ Aus Fehlersuche übernehmen** trägt zusätzlich die mögliche Ursache ein (KI und gesicherte Befunde). Prüfe sie: Ist die KI-Erklärung falsch, durch den belegten Text ersetzen. Nach einer KI-Analyse steht in der Kurzfassung ein englischer Vorschlag, bitte prüfen und anpassen. Eigenen Text überschreibt das Werkzeug nicht.
+1. **⇦ Aus dem Fall übernehmen** trägt zusätzlich die mögliche Ursache ein (KI und gesicherte Befunde). Prüfe sie: Ist die KI-Erklärung falsch, durch den belegten Text ersetzen. Nach einer KI-Analyse steht in der Kurzfassung ein englischer Vorschlag, bitte prüfen und anpassen. Eigenen Text überschreibt das Werkzeug nicht.
 2. **Σ Aus dem ganzen Fall …** (neben „Problem“) nimmt alle Runden statt nur die letzte Antwort: lokal oder mit Claude zusammenfassen, in der Vorschau lesen und ändern, ankreuzen, übernehmen. Unten steht, was weggelassen wurde. Wo schon etwas steht, ist der Haken aus. Was dort vorher stand, liegt danach im Debug-Protokoll des Falls (`bugreport_vorher.json`).
 3. Die Lösung kommt aus der Testmod, siehe [Abschnitt 7](#7-testmod).
 4. **🌐 Felder ins Englische (lokal)**: Code, `Schlüssel` und Spieltexte in „…“ bleiben unverändert. Dein Titel bleibt stehen, der englische kommt in das Feld **Titel im Forum (englisch)**. Er gilt im Beitrag, deine Listen zeigen weiter deinen. **↶ Deutsch zurück** holt die deutsche Fassung wieder. Die Warnung „Noch deutsch“ zeigt Reste. Mit **Andere KI** daneben nimmst du eine andere, die eingerichtet ist.

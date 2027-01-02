@@ -149,7 +149,7 @@ from lang import tr
 from tips import tip
 
 APP_DIR = Path(__file__).resolve().parent
-VERSION = "2.9.0"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
+VERSION = "2.10.0"          # Änderungen: versionen.json (Knopf „Version …“ im Werkzeug)
 CONFIG_FILE = APP_DIR / "einstellungen.json"
 PARADOX = Path.home() / "Documents" / "Paradox Interactive" / "Stellaris"      # Standard, änderbar unter ⚙ Einstellungen
 
@@ -1078,6 +1078,7 @@ class App(tk.Tk):
             for kind in ("Text", "Skript", "Event", "Objekt"):      # welche Art es ist, steht in der Spalte
                 tree.tag_configure(kind, foreground=p["fg"])
             tree.tag_configure("Log", foreground=p["bad"])
+            tree.tag_configure("FIRST", background=look.first(p), foreground=p["fg"])
         self.glance_box.show(self.glance_box.data)
         if hasattr(self, "cases_page"):
             self.cases_page.skin.later()
@@ -1217,8 +1218,8 @@ class App(tk.Tk):
         self.tip_mod = tip(self.lbl_mod, "")._tip             # der ganze Pfad
         self.var_mod.trace_add("write", lambda *_: self._show_mod())
         self.var_info = tk.StringVar(value="Bereit.")
-        self.btn_cancel = ttk.Button(top, text="⏹ Abbrechen", style="Stop.TButton", command=self.cancel, state="disabled")      # beide nur zu sehen, solange etwas läuft
-        self.btn_side = ttk.Button(top, text="", style="Small.TButton", command=self.side_go)      # nur zu sehen, solange etwas nebenher läuft
+        self.btn_cancel = ttk.Button(top, text="⏹ Abbrechen", style="SkyStop.TButton", command=self.cancel, state="disabled")      # beide nur zu sehen, solange etwas läuft
+        self.btn_side = ttk.Button(top, text="", style="Sky.TButton", command=self.side_go)      # nur zu sehen, solange etwas nebenher läuft
         for kind in ("TButton", "TMenubutton"):
             self.bind_class(kind, "<Button-1>", self._why_held, add="+")
         self.progress = ttk.Progressbar(top, mode="indeterminate", length=int(20 * self.scale))
@@ -1228,7 +1229,7 @@ class App(tk.Tk):
         self._proc = None        # laufender Claude- oder Codex-Prozess
         self._pictures: list = []                             # Bilder, die Codex mit der nächsten Anfrage bekommt
 
-        # Protokoll und Debug-Verlauf haben eigene Fenster (logwin.py). Der Debug-Verlauf öffnet sich aus „Problem melden“ oder über die Suche oben.
+        # Protokoll und Debug-Verlauf haben eigene Fenster (logwin.py). Beide öffnen sich unten rechts, der Debug-Verlauf auch aus „Problem melden“ und über die Suche oben.
         logf = self.log_row = ttk.Frame(self, padding=(10, 0, 10, 6))
         logf.pack(side="bottom", fill="x")
         self.log_windows: dict[str, logwin.Window] = {}
@@ -1238,8 +1239,12 @@ class App(tk.Tk):
         self.btn_trouble = tip(ttk.Button(logf, text="🛠 Problem melden", style="Small.TButton", command=self.show_trouble),
                                "Etwas am Werkzeug selbst stimmt nicht? Nichts wird von selbst verschickt.")
         self.btn_trouble.pack(side="right", padx=(6, 0))
-        tip(ttk.Button(logf, text="Protokoll", style="Small.TButton", command=self.show_log),
-            "Alle Meldungen seit dem Start.").pack(side="right", padx=6)
+        self.btns_log = []
+        for sign, name, hint, what in (("🩺", "Debug-Verlauf", "Debug-Verlauf: was du bedient hast und was im Hintergrund läuft.", "trace"), ("🗒", "Protokoll", "Protokoll: alle Meldungen seit dem Start.", "log")):
+            b = tip(ttk.Button(logf, text=sign, width=3, style="Small.TButton", command=lambda what=what: logwin.show(self, what)), hint)
+            b.log_name = name                                # im Debug-Verlauf steht der Name, nicht das Zeichen
+            b.pack(side="right", padx=(6, 0))
+            self.btns_log.append(b)
         self.badges: dict[str, ttk.Label] = {}               # jede KI, die der Tester benutzt, mit ihrem Zustand als Wort und Zeichen
         for a in reversed(list(ais.table().values())):
             self.badges[a.id] = lbl = ttk.Label(logf, text=f"{'Ollama' if ais.local(a.id) else a.name}: ?", style="Badge.TLabel")
@@ -3730,7 +3735,7 @@ class App(tk.Tk):
         self._claims, self._replaced = [], False
         evidence = "\n".join((ctx, desc, task))
         if here and not chain.has_script_evidence(ctx) and not chain.is_text_issue(desc, task, ctx):
-            self.var_info.set("Hinweis: Kein Event und keine Auslösekette gefunden – besser error.log auswerten (Reiter „Log-Fehler“) "
+            self.var_info.set("Hinweis: Kein Event und keine Auslösekette gefunden – besser error.log auswerten (Bereich „Mod prüfen“, „Log-Fehler“) "
                               "oder Claude nehmen." if self.report_page.multiplayer else
                               "Hinweis: Kein Event und keine Auslösekette gefunden – besser den Schlüssel aus dem "
                               "Debug-Tooltip ergänzen oder Claude nehmen.")
@@ -5079,7 +5084,6 @@ class App(tk.Tk):
         self._verdict = d.get("verdict", "")
         self._result = d.get("result", "")
         self._glance = glance.of(d)
-        self.glance_box.show({} if case and case == self._ai_of else self._glance)
         self._save_states = None
         self._save_text, self._save_facts = d.get("save_text", ""), d.get("save_facts", [])
         self._bug_facts, self._claude_session = d.get("facts", []), d.get("claude_session", "")
@@ -5089,6 +5093,7 @@ class App(tk.Tk):
         if d.get("bugreport") and hasattr(self, "report_page"):
             self.report_page.import_(d["bugreport"], d.get("images", []), fixed=bool(d.get("link")) or d.get("status", "") not in cases.UNSENT)
         self.report_page.load_status(d.get("status", ""), d.get("link", ""))
+        self.glance_box.show({} if case and case == self._ai_of else self._glance)      # erst jetzt: Der Rat hängt am Status dieses Falls, vorher steht dort noch der vorige
 
     def archive_case(self):
         """Gewählten Fall (oder auf Wunsch alle anderen) nach faelle/_archiv verschieben – nichts wird gelöscht."""

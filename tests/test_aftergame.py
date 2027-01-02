@@ -88,6 +88,9 @@ class InTheTool(AppCase):
         app.txt_desc.insert("1.0", "offener Fall")
         w = ag.Window(app, self.left())
         self.assertIn("1 h 7 min", w.winfo_children()[0].winfo_children()[0].cget("text"))
+        self.assertEqual((w.var_how.get(), w.btn.cget("text")), ("each", "→ 2 Entwürfe anlegen"))      # zwei verschiedene Ursachen
+        w.row_how.winfo_children()[0].invoke()
+        self.assertEqual(w.btn.cget("text"), "→ Entwurf anlegen")
         w.btn.invoke()
         self.wait(lambda: "Entwurf angelegt" in app.var_info.get())
         found = [json.loads(f.read_text(encoding="utf-8")) for f in app.CASES.glob("*.json")]
@@ -95,6 +98,35 @@ class InTheTool(AppCase):
         self.assertIn("Broken effect new_thing", d["desc"])
         self.assertEqual((d["status"], len(d["log_ids"]), len(d["images"]), len(d["bugreport"]["saves"]), d["bugreport"]["vars"]["empire"]), ("Entwurf", 2, 1, 1, "Undine-Reich"))
         self.assertEqual((app.txt_desc.get("1.0", "end").strip(), app.images, app.report_page.saves), ("offener Fall", [], []))
+
+    def test_one_case_per_cause(self):
+        app, left = self.app, self.left()
+        ship = "Name list [{}] failed to generate a ship class name for ship size [{}] even after falling back"
+        left.errors = [el.Entry("namelist.cpp:834", ship.format(a, b)) for a in ("LITHOID2", "AVI3") for b in ("saber", "strike", "a", "b", "c", "d", "e")]
+        w = ag.Window(app, left)
+        self.assertEqual((len(w.tree.selection()), w.var_how.get(), w.btn.cget("text")), (14, "one", "→ Entwurf anlegen"))      # Gleichartiges ist ganz vorgewählt
+        w.destroy()
+        d = ag.draft(left, left.errors, "", "beta", "", "")
+        self.assertEqual((d["desc"].count("Bedeutung:"), d["desc"].count("7 ×: saber, strike, a, b, c, d, e"), "(+" in d["desc"]), (2, 2, False))
+        self.assertIn("Name list […]", d["title"])
+        left.errors.append(el.Entry("effect.cpp:9", "Broken effect new_thing in events/b.txt line: 7"))
+        w = ag.Window(app, left)
+        self.assertEqual(w.btn.cget("text"), "→ 2 Entwürfe anlegen")
+        self.assertIn("2 verschiedene", ag.draft(left, left.errors, "", "beta", "", "")["title"])
+        w.btn.invoke()
+        self.wait(lambda: "2 Entwürfe angelegt" in app.var_info.get())
+        found = sorted((json.loads(f.read_text(encoding="utf-8")) for f in app.CASES.glob("*.json")), key=lambda d: -len(d["log_ids"]))
+        self.assertEqual([len(d["bugreport"].get("saves", [])) for d in found], [1, 0])        # Spielstand nur im ersten
+
+    def test_the_version_the_game_was_started_with(self):
+        """Fork holte während des Spielens eine neue Beta, im Bericht stand dann deren Version oder eine noch ältere (G343)."""
+        on, got, now = [False], [], ["alt"]
+        watch = ag.Watch(self.app, lambda: on[0])
+        with mock.patch.object(watch, "gather", lambda s, e, v="": got.append(v)), mock.patch.object(ag, "keep_logs", lambda app, late=False, running=None, started="": got.append(started)), \
+                mock.patch.object(self.app, "version_now", lambda: now[0]), mock.patch.object(self.app, "after", lambda ms, fn=None: fn()):
+            for on[0], now[0] in ((False, "alt"), (True, "alt"), (True, "neu"), (False, "neu")):
+                watch.look()
+        self.assertEqual(got, ["alt", "alt"])
 
     def test_known_messages_are_explained(self):
         app, left = self.app, self.left()
@@ -124,7 +156,7 @@ class InTheTool(AppCase):
     def test_watch_sees_start_and_end_once(self):
         on, got = [False], []
         watch = ag.Watch(self.app, lambda: on[0])
-        with mock.patch.object(watch, "gather", lambda s, e: got.append((s, e))), mock.patch.object(self.app, "after", lambda ms, fn=None: fn()):
+        with mock.patch.object(watch, "gather", lambda s, e, v="": got.append((s, e))), mock.patch.object(self.app, "after", lambda ms, fn=None: fn()):
             for state in (False, True, True, False, False):
                 on[0] = state
                 watch.look()

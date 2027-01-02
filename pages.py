@@ -224,7 +224,7 @@ class ReportPage(stepkeys.StepKeys):
         b = ttk.Frame(sh)
         b.pack(fill="x", pady=2)
         ttk.Button(b, text="Dateien …", command=self.pick_shots).pack(side="left")
-        ttk.Button(b, text="Aus Fehlersuche", command=self.shot_from_bug).pack(side="left", padx=4)
+        ttk.Button(b, text="Aus dem Fall", command=self.shot_from_bug).pack(side="left", padx=4)
         tip(ttk.Button(b, text="✕", width=3, command=lambda: self._remove(self.lst_shots, self.shots)), "Markierte Bilder entfernen.").pack(side="left")
         self._att_row, self.var_upload = att, tk.BooleanVar(value=False)
         self.chk_upload = ttk.Checkbutton(left, variable=self.var_upload, command=self._link_saves)      # nur zu sehen, wenn es etwas zu verweisen gibt
@@ -289,7 +289,7 @@ class ReportPage(stepkeys.StepKeys):
             side="left")
         bt = ttk.Frame(left)
         bt.pack(fill="x", pady=6)
-        ttk.Button(bt, text="⇦ Aus Fehlersuche übernehmen", command=self.from_bugsearch).pack(side="left")
+        ttk.Button(bt, text="⇦ Aus dem Fall übernehmen", command=self.from_bugsearch).pack(side="left")
         self.btn_tr = aibutton.Button(bt, app, "ollama", other="Felder ins Englische", text="🌐 Felder ins Englische (lokal)", command=lambda: self.translate())
         self.btn_tr.pack(side="left", padx=6)
         self.more_tr = aibutton.More(bt, app, self.btn_tr, "Felder ins Englische", lambda engine: self.translate(engine=engine))
@@ -893,7 +893,7 @@ class ReportPage(stepkeys.StepKeys):
         for img in self.app.images:
             self.add_shot(img)
         if not self.app.images:
-            messagebox.showinfo("Screenshot", "In der Fehlersuche ist kein Bild angehängt.")
+            messagebox.showinfo("Screenshot", "Am Fall hängt kein Bild.")
 
     def bring_shots(self):
         """Bilder der Fehlersuche kommen von selbst, auch später angehängte, bis jemand die Liste hier selbst ändert. So kommt Entferntes nicht wieder.
@@ -904,8 +904,8 @@ class ReportPage(stepkeys.StepKeys):
         for img in list(self.app.images):
             self.add_shot(img)
         if n := len(self.shots) - before:
-            self.app.var_info.set("1 Bild aus der Fehlersuche übernommen. ✕ nimmt es nur aus dem Bericht." if n == 1 else
-                                  f"{n} Bilder aus der Fehlersuche übernommen. ✕ nimmt sie nur aus dem Bericht.")
+            self.app.var_info.set("1 Bild aus dem Fall übernommen. ✕ nimmt es nur aus dem Bericht." if n == 1 else
+                                  f"{n} Bilder aus dem Fall übernommen. ✕ nimmt sie nur aus dem Bericht.")
 
     def typed(self) -> dict[str, str]:
         """Felder mit eigenem Inhalt. Was das Werkzeug von selbst eingetragen hat, zählt nicht."""
@@ -2902,7 +2902,7 @@ class NewsPage:
         self.shown.sort(key=whatnext.order)
         self.tree.delete(*self.tree.get_children())
         for i, c in enumerate(self.shown[:5000]):
-            self.tree.insert("", "end", iid=str(i), tags=("FEHLT_BEIDE",) if c.hint else (),
+            self.tree.insert("", "end", iid=str(i), tags=("FIRST",) if c.hint else (),
                              values=(tr(whatnext.LEVELS[whatnext.level(c)]), whatnext.about(c), tr(c.kind), c.name, whatnext.gap_word(c), tr(c.state), f"{tr(c.need)} ({tr(c.why)})" if c.need else "", c.file))
 
     def show(self):

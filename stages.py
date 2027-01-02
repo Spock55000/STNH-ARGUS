@@ -18,6 +18,7 @@ from tkinter import ttk
 
 import bugsearch
 import cases as cs
+import errorlog
 import localtools
 import places
 import precheck
@@ -26,6 +27,7 @@ MARK = "TEILERGEBNISSE ZUSAMMENFÜHREN"           # daran erkennt das Debug-Prot
 MOST = 12                                        # mehr Schritte zeigt das Fenster nicht einzeln
 ITEM = re.compile(r"^[ \t]*(?:\(?\d{1,2}[.)]|[a-z]\)|[-*•–▪])[ \t]+(\S.*)$")
 HEADS = ("Ursache", "Lösung", "Textänderungen", "Dateien", "Kurzfassung", "Discord")
+REST = re.compile(r"…\s*\(\+\d+\)")               # „… (+5)“ stand bis 2.9.0 in Entwürfen aus dem error.log und ist kein Punkt
 UNCLEAR, DONE = "unklar", "fertig"
 
 
@@ -38,7 +40,8 @@ def _list(text: str) -> list[str]:
     out: list[str] = []
     for line in text.splitlines():
         if m := ITEM.match(line):
-            out.append(m.group(1).strip())
+            if not REST.fullmatch(m.group(1).strip()):
+                out.append(m.group(1).strip())
         elif out and line.strip():
             out[-1] += " " + line.strip()
     return out
@@ -59,13 +62,35 @@ def points(desc: str, task: str) -> list[str]:
     return found[:MOST - 1] + ([" / ".join(found[MOST - 1:])] if len(found) >= MOST else [])
 
 
-def fresh(desc: str, task: str, old: dict | None = None) -> dict:
-    """Schritte für diesen Fall. Was für denselben Punkt schon fertig ist, bleibt."""
+def fresh(desc: str, task: str, old: dict | None = None, together: bool = False) -> dict:
+    """Schritte für diesen Fall. Was für denselben Punkt schon fertig ist, bleibt. together: Gleiches gleich zusammenlegen, in einer Reihe fragt kein Fenster danach."""
+    if together:
+        state = fresh(desc, task, old)
+        return state | {"steps": [{k: v for k, v in s.items() if k != "parts"} for s in joined(state["steps"])]}
     old = old if isinstance(old, dict) and not old.get("done") else {}
     if old.get("about") == [desc, task] and old.get("steps"):
-        return old
+        kept = [s for s in old["steps"] if not REST.fullmatch(s["text"].strip())]
+        return old if len(kept) == len(old["steps"]) else old | {"steps": kept}
     have = {s["text"]: s for s in old.get("steps", []) if isinstance(s, dict) and s.get("answer")}
     return {"about": [desc, task], "steps": [have.get(p, {"text": p, "answer": "", "state": ""}) for p in points(desc, task)]}
+
+
+def joined(steps: list[dict]) -> list[dict]:
+    """Offene Schritte, die sich nur in einem Wort unterscheiden, werden einer („parts“ = die einzelnen). Was eine Antwort hat, bleibt für sich."""
+    still = [s for s in steps if not s.get("answer") and s["text"].strip()]
+    out, skip = [], set()
+    first = {at[0]: (at, text, values) for at, text, values in errorlog.alike([s["text"].strip() for s in still]) if values}
+    for s in steps:
+        if id(s) in skip:
+            continue
+        n = next((i for i, x in enumerate(still) if x is s), -1)
+        if n not in first:
+            out.append(s)
+            continue
+        at, text, values = first[n]
+        skip |= {id(still[i]) for i in at}
+        out.append({"text": f"{text} (… = {', '.join(values)})", "answer": "", "state": "", "parts": [still[i] for i in at]})
+    return out
 
 
 def next_step(state: dict) -> int:
@@ -199,7 +224,7 @@ class Window(tk.Toplevel):
     def __init__(self, app, state: dict, go):
         """go(Stand der Schritte oder None = alles in einer Anfrage)"""
         super().__init__(app)
-        self.app, self.case, self.state, self.go = app, app.case_id(), state, go
+        self.app, self.case, self.plan, self.go = app, app.case_id(), state, go
         self.rows: list[tuple[tk.BooleanVar, tk.StringVar, dict]] = []
         self.title("In mehreren Schritten analysieren")
         places.remember(app, self, "stages", (int(900 * app.scale), int(480 * app.scale)))
@@ -219,9 +244,14 @@ class Window(tk.Toplevel):
         ttk.Button(low, text="＋ Schritt", command=lambda: self.add({"text": "", "answer": "", "state": ""}).focus_set()).pack(side="left")
         self.var_info = tk.StringVar(self)
         app._wrapped(ttk.Label(f, textvariable=self.var_info, style="Muted.TLabel")).pack(side="bottom", fill="x", pady=(6, 0))
+        steps, self.var_same = joined(state["steps"]), tk.BooleanVar(self, False)
+        if len(steps) < len(state["steps"]):                 # vorgewählt: Gleiches nur einmal untersuchen
+            self.var_same.set(True)
+            same = sum(len(s["parts"]) for s in steps if s.get("parts"))
+            ttk.Checkbutton(f, variable=self.var_same, command=self.regroup, text=f"Diese {same} Punkte sehen gleich aus. Zusammen untersuchen?").pack(anchor="w", pady=(0, 6))
         self.box = ttk.Frame(f)
         self.box.pack(fill="both", expand=True)
-        for s in state["steps"]:
+        for s in steps:
             self.add(s)
         self.bind("<Escape>", lambda e: self.destroy())
         if next_step(state):
@@ -249,8 +279,21 @@ class Window(tk.Toplevel):
         out = []
         for on, text, s in self.rows:
             if on.get() and (t := text.get().strip()):
-                out.append(s if t == s["text"] else {"text": t, "answer": "", "state": ""})
+                out.append({k: v for k, v in s.items() if k != "parts"} if t == s["text"] else {"text": t, "answer": "", "state": ""})
         return out
+
+    def refill(self, steps: list[dict]):
+        for w in self.box.winfo_children():
+            w.destroy()
+        self.rows = []
+        for s in steps:
+            self.add(s)
+        self.count()
+
+    def regroup(self):
+        """Haken gesetzt oder weggenommen. Was inzwischen geändert wurde, bleibt."""
+        now = [s if t.get().strip() == s["text"] else {"text": t.get(), "answer": "", "state": ""} for _, t, s in self.rows]
+        self.refill(joined(now) if self.var_same.get() else [x for s in now for x in s.get("parts") or [s]])
 
     def count(self):
         steps = self.chosen()
@@ -261,18 +304,16 @@ class Window(tk.Toplevel):
     def restart(self):
         for _, _, s in self.rows:
             s.update(answer="", state="")
-        self.state["steps"] = [s for _, _, s in self.rows]
+        self.plan["steps"] = [s for _, _, s in self.rows]
         self.again.destroy()
-        for w in self.box.winfo_children():
-            w.destroy()
-        steps, self.rows = [s | {"text": t.get()} for _, t, s in self.rows], []
-        for s in steps:
-            self.add(s)
+        self.refill([s | {"text": t.get()} for _, t, s in self.rows])
         self.var_info.set("")
-        self.count()
 
     def start(self):
-        self.leave(self.state | {"steps": self.chosen()})
+        if len(self.rows) == 1 and self.rows[0][2].get("parts") and self.chosen() and self.rows[0][1].get().strip() == self.rows[0][2]["text"]:
+            self.leave(None)                                 # alles ist dasselbe: Eine einzige Anfrage genügt, sie bekommt die ganze Beschreibung
+            return
+        self.leave(self.plan | {"steps": self.chosen()})
 
     def leave(self, state: dict | None):
         app = self.app

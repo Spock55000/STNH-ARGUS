@@ -75,11 +75,11 @@ class Settings(tk.Toplevel):
         low = ttk.Frame(f)
         low.pack(side="bottom", fill="x", pady=(12, 0))
         ttk.Button(low, text="Schließen", command=self.close).pack(side="right")
-        self.keys = [k for k in PAGES if k != "ai" or app.expert]      # KI gibt es nur in „Experte“
-        self.nav = tk.Listbox(f, width=17, height=len(self.keys), relief="flat", highlightthickness=0, borderwidth=0, activestyle="none", exportselection=False, font=("Segoe UI", 12))
+        self.parts = [k for k in PAGES if k != "ai" or app.expert]      # KI gibt es nur in „Experte“
+        self.nav = tk.Listbox(f, width=17, height=len(self.parts), relief="flat", highlightthickness=0, borderwidth=0, activestyle="none", exportselection=False, font=("Segoe UI", 12))
         self.nav.pack(side="left", fill="y", padx=(0, 16))
         self.nav.log_name = "Bereich"
-        self.nav.bind("<<ListboxSelect>>", lambda e: self.nav.curselection() and self.open(self.keys[self.nav.curselection()[0]]))
+        self.nav.bind("<<ListboxSelect>>", lambda e: self.nav.curselection() and self.open(self.parts[self.nav.curselection()[0]]))
         app.texts_extra.append(self.nav)
         self.nav.bind("<Destroy>", lambda e: self.nav in app.texts_extra and app.texts_extra.remove(self.nav))
         self.stage = ttk.Frame(f)
@@ -88,7 +88,7 @@ class Settings(tk.Toplevel):
         self.stage.grid_columnconfigure(0, weight=1)
         self.pages: dict[str, ttk.Frame] = {}
         self.notes: list[ttk.Label] = []
-        for key in self.keys:
+        for key in self.parts:
             name = PAGES[key]
             self.pages[key] = ttk.Frame(self.stage)
             ttk.Label(self.pages[key], text=name, style="Title.TLabel").pack(anchor="w", pady=(0, 6))
@@ -96,7 +96,7 @@ class Settings(tk.Toplevel):
         self.protocol("WM_DELETE_WINDOW", self.close)
         self.bind("<Escape>", lambda e: self.close())
         self.now = ""
-        self.open(page if page in self.keys else app.cfg.get("settings_page") if app.cfg.get("settings_page") in self.keys else "general")
+        self.open(page if page in self.parts else app.cfg.get("settings_page") if app.cfg.get("settings_page") in self.parts else "general")
         app.apply_theme()                                    # ruft auch relabel
         self.relabel()
         self.update_idletasks()
@@ -115,8 +115,8 @@ class Settings(tk.Toplevel):
             if self.app.cfg.get("settings_page") != key:
                 self.app.set_option("settings_page", key)
         self.nav.selection_clear(0, "end")
-        self.nav.selection_set(self.keys.index(key))
-        self.nav.activate(self.keys.index(key))
+        self.nav.selection_set(self.parts.index(key))
+        self.nav.activate(self.parts.index(key))
 
     def _fit(self):
         """So groß wie der größte Bereich, dann ändert sich beim Wechseln nichts."""
@@ -325,7 +325,7 @@ class Settings(tk.Toplevel):
         self.stands.pack(fill="x")
         ttk.Label(page, style="Muted.TLabel", text="✓ = gefunden. Das Werkzeug liest dort nur, es ändert nichts.").pack(anchor="w")
 
-    HOW = "1. In der Fehlersuche „📋 Prompt kopieren“ öffnen und „für den Browser“ wählen.\n2. Im Browser bei ChatGPT einfügen, Bilder zum Fehler dazu ins Eingabefeld ziehen.\n3. Die ganze Antwort kopieren und mit „📥 KI-Antwort einfügen …“ in den Fall holen."
+    HOW = "1. Im Fall unter „Suchen“ „📋 Prompt kopieren“ öffnen und „für den Browser“ wählen.\n2. Im Browser bei ChatGPT einfügen, Bilder zum Fehler dazu ins Eingabefeld ziehen.\n3. Die ganze Antwort kopieren und mit „📥 KI-Antwort einfügen …“ in den Fall holen."
 
     def _page_ai(self, page):
         self.roll = flow.Scroll(page, self.app.scale, (0, 0, int(20 * self.app.scale), 0))        # der Bereich ist höher als die anderen, das Fenster soll nicht mitwachsen
@@ -467,7 +467,7 @@ class Settings(tk.Toplevel):
     def _cloud(self, page, p: cloud.Provider):
         """Eine KI im Internet: Schlüssel, Modell, Verbindung prüfen. Das Feld zeigt den gespeicherten Schlüssel nie."""
         app, s = self.app, self.app.scale
-        place = self.item(page, p.name, f"Mit deinem eigenen Schlüssel von {p.company}. Danach gibt es in der Fehlersuche den Knopf „Mit {p.name} analysieren“. Der Schlüssel liegt nur im Anmeldespeicher von Windows.", under=True)
+        place = self.item(page, p.name, f"Mit deinem eigenen Schlüssel von {p.company}. Danach gibt es im Fall den Knopf „Mit {p.name} analysieren“. Der Schlüssel liegt nur im Anmeldespeicher von Windows.", under=True)
         row = ttk.Frame(place)
         row.pack(fill="x")
         ttk.Label(row, text="Schlüssel:").pack(side="left")
@@ -776,9 +776,9 @@ class Settings(tk.Toplevel):
                 continue
             fine = fine and ok
             mark.configure(text="✓" if ok else "✗", foreground=self.app.pal["ok" if ok else "warn"])
-        at = self.keys.index(self.now)
+        at = self.parts.index(self.now)
         self.nav.delete(0, "end")
-        for key, name in ((k, PAGES[k]) for k in self.keys):
+        for key, name in ((k, PAGES[k]) for k in self.parts):
             self.nav.insert("end", f" {tr(name)}" + ("  ⚠" if key == "folders" and not fine else ""))
         self.nav.selection_set(at)
         self.nav.activate(at)

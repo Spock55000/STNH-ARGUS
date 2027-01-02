@@ -92,7 +92,7 @@ class Panel(ttk.Frame):
         self.btn_kind.menu.configure(postcommand=lambda: self.fill_kinds(self.btn_kind.menu))
         self.btn_kind.configure(menu=self.btn_kind.menu)
         self.btn_kind.pack(side="left")
-        self.btn_use = tip(ttk.Button(low, text="✓ Hieraus berichten", command=self.use), "Fehlersuche und Berichte lesen danach aus diesem Ordner. Das geht nur mit Beta oder Veröffentlicht.")
+        self.btn_use = tip(ttk.Button(low, text="✓ Hieraus berichten", command=self.use), "Fälle und Berichte lesen danach aus diesem Ordner. Das geht nur mit Beta oder Veröffentlicht.")
         self.btn_use.pack(side="left", padx=6)
         self.btn_name = tip(ttk.Button(low, text="✎ Name …", command=self.name_it), "Gibt der Fassung einen eigenen Namen. Er steht nur bei dir.")
         self.btn_name.pack(side="left")

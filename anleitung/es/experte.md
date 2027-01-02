@@ -162,7 +162,7 @@ Lo que la [caza de errores](fortgeschritten.md#2-caza-de-errores) dice sobre la 
 
 ### Analizar
 
-Encima del resultado hay un recuadro de color: ¿Qué es? ¿Cuál es la solución? ¿Qué haces ahora? Un clic en la línea de color lo pliega. No entra en el informe de error.
+Encima del resultado hay un recuadro de color: ¿Qué es? ¿Cuál es la solución? ¿Qué haces ahora? Un clic en la línea de color lo pliega. No entra en el informe de error. El recuadro ocupa como máximo cerca del 40 % de la altura; debajo siempre se ve el análisis. Lo que no cabe se puede desplazar dentro. Si hay varios puntos, aparece una línea que los resume, con «▸» delante. Un clic la despliega y un clic en un punto lleva a su lugar en el análisis.
 
 - ✓ Verde: causa encontrada y confirmada.
 - ◐ Amarillo: encontrada, con puntos abiertos (se indican), también todo análisis sin verificación cruzada.
@@ -225,7 +225,7 @@ Si trabajas con Claude Code o Codex en el mismo PC, pueden consultar cosas en la
 
 Los campos están en la [guía para nivel avanzado](fortgeschritten.md#3-informe-de-error). En este nivel los rellenas en tu idioma y traduces al final.
 
-1. **⇦ Tomar de caza de errores** escribe además la posible causa (de la IA y de los hallazgos verificados). Revísala: si la explicación de la IA es errónea, sustitúyela por el texto demostrado. Después de un análisis IA, en el resumen hay una propuesta en inglés; revísala y ajústala. La herramienta no sobrescribe tu propio texto.
+1. **⇦ Tomar del caso** escribe además la posible causa (de la IA y de los hallazgos verificados). Revísala: si la explicación de la IA es errónea, sustitúyela por el texto demostrado. Después de un análisis IA, en el resumen hay una propuesta en inglés; revísala y ajústala. La herramienta no sobrescribe tu propio texto.
 2. **Σ De todo el caso …** (junto a «Problema») usa todas las rondas y no solo la última respuesta: resume en local o con Claude, léelo y cámbialo en la vista previa, márcalo y aplícalo. Abajo pone lo que se ha omitido. Donde ya hay algo, la casilla está desmarcada. Lo que había antes queda después en el registro de depuración del caso (`bugreport_vorher.json`).
 3. La solución viene del mod de prueba, ver la [sección 7](#7-mod-de-prueba).
 4. **🌐 Traducir campos al inglés (local)**: el código, las `Schlüssel` y los textos del juego entre «…» no cambian. Tu título se queda, y el inglés va al campo **Título en el foro (inglés)**. Vale en la publicación; tus listas siguen mostrando el tuyo. **↶ Deshacer traducción** recupera la versión alemana. El aviso «Parte sigue en alemán» muestra los restos. Con **Otra IA** al lado usas otra que tengas configurada.

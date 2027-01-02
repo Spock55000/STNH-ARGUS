@@ -185,5 +185,23 @@ class Windows(AppCase):
                 self.assertEqual(int(str(st.lookup("TRadiobutton", "indicatorsize"))), int(13 * app.scale))
 
 
+class OnTheHeader(AppCase):
+    def test_no_dark_square_around_cancel(self):
+        """Hinter den runden Ecken lag die Farbe des Fensters statt das Blau des Kopfs (G344)."""
+        app = self.app
+        app.cfg["form"] = look.ROUND
+        app.apply_theme()
+        for name in ("sky_stop", "sky_stop_lit", "sky_stop_focus", "sky_button_off"):
+            self.assertEqual("#%02x%02x%02x" % app.look.images[name].get(0, 0), look.SKY[1], name)
+        self.assertTrue(all(str(b.cget("style")).startswith("Sky") for b in (app.btn_cancel, app.btn_side)))
+
+    def test_both_logs_open_from_the_lowest_row(self):
+        app = self.app
+        self.assertEqual([b.log_name for b in app.btns_log], ["Debug-Verlauf", "Protokoll"])
+        for b in app.btns_log:
+            b.invoke()
+        self.assertEqual(sorted(k for k, w in app.log_windows.items() if w.winfo_exists()), ["log", "trace"])
+
+
 if __name__ == "__main__":
     unittest.main()

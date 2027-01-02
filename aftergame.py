@@ -30,7 +30,7 @@ from lang import tr
 OPTION = "after_game"
 EVERY = 15000                                   # Millisekunden zwischen zwei Blicken
 SHOTS = (".png", ".jpg", ".jpeg", ".webp")
-FEW = 5                                         # so viele Meldungen stehen im Entwurf wörtlich
+FEW = 5                                         # so viele Ursachen sind vorgewählt
 
 
 @dataclass
@@ -106,11 +106,11 @@ def collect(start: float, end: float, log_dir: Path, save_root: Path, stands: el
     return left
 
 
-def keep_logs(app, late: bool = False, running=None) -> None:
-    """Logs der letzten Partie sichern, im Hintergrund. late: beim eigenen Start nachholen, solange Stellaris sie noch nicht geleert hat."""
+def keep_logs(app, late: bool = False, running=None, started: str = "") -> None:
+    """started: Version der Mod beim Start des Spiels. Logs der letzten Partie sichern, im Hintergrund. late: beim eigenen Start nachholen, solange Stellaris sie noch nicht geleert hat."""
     if not app.cfg.get(gamelogs.OPTION, True) or not app.cfg.get("log_dir") or late and (running or (lambda: winhelp.running("stellaris.exe")))():
         return
-    mod = "" if late else rp.mod_hash(app.version)           # später kann längst eine andere Fassung da sein
+    mod = "" if late else started or app.version_now()       # später kann längst eine andere Fassung da sein
     log_dir, saves, store, limit = Path(app.cfg["log_dir"]), app.save_root, gamelogs.Store(app.app_dir / gamelogs.FOLDER), app.cfg.get(gamelogs.LIMIT)
 
     def work():
@@ -130,6 +130,7 @@ class Watch:
     def __init__(self, app, running=None):
         self.app, self.running = app, running or (lambda: winhelp.running("stellaris.exe"))
         self.start = 0.0                        # seit wann es läuft, 0 = läuft nicht
+        self.loaded = ("", "")                  # (Fassung, Version) im Ordner der Mod, als es startete. Holt Fork währenddessen eine neue, hat das Spiel sie nicht geladen
 
     def run(self):
         try:
@@ -145,13 +146,15 @@ class Watch:
         on, now = self.running(), time.time()
         if on and not self.start:
             self.start = self.began(now)
+            self.loaded = (app.edition, app.version_now()) if now - self.start < 2 * 60 + EVERY / 1000 else ("", "")      # lief es schon länger, weiß nur Git, was damals da war
             app.activity.note("Spiel", "Stellaris läuft")
         elif not on and self.start:
             start, self.start = self.start, 0.0
             app.activity.note("Spiel", "Stellaris ist beendet")
-            app.after(4000, lambda: keep_logs(app))            # Log und Spielstand sind dann fertig geschrieben
+            started = self.loaded[1] if self.loaded[0] == app.edition else ""
+            app.after(4000, lambda: keep_logs(app, started=started))            # Log und Spielstand sind dann fertig geschrieben
             if app.cfg.get(OPTION, True):
-                app.after(4000, lambda: self.gather(start, now))
+                app.after(4000, lambda: self.gather(start, now, started))
 
     def began(self, now: float) -> float:
         """Lief das Spiel schon vor dem Werkzeug, verrät system.log den Beginn: Stellaris schreibt es beim Start."""
@@ -161,14 +164,14 @@ class Watch:
             return now - EVERY / 1000
         return at - 60 if now - 12 * 3600 < at < now else now - EVERY / 1000
 
-    def gather(self, start: float, end: float):
+    def gather(self, start: float, end: float, started: str = ""):
         app = self.app
         log_dir, saves, stands = Path(app.cfg.get("log_dir", "")), app.save_root, app.stands
-        mod, installed, played = Path(app.var_mod.get()), rp.mod_hash(app.version), app.played()
+        mod, installed, played = Path(app.var_mod.get()), app.version_now(), app.played()
 
         def work():
             try:
-                left = collect(start, end + 10, log_dir, saves, stands, el.LogVersions(mod, installed, played))
+                left = collect(start, end + 10, log_dir, saves, stands, el.LogVersions(mod, installed, played, started))
             except Exception as exc:  # noqa: BLE001 – nur eine Zugabe, darf nie stören
                 app.q.put(("info", f"Übersicht nach dem Spielen nicht möglich: {exc}"))
                 return
@@ -190,13 +193,12 @@ def show(app, left: Left):
 # --------------------------------------------------------------------------
 
 def draft(left: Left, errors: list[el.Entry], game: str, edition: str, version: str, system: str) -> dict:
-    code = lambda t: "`" + t.replace("`", "'").replace("\n", " ")[:600] + "`"
     lines = [tr("Nach dem Spielen am") + time.strftime(" %d.%m.%Y, %H:%M", time.localtime(left.start)) + time.strftime("–%H:%M", time.localtime(left.end))]
     if errors:
-        lines += ["", tr("Neu im error.log:")] + ["- " + code(e.text) + (f"\n  {tr('Bedeutung:')} {tr(told)}" if (told := errorhelp.explain(e.text)[0]) else "") for e in errors[:FEW]] + ([f"- … (+{len(errors) - FEW})"] if len(errors) > FEW else [])
+        lines += ["", tr("Neu im error.log:")] + el.listed(errors, lambda t: f"{tr('Bedeutung:')} {tr(told)}" if (told := errorhelp.explain(t)[0]) else "")
     if left.crash:
         lines += ["", tr("Stellaris ist abgestürzt:") + " " + left.crash.when]
-    title = f"error.log: {errors[0].text.splitlines()[0]}"[:90] if errors else ""
+    title = f"error.log: {el.shared(errors) or tr(f'{len(el.causes(errors))} verschiedene Meldungen')}"[:90] if errors else ""
     refs = list(dict.fromkeys(f for e in errors for f, _ in e.refs))
     return {"when": time.strftime("%Y-%m-%d %H:%M"), "title": f"{tr('Stellaris ist abgestürzt:')} {left.crash.when}" if left.crash else title or lines[0], "desc": "\n".join(lines), "status": "Entwurf",
             "log_ids": {"log " + e.id: e.text.split("\n")[0][:80] for e in errors[:300]},
@@ -248,14 +250,48 @@ class Window(tk.Toplevel):
         if n:
             self.lbl_told = app._wrapped(ttk.Label(f, text="Eine Zeile anklicken: Bekannte Meldungen werden hier erklärt."))
             self.lbl_told.pack(side="bottom", fill="x", pady=(6, 0))
+            how = self.row_how = ttk.Frame(f)
+            how.pack(side="bottom", fill="x", pady=(6, 0))
+            self.var_how, self.chosen = tk.StringVar(self, "one"), False      # chosen: selbst gewählt, dann ändert die Markierung nichts mehr daran
+            for key, text in (("one", "Ein Sammelfall"), ("each", "Je Ursache ein Fall")):
+                ttk.Radiobutton(how, text=text, value=key, variable=self.var_how, command=lambda: (setattr(self, "chosen", True), self.count())).pack(side="left", padx=(0, 12))
+            self.lbl_how = app._wrapped(ttk.Label(how, style="Muted.TLabel"))
+            self.lbl_how.pack(side="left", fill="x", expand=True)
             self.tree = app._tree(f, (("n", "Anzahl", 70, False), ("text", "Meldung", 470, True), ("worth", "Lohnt sich ein Entwurf?", 230, False)))
             told = [errorhelp.explain(e.text) for e in left.errors[:300]]
             for k, e in enumerate(left.errors[:300]):
                 self.tree.insert("", "end", iid=str(k), values=(e.count, e.text.split("\n")[0], tr(told[k][1])))
-            self.tree.selection_set([str(k) for k, (_, worth) in enumerate(told) if worth != errorhelp.NO][:FEW])      # was sich nicht lohnt, ist nicht vorgewählt
-            self.tree.bind("<<TreeviewSelect>>", lambda e: self.explain())
+            at = {id(e): str(k) for k, e in enumerate(left.errors[:300])}
+            worth = [e for k, e in enumerate(left.errors[:300]) if told[k][1] != errorhelp.NO]      # was sich nicht lohnt, ist nicht vorgewählt
+            self.tree.selection_set([at[id(e)] for es in el.causes(worth)[:FEW] for e in es])       # Gleichartiges gehört dazu, sonst fehlte die Hälfte
+            self.tree.bind("<<TreeviewSelect>>", lambda e: (self.explain(), self.count()))
         self.bind("<Escape>", lambda e: self.destroy())
+        for v in (self.var_crash, self.var_save, *(v for v, _ in self.var_shots)):
+            v.trace_add("write", lambda *_: self.count())
         app.apply_theme()
+        self.count()
+
+    def picked(self) -> list[el.Entry]:
+        return [self.left.errors[int(i)] for i in self.tree.selection()] if self.tree else []
+
+    def parts(self) -> list[list[el.Entry]]:
+        """Meldungen je Entwurf. Bei „Je Ursache“ bekommt ein Absturz seinen eigenen Fall, er steht dann vorn."""
+        errors = self.picked()
+        if not errors or self.var_how.get() == "one":
+            return [errors]
+        return ([[]] if self.left.crash and self.var_crash.get() else []) + el.causes(errors)
+
+    def count(self):
+        """Knopf und Zeile sagen vorher, wie viele Fälle entstehen."""
+        if self.tree:
+            n = len(el.causes(self.picked()))
+            if not self.chosen:
+                self.var_how.set("each" if n > 1 and not (self.left.crash and self.var_crash.get()) else "one")
+            extra = self.var_how.get() == "each" and len(self.parts()) > 1 and (self.var_crash.get() or self.var_save.get() or any(v.get() for v, _ in self.var_shots))
+            self.lbl_how.configure(text=(tr("Die markierten Meldungen haben wahrscheinlich dieselbe Ursache.") if n == 1 else tr(f"Markiert sind {n} verschiedene Ursachen.") if n else "")
+                                   + (" " + tr("Spielstand, Bilder und Absturz kommen in den ersten Fall.") if extra else ""))
+        made = len(self.parts())
+        self.btn.configure(text="→ Entwurf anlegen" if made == 1 else f"→ {made} Entwürfe anlegen")
 
     def explain(self):
         """Die zuletzt angeklickte Meldung in einfachen Worten."""
@@ -269,7 +305,7 @@ class Window(tk.Toplevel):
     def make(self):
         """Entwurf anlegen, ohne den offenen Fall anzufassen."""
         app, left = self.app, self.left
-        errors = [left.errors[int(i)] for i in self.tree.selection()] if self.tree else []
+        errors = self.picked()
         files = [p for v, p in self.var_shots if v.get() and p.is_file()]
         save = left.save if self.var_save.get() and left.save and left.save.is_file() else None
         crash = left.crash if self.var_crash.get() else None
@@ -277,25 +313,30 @@ class Window(tk.Toplevel):
             refuse.why(app, "Es ist nichts ausgewählt.")
             return
         app.CASES.mkdir(exist_ok=True)
-        cid = cs.new_id(app.CASES)
+        ids, parts = [], self.parts()
         try:
-            caseflow.write(app.CASES / f"{cid}.json", draft(replace(left, crash=crash), errors, rp.game_version(Path(app.var_game.get())), app.edition, rp.mod_hash(app.version), app.report_page.system_here()))
+            for n, some in enumerate(parts):
+                ids.append(cs.new_id(app.CASES))
+                caseflow.write(app.CASES / f"{ids[-1]}.json", draft(replace(left, crash=None if n else crash), some, rp.game_version(Path(app.var_game.get())), app.edition, app.version_now(), app.report_page.system_here()))
         except OSError as exc:
             app.var_info.set(f"Der Entwurf ließ sich nicht anlegen: {exc}")
-            return
-        app.activity.note("Fall", f"nach dem Spielen angelegt: {cid}")
+            if len(ids) < 2:
+                return
+            ids.pop()                                        # was schon angelegt ist, bekommt noch seine Dateien
+        cid, made = ids[0], len(ids)
+        app.activity.note("Fall", f"nach dem Spielen angelegt: {', '.join(ids)}")
 
         def work():
             try:
                 failed = app.files.sync(cid, files + ([save] if save else []))
             except OSError as exc:
                 failed = [str(exc)]
-            app.q.put(("callback", lambda: attach(app, cid, files, save, failed, crash)))
+            app.q.put(("callback", lambda: attach(app, cid, files, save, failed, crash, made)))
         threading.Thread(target=work, daemon=True).start()
         self.destroy()
 
 
-def attach(app, cid: str, pics: list[Path], save: Path | None, failed: list[str], crash: gamecrash.Crash | None = None):
+def attach(app, cid: str, pics: list[Path], save: Path | None, failed: list[str], crash: gamecrash.Crash | None = None, made: int = 1):
     with caseflow.at(app, cid) as place:                       # er kann inzwischen offen oder gelöscht sein
         if place.gone:
             return
@@ -308,6 +349,6 @@ def attach(app, cid: str, pics: list[Path], save: Path | None, failed: list[str]
         app.save_case()
     app.refresh_cases()
     app.cases_page.fill()
-    app.var_info.set("Entwurf angelegt. Er steht oben in „Meldungen“." + (f" Nicht kopiert: {', '.join(failed)}" if failed else ""))
+    app.var_info.set(("Entwurf angelegt. Er steht oben in „Meldungen“." if made == 1 else f"{made} Entwürfe angelegt. Sie stehen oben in „Meldungen“.") + (f" Nicht kopiert: {', '.join(failed)}" if failed else ""))
     if crash:
         gamecrash.attach(app, crash, cid)

@@ -117,7 +117,7 @@ Mae **🔁 Canfod namau tebyg** (uwchben y canlyniadau) yn chwilio'r mod cyfan a
 
 Ardal **🐞 Achos**, cam **Adroddiad**. Yn y canol mae'r meysydd mewn pedwar bloc: “Achos”, “Ble a phryd”, “Gêm” a “PC”. Mewn ffenestr gul mae llai o golofnau. Ar y dde rwyt ti'n gweld beth sydd ar goll o hyd, a'r postiad gorffenedig.
 
-1. Mae **⇦ Cymryd o Hela namau** yn nôl y teitl, y digwyddiad, y broblem (dy destun), y ffeil gadw a'r sgrinlun. Mae'r canfyddiadau sicr yn aros yma o dan **Lleoedd a ganfuwyd**, achos Almaeneg ydyn nhw.
+1. Mae **⇦ Cymryd o'r achos** yn nôl y teitl, y digwyddiad, y broblem (dy destun), y ffeil gadw a'r sgrinlun. Mae'r canfyddiadau sicr yn aros yma o dan **Lleoedd a ganfuwyd**, achos Almaeneg ydyn nhw.
 2. Llenwa'r meysydd yn Saesneg.
    - **Math o nam** (gwirfoddol): testun, digwyddiad, chwalfa, cydbwysedd neu graffeg. Wedyn dim ond y meysydd angenrheidiol sydd i'w gweld, ac mae **▸ Mwy o feysydd** yn dangos y gweddill. Mae'r hyn sydd wedi'i lenwi yn aros yn y golwg.
    - **Ymerodraeth**: ar ôl y llythyren gyntaf daw awgrymiadau, yn gyntaf o dy achosion, yna o dy ffeiliau cadw, yna ymerodraethau'r mod. Gelli hefyd ysgrifennu'n rhydd.
@@ -134,7 +134,7 @@ Ardal **🐞 Achos**, cam **Adroddiad**. Yn y canol mae'r meysydd mewn pedwar bl
    - **Rheswm posibl** dim ond os gelli ei brofi. Os nad oes trwsiad wedi'i brofi, ysgrifenna gwestiwn byr i'r datblygwr a thynna'r tic **Trwsiad wedi'i brofi yn y mod prawf**.
    - Mae'r broblem a'r rheswm mewn blwch yn y fforwm (tic **Problem a rheswm mewn blwch**).
 4. **Tagiau** yw'r geiriau allweddol yn y fforwm. Mae'r offeryn yn awgrymu rhai addas o'r math o nam, y digwyddiad, “Beth / ble”, y rheswm a'r ffeiliau a ganfuwyd. Os nad yw'n adnabod pwnc, dim ond “Bug” sydd yno. Gyda **🏷 Newid …** ti sy'n dewis, ac mae dy ddewis yn aros. Mae **Wedi gorffen** yn cymryd yr hyn sydd wedi'i dicio, hyd yn oed yr awgrym heb ei newid. Dim ond cau mae Esc. Mae Discord yn caniatáu pump i bob postiad, ac mae “Open” yn cyfrif.
-5. Atoda'r hyn sy'n helpu: ffeiliau cadw, sgrinluniau, `error.log` a'r **dyfyniad game.log** (llinellau gydag ID y digwyddiad, yn awtomatig). Mae delweddau o Hela namau'n dod ohonynt eu hunain wrth agor y tab, hyd yn oed rhai a atodwyd yn nes ymlaen. Os wyt ti'n newid y rhestr yma dy hun, mae'n aros felly, ac wedyn nôl mwy gyda **O Hela namau**. Dim ond o'r adroddiad mae ✕ yn tynnu delwedd, mae'n aros yn Hela namau.
+5. Atoda'r hyn sy'n helpu: ffeiliau cadw, sgrinluniau, `error.log` a'r **dyfyniad game.log** (llinellau gydag ID y digwyddiad, yn awtomatig). Mae delweddau o Hela namau'n dod ohonynt eu hunain wrth agor y tab, hyd yn oed rhai a atodwyd yn nes ymlaen. Os wyt ti'n newid y rhestr yma dy hun, mae'n aros felly, ac wedyn nôl mwy gyda **O'r achos**. Dim ond o'r adroddiad mae ✕ yn tynnu delwedd, mae'n aros yn Hela namau.
 6. Edrycha ar y golau traffig ar y dde uwchben y postiad. Nid yw'n cloi dim.
    - Oren: mae rhywbeth angenrheidiol ar goll (teitl, problem, fersiwn y mod, gyda “Crash” yr adroddiad chwalu), neu mae testun Almaeneg yno o hyd.
    - Llwyd: mae ffeil gadw, sgrinlun, camau i atgynhyrchu neu grynodeb ar goll, neu mae achos am hyn eisoes.
@@ -385,11 +385,11 @@ Mae **🔗 Cysylltu achos …** ar gyfer pwyntiau sy'n ailwirio achos a adroddwy
 
 Os yw'r offeryn yn rhedeg wrth i ti chwarae, mae'n dangos trosolwg byr ar ôl i ti gau Stellaris:
 
-- Negeseuon newydd yn `error.log`: rhai nad oedden nhw mewn unrhyw log cynharach. Mae'r rhai a farciwyd yn mynd i'r drafft, ac mae'r pump cyntaf wedi'u marcio eisoes. Y tro cyntaf un nid oes cymhariaeth eto.
+- Negeseuon newydd yn `error.log`: rhai nad oedden nhw mewn unrhyw log cynharach. Mae'r rhai a farciwyd yn mynd i'r drafft, ac mae'r pum math cyntaf wedi'u marcio eisoes. Y tro cyntaf un nid oes cymhariaeth eto.
 - Y ffeil gadw ddiwethaf a sgrinluniau newydd ers cychwyn, o'r gêm (F11) ac o Windows. Tynna'r tic oddi ar yr hyn nad yw'n perthyn.
 - Os yw Stellaris wedi chwalu, mae hynny ar y brig, gyda dyddiad ac amser. Gyda'r tic mae'r adroddiad chwalu yn mynd i'r drafft.
 - A yw drafft yn werth chweil? Mae'r offeryn yn esbonio negeseuon hysbys mewn geiriau syml pan gliciau di ar y llinell. Mae'n dweud yr hyn mae'r neges ei hun yn ei ddweud yn unig. Mae rhai anhysbys yn aros heb esboniad.
-- Mae **→ Creu drafft** yn ei droi'n achos yn “Adroddiadau”. Mae'r achos agored yn aros fel y mae.
+- Mae **→ Creu drafft** yn ei droi'n achos yn “Adroddiadau”. Mae'r achos agored yn aros fel y mae. Mae negeseuon sy'n wahanol mewn un gwerth yn unig ar un llinell yn y drafft, gyda'r holl werthoedd. Oddi tano, dewisa **Un achos cyfunol** neu **Un achos i bob achos sylfaenol**. Mae'r botwm yn dweud faint o ddrafftiau a gaiff eu creu.
 
 Diffodd: y tic **Dangos ar ôl chwarae** yn y ffenestr, neu **Trosolwg ar ôl chwarae** o dan **⚙ Gosodiadau**. Yn y modd dechreuwr nid yw'n ymddangos. Nid yw'r offeryn yn newid dim yn y gêm, mae ond yn edrych a yw'n rhedeg.
 
@@ -436,7 +436,7 @@ Yr un rheol ym mhobman. Mae gair neu arwydd yno bob amser.
 
 ## 16. Logiau a phroblemau gyda'r offeryn
 
-Ar y dde isaf mae **Log**, **🛠 Adrodd am broblem** a rhif y fersiwn. Rwyt ti'n agor y log dadfygio o “Adrodd am broblem” neu drwy'r chwiliad:
+Ar y dde isaf mae **🗒** (log), **🩺** (log dadfygio), **🛠 Adrodd am broblem** a rhif y fersiwn. Pwyntia at symbol i weld ei enw:
 
 - **Log**: pob neges statws ers cychwyn.
 - **Log dadfygio**: beth wnest ti yn yr offeryn a beth sy'n rhedeg yn y cefndir, yn fyw ac i'w ddarllen yn unig. Mae “Dangos” yn dewis math, e.e. achos, ac mae gwallau bob amser yn cael eu cynnwys. Mae Ctrl + F yn chwilio, ac mae **📂 Agor ffolder** yn arwain at y ffeiliau. Os sgroli di i fyny, gelli ddarllen mewn heddwch. Mae'r ddwy ffenestr yn cofio'u lle ac yn agor eto ar y cychwyn nesaf os oedden nhw ar agor wrth gau. Mae'r dewis “Gwall” yn dangos dim ond yr hyn aeth o'i le yn yr offeryn, gyda'r manylion. Ar ôl gwall mae'r botwm coch yn mynd yn syth yno.

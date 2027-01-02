@@ -199,23 +199,54 @@ class Missing(tk.Toplevel):
         app.apply_theme()
 
 
+def tally(points: list[dict]) -> str:
+    """Eine Zeile für alle Punkte: „6 Punkte: 4 bestätigt, 2 Beweis fehlt noch“."""
+    parts = [f"{n} {tr(WORD[x])}" for x in LEVELS if (n := sum(p["level"] == x for p in points))]
+    return tr("1 Punkt:" if len(points) == 1 else f"{len(points)} Punkte:") + " " + ", ".join(parts)
+
+
 class Box(tk.Frame):
-    """Kasten über dem Text der Analyse. Ein Klick auf die farbige Zeile klappt die Angaben ein und aus."""
+    """
+    Kasten über dem Text der Analyse. Ein Klick auf die farbige Zeile klappt die Angaben ein und aus, die Wahl bleibt auch beim nächsten Fall und Start.
+    Er nimmt höchstens MOST der Höhe, der Rest gehört der Analyse. Was nicht passt, lässt sich im Kasten rollen. Die Punkte eines großen Falls stehen zugeklappt in einer Zeile.
+    """
+    MOST = .4
+    OPTION = "glance_folded"
 
     def __init__(self, app, text: tk.Text):
         super().__init__(text.master, highlightthickness=2, bd=0)
-        self.app, self.text, self.data, self.unfolded = app, text, {}, True
-        self.head = tk.Label(self, anchor="w", font=("Segoe UI", 10, "bold"), padx=8, pady=3, cursor="hand2")
-        self.head.pack(fill="x")
-        self.head.bind("<Button-1>", lambda e: self.fold())
-        self.body = tk.Frame(self, padx=8, pady=4)
-        self.body.bind("<Configure>", lambda e: self._wrap(e.width))
+        self.app, self.text, self.data, self.unfolded, self.listed = app, text, {}, not app.cfg.get(self.OPTION), False
+        self.top = tk.Frame(self)
+        self.top.pack(fill="x")
+        self.hint = tk.Label(self.top, font=("Segoe UI", 9, "underline"), padx=8, cursor="hand2")
+        self.hint.pack(side="right")                         # zuerst, in schmalen Fenstern fehlt sonst genau dieses Wort
+        self.head = tk.Label(self.top, anchor="w", font=("Segoe UI", 10, "bold"), padx=8, pady=3, cursor="hand2")
+        self.head.pack(side="left", fill="x", expand=True)
+        for w in (self.head, self.hint):
+            w.bind("<Button-1>", lambda e: self.fold())
+        self.view = tk.Frame(self)
+        self.canvas = tk.Canvas(self.view, highlightthickness=0, bd=0, height=1, yscrollincrement=int(20 * app.scale))
+        self.bar = ttk.Scrollbar(self.view, orient="vertical", command=self.canvas.yview)
+        self.canvas.configure(yscrollcommand=self.bar.set)
+        self.canvas.pack(side="left", fill="both", expand=True)
+        self.body = tk.Frame(self.canvas, padx=8, pady=4)
+        self.inside = self.canvas.create_window(0, 0, window=self.body, anchor="nw")
+        self.canvas.bind("<Configure>", lambda e: self._wrap(e.width))
+        self.body.bind("<Configure>", lambda e: self.fit())
+        self.master.bind("<Configure>", lambda e: e.widget is self.master and self.fit(), add="+")
 
     def fold(self):
         self.unfolded = not self.unfolded
+        self.app.set_option(self.OPTION, not self.unfolded)
         self.show(self.data)
 
-    def show(self, data: dict):
+    def fold_points(self):
+        self.listed = not self.listed
+        self.show(self.data, keep=True)
+
+    def show(self, data: dict, keep: bool = False):
+        """keep: dieselben Angaben noch einmal, die Stelle bleibt."""
+        at_top = not keep and data != self.data
         self.data = data if isinstance(data, dict) and data.get("level") in LEVELS else {}
         for w in self.body.winfo_children():
             w.destroy()
@@ -225,26 +256,44 @@ class Box(tk.Frame):
         app, p, d, at, dark = self.app, self.app.pal, self.data, self.data["level"], int(self.app.dark)
         back = colour(at, dark)
         self.configure(highlightbackground=back, highlightcolor=back, bg=p["bg"])
-        self.body.configure(bg=p["bg"])
+        for w in (self.body, self.view, self.canvas):
+            w.configure(bg=p["bg"])
         head = "Abgebrochen" if d.get("stopped") else PLAIN if d.get("plain") else HEAD[at]
         page = getattr(app, "report_page", None)
         reported = page is not None and (bool(page.link) or page.status not in cs.UNSENT)
+        self.top.configure(bg=back)
         self.head.configure(bg=back, fg=ink(at, dark), text=f"{'▾' if self.unfolded else '▸'}  {SIGN[at]}  {'' if safe else tr(at.capitalize()) + ': '}{tr(head)}")
+        self.hint.configure(bg=back, fg=ink(at, dark), text=tr("einklappen" if self.unfolded else "ausklappen"))
         rows = [("Was ist es?", d.get("what", "")), ("Was ist die Lösung?", d.get("fix", "")), ("Was machst du jetzt?", next_step(d, reported))]
         for label, value in rows:
             self._row(tr(label), tr(value) or "–")
-        if d.get("open"):
-            self._row(tr("Noch offen:"), "\n".join(f"• {tr(x)}" for x in d["open"][:OPEN]))
-        for n, x in enumerate(d.get("points") or [], 1):
-            self._row(tr(f"Punkt {n}:"), f"{SIGN[x['level']]} {tr(WORD[x['level']])} · {x['text']}", colour(x["level"], dark))
+        points = d.get("points") or []
+        left = [x for x in d.get("open") or [] if not any(x == f"{p['text']} (unklar geblieben)" for p in points)]      # die stehen gleich darunter bei den Punkten
+        if left:
+            self._row(tr("Noch offen:"), "\n".join(f"• {tr(x)}" for x in left[:OPEN]))
+        if points:
+            line = tk.Label(self.body, text=f"{'▾' if self.listed else '▸'} {tally(points)}", bg=p["bg"], fg=p["fg"], font=("Segoe UI", 9, "bold"), anchor="w", justify="left", cursor="hand2")
+            line.grid(row=self.body.grid_size()[1], column=0, columnspan=3, sticky="w", pady=(3, 1))
+            line.bind("<Button-1>", lambda e: self.fold_points())
+        for n, x in enumerate(points if self.listed else (), 1):
+            w = self._row(tr(f"Punkt {n}:"), f"{SIGN[x['level']]} {tr(WORD[x['level']])} · {x['text']}", colour(x["level"], dark))
+            if self.place(n):
+                w.configure(cursor="hand2")
+                w.bind("<Button-1>", lambda e, n=n: self.jump(n))
+                tip(w, "Klick: zu dieser Stelle in der Analyse.")
+        for w in (self.canvas, self.body, *self.body.winfo_children()):
+            for seq in ("<MouseWheel>", "<Button-4>", "<Button-5>"):
+                w.bind(seq, self._wheel)
         if self.unfolded:
-            self.body.pack(fill="x")
+            self.view.pack(fill="x")
         else:
-            self.body.pack_forget()
+            self.view.pack_forget()
         self.pack(side="top", fill="x", pady=(0, 4), before=self.master.pack_slaves()[0] if self.master.pack_slaves()[0] is not self else self.text)
-        self._wrap(self.body.winfo_width())
+        self._wrap(self.canvas.winfo_width())
+        if at_top:
+            self.canvas.yview_moveto(0)
 
-    def _row(self, label: str, value: str, mark: str = ""):
+    def _row(self, label: str, value: str, mark: str = "") -> tk.Label:
         p, n = self.app.pal, self.body.grid_size()[1]
         tk.Label(self.body, text=label, bg=p["bg"], fg=p["fg"], font=("Segoe UI", 9, "bold"), anchor="nw").grid(row=n, column=0, sticky="nw", padx=(0, 8), pady=1)
         w = tk.Label(self.body, text=value, bg=p["bg"], fg=p["fg"], font=("Segoe UI", 9), anchor="nw", justify="left")
@@ -252,8 +301,45 @@ class Box(tk.Frame):
         if mark:
             tk.Frame(self.body, bg=mark, width=6).grid(row=n, column=1, sticky="ns", padx=(0, 6), pady=2)
         self.body.columnconfigure(2, weight=1)
+        return w
 
     def _wrap(self, width: int):
-        first = max([w.winfo_reqwidth() for w in self.body.grid_slaves(column=0)] or [0])
+        self.canvas.itemconfigure(self.inside, width=width)
+        first = max([w.winfo_reqwidth() for w in self.body.grid_slaves(column=0) if not w.grid_info()["columnspan"] > 1] or [0])
         for w in self.body.grid_slaves(column=2):
             w.configure(wraplength=max(200, width - first - 40))
+        for w in self.body.grid_slaves(column=0):
+            if w.grid_info()["columnspan"] > 1:
+                w.configure(wraplength=max(200, width - 24))
+        self.after_idle(self.fit)
+
+    def fit(self):
+        """So hoch wie nötig, aber nie mehr als MOST: Darunter bleibt die Analyse zu sehen."""
+        if not self.winfo_exists() or not self.data:
+            return
+        need, room = self.body.winfo_reqheight(), self.master.winfo_height()
+        high = need if room < 2 else min(need, max(1, int(room * self.MOST) - self.top.winfo_reqheight()))      # 1 = noch nie gezeigt
+        self.canvas.configure(scrollregion=(0, 0, 1, need))
+        if self.winfo_pixels(self.canvas.cget("height")) != high:
+            self.canvas.configure(height=high)
+        if (high < need) != bool(self.bar.winfo_manager()):
+            self.bar.pack(side="right", fill="y", before=self.canvas) if high < need else self.bar.pack_forget()
+
+    def _wheel(self, e):
+        if self.bar.winfo_manager():
+            self.canvas.yview_scroll(-1 if e.num == 4 or e.delta > 0 else 1, "units")
+        return "break"
+
+    def place(self, n: int) -> str:
+        """Wo Punkt n in der Analyse steht, leer = nirgends. Zuletzt zählt: Dort steht das Ergebnis und nicht ein früherer Versuch."""
+        for rx in (rf"Schritt {n} von \d+", rf"Punkt {n}\M"):
+            if at := self.text.search(rx, "end", "1.0", backwards=True, regexp=True):
+                return at
+        return ""
+
+    def jump(self, n: int):
+        if at := self.place(n):
+            self.text.see("end")                             # danach steht die Stelle oben und nicht am unteren Rand
+            self.text.see(f"{at} linestart")
+            self.text.tag_remove("sel", "1.0", "end")
+            self.text.tag_add("sel", f"{at} linestart", f"{at} lineend")

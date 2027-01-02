@@ -162,7 +162,7 @@ Se, mitä [vianetsinnässä](fortgeschritten.md#2-vianetsintä) sanotaan kuvauks
 
 ### Analysointi
 
-Tuloksen yläpuolella on värillinen laatikko: mikä tämä on, mikä on ratkaisu ja mitä teet nyt? Värillisen rivin napsautus taittaa sen kiinni. Se ei tule vikaraporttiin.
+Tuloksen yläpuolella on värillinen laatikko: mikä tämä on, mikä on ratkaisu ja mitä teet nyt? Värillisen rivin napsautus taittaa sen kiinni. Se ei tule vikaraporttiin. Laatikko vie enintään noin 40 % korkeudesta, ja analyysi näkyy aina sen alla. Mikä ei mahdu, sitä voi vierittää laatikossa. Kun kohtia on useita, siinä on rivi kuten ”▸ 6 kohtaa: 6 vielä selvitettävä”. Napsautus avaa sen, ja kohdan napsautus siirtää sen paikkaan analyysissa.
 
 - ✓ Vihreä: syy löytyi ja vahvistettiin.
 - ◐ Keltainen: löytyi, mutta yksittäisiä kohtia on auki (ne on mainittu), samoin jokainen analyysi ilman ristiintarkistusta.
@@ -225,7 +225,7 @@ Jos käytät Claude Codea tai Codexia samalla tietokoneella, ne voivat katsoa as
 
 Kentät kerrotaan [edistyneen ohjeessa](fortgeschritten.md#3-vikaraportti). Tällä tasolla täytät ne omalla kielelläsi ja käännät lopuksi.
 
-1. **⇦ Tuo vianetsinnästä** lisää myös mahdollisen syyn (tekoäly ja varmistetut havainnot). Tarkista se: jos tekoälyn selitys on väärä, korvaa se todennetulla tekstillä. Tekoälyanalyysin jälkeen tiivistelmässä on englanninkielinen ehdotus, tarkista ja muokkaa se. Omaa tekstiäsi työkalu ei kirjoita yli.
+1. **⇦ Tuo tapauksesta** lisää myös mahdollisen syyn (tekoäly ja varmistetut havainnot). Tarkista se: jos tekoälyn selitys on väärä, korvaa se todennetulla tekstillä. Tekoälyanalyysin jälkeen tiivistelmässä on englanninkielinen ehdotus, tarkista ja muokkaa se. Omaa tekstiäsi työkalu ei kirjoita yli.
 2. **Σ Koko tapauksesta …** (kentän ”Ongelma” vieressä) ottaa mukaan kaikki kierrokset eikä vain viimeistä vastausta: tee tiivistelmä paikallisesti tai Claudella, lue ja muokkaa se esikatselussa, rastita ja ota käyttöön. Alhaalla lukee, mitä jätettiin pois. Jos kentässä on jo tekstiä, rasti on pois päältä. Siinä aiemmin ollut teksti on sen jälkeen tapauksen debug-lokissa (`bugreport_vorher.json`).
 3. Ratkaisu tulee testimodista, katso [kohta 7](#7-testimodi).
 4. **🌐 Käännä kentät englanniksi (paikallinen)**: koodi, `Schlüssel`-merkinnät ja ”…”-merkeissä olevat pelitekstit pysyvät muuttumattomina. Oma otsikkosi säilyy, ja englanninkielinen tulee kenttään **Otsikko foorumilla (englanti)**. Sitä käytetään viestissä, mutta omissa luetteloissasi näkyy edelleen oma otsikkosi. **↶ Kumoa käännös** palauttaa saksankielisen version. Varoitus, että osa on vielä saksaksi, näyttää jäänteet. Vieressä olevalla painikkeella **Muu tekoäly** valitset toisen käyttöön otetun.

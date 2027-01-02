@@ -162,7 +162,7 @@ To, co [szukanie błędów](fortgeschritten.md#2-szukanie-błędów) mówi o opi
 
 ### Analizowanie
 
-Nad wynikiem jest kolorowa ramka: co to jest? Jakie jest rozwiązanie? Co robisz teraz? Kliknięcie kolorowego wiersza ją zwija. Do zgłoszenia błędu nie trafia.
+Nad wynikiem jest kolorowa ramka: co to jest? Jakie jest rozwiązanie? Co robisz teraz? Kliknięcie kolorowego wiersza ją zwija. Do zgłoszenia błędu nie trafia. Ramka zajmuje najwyżej około 40% wysokości, pod nią zawsze widać analizę. Co się nie mieści, można w niej przewinąć. Przy kilku punktach jest jeden wiersz z podsumowaniem i znakiem „▸”. Kliknięcie go rozwija, a kliknięcie punktu przenosi do jego miejsca w analizie.
 
 - ✓ Zielony: przyczyna znaleziona i potwierdzona.
 - ◐ Żółty: znaleziona, pojedyncze punkty są otwarte (są wymienione), także każda analiza bez kontroli krzyżowej.
@@ -225,7 +225,7 @@ Jeśli pracujesz z Claude Code lub Codex na tym samym PC, mogą one zaglądać d
 
 Pola opisuje [instrukcja dla zaawansowanych](fortgeschritten.md#3-zgłoszenie-błędu). Na tym poziomie wypełniasz je w swoim języku i na końcu tłumaczysz.
 
-1. **⇦ Pobierz z szukania błędów** dodatkowo wpisuje możliwą przyczynę (AI i potwierdzone znaleziska). Sprawdź ją: jeśli wyjaśnienie AI jest błędne, zastąp je potwierdzonym tekstem. Po analizie AI w streszczeniu jest angielska propozycja, sprawdź ją i dopasuj. Twojego własnego tekstu narzędzie nie nadpisuje.
+1. **⇦ Pobierz ze sprawy** dodatkowo wpisuje możliwą przyczynę (AI i potwierdzone znaleziska). Sprawdź ją: jeśli wyjaśnienie AI jest błędne, zastąp je potwierdzonym tekstem. Po analizie AI w streszczeniu jest angielska propozycja, sprawdź ją i dopasuj. Twojego własnego tekstu narzędzie nie nadpisuje.
 2. **Σ Z całej sprawy …** (obok „Problem”) bierze wszystkie rundy zamiast tylko ostatniej odpowiedzi: streść lokalnie albo z Claude, przeczytaj i popraw w podglądzie, zaznacz i przejmij. Na dole widać, co pominięto. Tam, gdzie coś już jest, pole nie jest zaznaczone. To, co było tam przedtem, leży potem w dzienniku debugowania sprawy (`bugreport_vorher.json`).
 3. Rozwiązanie pochodzi z moda testowego, zobacz [rozdział 7](#7-mod-testowy).
 4. **🌐 Przetłumacz pola na angielski (lokalnie)**: kod, `Schlüssel` i teksty z gry w „…” zostają bez zmian. Twój tytuł zostaje, a angielski trafia do pola **Tytuł na forum (po angielsku)**. Obowiązuje on w poście, a twoje listy nadal pokazują twój. **↶ Cofnij tłumaczenie** przywraca wersję niemiecką. Ostrzeżenie „Część jest nadal po niemiecku” pokazuje resztki. Przyciskiem **Inna AI** obok wybierasz inną, którą masz skonfigurowaną.

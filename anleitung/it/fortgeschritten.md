@@ -117,7 +117,7 @@ Un clic su un risultato mostra solo quel punto. **← Tutti i riscontri** sopra 
 
 Area **🐞 Caso**, passo **Segnalazione**. Al centro ci sono i campi in quattro blocchi: «Caso», «Dove e quando», «Partita» e «PC». In una finestra stretta ci sono meno colonne. A destra vedi cosa manca ancora e il post finito.
 
-1. **⇦ Prendere da Caccia ai bug** prende titolo, evento, problema (il tuo testo), salvataggio e screenshot. I rilevamenti certi restano qui sotto **Riscontri**, perché sono in tedesco.
+1. **⇦ Prendere dal caso** prende titolo, evento, problema (il tuo testo), salvataggio e screenshot. I rilevamenti certi restano qui sotto **Riscontri**, perché sono in tedesco.
 2. Compila i campi in inglese.
    - **Tipo di bug** (facoltativo): testo, evento, crash, bilanciamento o grafica. Così compaiono solo i campi necessari, **▸ Altri campi** mostra il resto. Ciò che è compilato resta visibile.
    - **Impero**: dopo la prima lettera compaiono suggerimenti, prima dai tuoi casi, poi dai tuoi salvataggi, poi gli imperi della mod. Puoi anche scrivere liberamente.
@@ -134,7 +134,7 @@ Area **🐞 Caso**, passo **Segnalazione**. Al centro ci sono i campi in quattro
    - **Possibile causa** solo se puoi dimostrarla. Se non è stata provata nessuna correzione, scrivi una breve domanda allo sviluppatore e togli la spunta **Correzione provata nella mod di test**.
    - Problema e causa nel forum stanno in un riquadro (casella **Problema e causa in un riquadro**).
 4. I **Tag** sono le parole chiave nel forum. Lo strumento propone quelli adatti in base al tipo di bug, all’evento, a «Cosa / dove», alla causa e ai file trovati. Se non riconosce un tema, c’è solo «Bug». Con **🏷 Cambiare …** scegli tu, la tua scelta resta. **Fatto** prende ciò che è spuntato, anche il suggerimento non modificato. Esc chiude soltanto. Discord ne permette cinque per post, «Open» conta.
-5. Allega ciò che aiuta: salvataggi, screenshot, `error.log` e l’**Estratto di game.log** (le righe con l’ID evento, automatico). Le immagini di Caccia ai bug arrivano da sole quando apri la scheda, anche quelle allegate dopo. Se cambi tu l’elenco qui, resta così, e le altre le prendi con **Da Caccia ai bug**. ✕ toglie un’immagine solo dalla segnalazione, in Caccia ai bug resta.
+5. Allega ciò che aiuta: salvataggi, screenshot, `error.log` e l’**Estratto di game.log** (le righe con l’ID evento, automatico). Le immagini di Caccia ai bug arrivano da sole quando apri la scheda, anche quelle allegate dopo. Se cambi tu l’elenco qui, resta così, e le altre le prendi con **Dal caso**. ✕ toglie un’immagine solo dalla segnalazione, in Caccia ai bug resta.
 6. Guarda il semaforo a destra sopra il post. Non blocca nulla.
    - Arancione: manca qualcosa di necessario (titolo, problema, versione mod, con «Crash» il rapporto di crash), oppure c’è ancora del testo in tedesco.
    - Grigio: mancano salvataggio, screenshot, passi per riprodurre o sintesi, oppure esiste già un caso su questo.
@@ -385,11 +385,11 @@ L’area **🔄 Versioni** mostra cosa è diverso tra due edizioni della mod. Pe
 
 Se lo strumento è acceso mentre giochi, dopo la chiusura di Stellaris mostra un breve riepilogo:
 
-- Nuovi messaggi in `error.log`: quelli che non c’erano in nessun log precedente. Quelli selezionati vanno nella bozza, i primi cinque sono già selezionati. La primissima volta non c’è ancora un confronto.
+- Nuovi messaggi in `error.log`: quelli che non c’erano in nessun log precedente. Quelli selezionati vanno nella bozza, i primi cinque tipi sono già selezionati. La primissima volta non c’è ancora un confronto.
 - L’ultimo salvataggio e i nuovi screenshot dall’avvio, dal gioco (F11) e da Windows. Togli ciò che non c’entra.
 - Se Stellaris è andato in crash, è scritto in alto, con data e ora. Con la casella spuntata, il rapporto di crash va nella bozza.
 - Vale la pena una bozza? Lo strumento spiega in parole semplici i messaggi noti, se clicchi sulla riga. Dice solo ciò che dice il messaggio stesso. Quelli sconosciuti restano senza spiegazione.
-- **→ Creare bozza** ne fa un caso in «Segnalazioni». Il caso aperto resta com’è.
+- **→ Creare bozza** ne fa un caso in «Segnalazioni». Il caso aperto resta com’è. I messaggi che differiscono solo per un valore stanno in una sola riga della bozza, con tutti i valori. Sotto scegli **Un caso collettivo** o **Un caso per causa**. Il pulsante dice quante bozze verranno create.
 
 Per disattivare: la casella **Mostrare dopo il gioco** nella finestra o **Riepilogo dopo il gioco** in **⚙ Impostazioni**. In modalità principiante non compare. Lo strumento non cambia nulla nel gioco, controlla solo se è in esecuzione.
 
@@ -436,7 +436,7 @@ La stessa regola ovunque. C’è sempre una parola o un segno.
 
 ## 16. Log e problemi con lo strumento
 
-In basso a destra ci sono **Log**, **🛠 Segnalare problema** e il numero di versione. La cronologia di debug la apri da «Segnalare problema» o con la ricerca:
+In basso a destra ci sono **🗒** (log), **🩺** (log di debug), **🛠 Segnalare problema** e il numero di versione. Passa il mouse su un simbolo per vederne il nome:
 
 - **Log**: tutti i messaggi di stato dall’avvio.
 - **Log di debug**: cosa hai usato nello strumento e cosa succede in background, in diretta e solo da leggere. «Mostrare» sceglie un tipo, per es. Caso, gli errori ci sono sempre. Ctrl + F cerca, **📂 Aprire cartella** porta ai file. Se scorri verso l’alto, puoi leggere con calma. Entrambe le finestre ricordano la posizione e si riaprono al prossimo avvio se erano aperte alla chiusura. La scelta «Errore» mostra solo ciò che è andato storto nello strumento, con i dettagli. Dopo un errore il pulsante rosso porta subito lì.

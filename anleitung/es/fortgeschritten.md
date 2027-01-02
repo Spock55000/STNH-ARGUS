@@ -117,7 +117,7 @@ Un clic en un resultado muestra solo ese lugar. **← Todas las coincidencias** 
 
 Área **🐞 Caso**, paso **Informe**. En el centro están los campos en cuatro bloques: «Caso», «Dónde y cuándo», «Partida» y «PC». En una ventana estrecha hay menos columnas. A la derecha ves lo que aún falta y la publicación terminada.
 
-1. **⇦ Tomar de caza de errores** trae el título, el evento, el problema (tu texto), la partida y la captura. Los hallazgos verificados se quedan aquí, en **Coincidencias**, porque están en alemán.
+1. **⇦ Tomar del caso** trae el título, el evento, el problema (tu texto), la partida y la captura. Los hallazgos verificados se quedan aquí, en **Coincidencias**, porque están en alemán.
 2. Rellena los campos en inglés.
    - **Tipo de error** (opcional): texto, evento, cierre del juego, equilibrio o gráficos. Así solo se ven los campos necesarios y **▸ Más campos** muestra el resto. Lo que ya está rellenado sigue a la vista.
    - **Imperio**: tras la primera letra salen sugerencias, primero de tus casos, luego de tus partidas y luego los imperios del mod. También puedes escribir libremente.
@@ -134,7 +134,7 @@ Un clic en un resultado muestra solo ese lugar. **← Todas las coincidencias** 
    - **Posible causa**, solo si puedes demostrarla. Si no hay ninguna solución probada, escribe una pregunta corta al desarrollador y desmarca la casilla **Solución probada en el mod de prueba**.
    - En el foro, el problema y la causa aparecen en un recuadro (casilla **Problema y causa en un recuadro**).
 4. Las **Etiquetas** son las palabras clave del foro. La herramienta sugiere las adecuadas a partir del tipo de error, el evento, «Qué / dónde», la causa y los archivos encontrados. Si no reconoce ningún tema, solo pone «Bug». Con **🏷 Cambiar …** eliges tú, y tu elección se mantiene. **Listo** aplica lo marcado, también la sugerencia sin cambios. Esc solo cierra. Discord permite cinco por publicación, contando «Open».
-5. Adjunta lo que ayude: partidas, capturas, `error.log` y el **Extracto de game.log** (líneas con el ID de evento, automático). Las imágenes de la caza de errores se añaden solas al abrir la pestaña, también las que adjuntes después. Si cambias aquí la lista a mano, se queda así y las demás las traes con **De caza de errores**. ✕ quita una imagen solo del informe; en la caza de errores se conserva.
+5. Adjunta lo que ayude: partidas, capturas, `error.log` y el **Extracto de game.log** (líneas con el ID de evento, automático). Las imágenes de la caza de errores se añaden solas al abrir la pestaña, también las que adjuntes después. Si cambias aquí la lista a mano, se queda así y las demás las traes con **Del caso**. ✕ quita una imagen solo del informe; en la caza de errores se conserva.
 6. Mira el semáforo a la derecha, encima de la publicación. No bloquea nada.
    - Naranja: falta algo necesario (título, problema, versión del mod y, con «Crash», el informe de fallo) o todavía hay texto en alemán.
    - Gris: falta la partida, la captura, los pasos para reproducirlo o el resumen, o ya hay un caso sobre esto.
@@ -385,11 +385,11 @@ El área **🔄 Versiones** muestra lo que es distinto entre dos ediciones del m
 
 Si la herramienta está abierta mientras juegas, al salir de Stellaris muestra un breve resumen:
 
-- Mensajes nuevos en `error.log`: los que no estaban en ningún registro anterior. Los marcados van al borrador y los cinco primeros ya vienen marcados. La primera vez todavía no hay con qué comparar.
+- Mensajes nuevos en `error.log`: los que no estaban en ningún registro anterior. Los marcados van al borrador y los cinco primeros tipos ya vienen marcados. La primera vez todavía no hay con qué comparar.
 - La última partida y las capturas nuevas desde el inicio, del juego (F11) y de Windows. Desmarca lo que no tenga que ver.
 - Si Stellaris se ha cerrado por un fallo, lo pone arriba, con fecha y hora. Con la casilla marcada, el informe de fallo va al borrador.
 - ¿Merece la pena un borrador? La herramienta explica con palabras sencillas los mensajes conocidos cuando haces clic en la línea. Solo dice lo que dice el propio mensaje. Los desconocidos quedan sin explicación.
-- **→ Crear borrador** lo convierte en un caso en «Informes». El caso abierto queda como está.
+- **→ Crear borrador** lo convierte en un caso en «Informes». El caso abierto queda como está. Los mensajes que solo difieren en un valor ocupan una sola línea del borrador, con todos los valores. Debajo eliges **Un caso conjunto** o **Un caso por causa**. El botón dice cuántos borradores se crearán.
 
 Para desactivarlo: la casilla **Mostrar tras jugar** en la ventana o **Resumen tras jugar** en **⚙ Ajustes**. En el nivel Principiante no aparece. La herramienta no cambia nada en el juego, solo mira si está en marcha.
 
@@ -436,7 +436,7 @@ La misma regla en todas partes. Siempre hay una palabra o un signo.
 
 ## 16. Registro y problemas con la herramienta
 
-Abajo a la derecha están **Registro**, **🛠 Informar de un problema** y el número de versión. El historial de depuración se abre desde «Informar de un problema» o con la búsqueda:
+Abajo a la derecha están **🗒** (registro), **🩺** (registro de depuración), **🛠 Informar de un problema** y el número de versión. Al señalar un símbolo aparece su nombre:
 
 - **Registro**: todos los mensajes de estado desde el inicio.
 - **Registro de depuración**: lo que has manejado en la herramienta y lo que se ejecuta en segundo plano, en directo y solo para leer. «Mostrar» elige un tipo, p. ej. caso; los errores se ven siempre. Ctrl + F busca y **📂 Abrir carpeta** lleva a los archivos. Si subes por la lista, puedes seguir leyendo con calma. Las dos ventanas recuerdan su sitio y se vuelven a abrir en el siguiente inicio si estaban abiertas al salir. La opción «Error» muestra solo lo que falló en la herramienta, con los detalles. Tras un error, el botón rojo lleva directamente allí.

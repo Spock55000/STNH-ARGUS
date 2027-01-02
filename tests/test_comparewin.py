@@ -138,7 +138,7 @@ class InTheTool(Temp, AppCase):
     def test_what_is_missing_is_said_with_a_way_on(self):
         w = self.open(report(2, "Something looks odd"))
         self.assertIn("nennt keine Stelle", w.lbl_result.cget("text"))
-        self.assertIn("Fehlersuche", w.lbl_more.cget("text"))
+        self.assertIn("Suchen", w.lbl_more.cget("text"))
         w.destroy()
         w = self.open(report(3, "STH_a.1 again", "dddd4444"))
         self.assertIn("dddd4444 liegt nicht auf deinem PC", w.lbl_result.cget("text"))

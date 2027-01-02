@@ -6,7 +6,7 @@ Der Mod-Ordner wird **nur gelesen**, Fork bekommt also keine Änderungen zu sehe
 Start: Doppelklick auf `Starten.bat` (fehlt Python, sagt sie, wo es das gibt), im Paket ohne Python-Installation auf `_ARGUS_START.bat`. Nur Python-Standardbibliothek.
 **⚙ Einstellungen** oben rechts: Sprache, Farbe (Hell, Hellgrau, Grau, Schwarz, Dunkelblau, Sternentag, Sternennacht), Form (Klassisch, Eckig, Rund), Icon (Fadenkreuz, Ring) und alle Ordner. Wird sofort gespeichert.
 
-## Reiter „🔎 Fehlersuche“ – Spielfehler aus einer Beschreibung finden
+## Bereich „🐞 Fall“, „Beschreiben“ und „Suchen“ – Spielfehler aus einer Beschreibung finden
 
 0. Optional Screenshot: im Spiel **Win + Shift + S** → Bereich wählen → im Werkzeug
    **📋 Bild aus Zwischenablage**. Das lokale Bildmodell (`qwen3-vl:8b-instruct`) liest Event-ID,
@@ -33,7 +33,7 @@ Start: Doppelklick auf `Starten.bat` (fehlt Python, sagt sie, wo es das gibt), i
 3. **🖥 Lokal analysieren** – die lokale KI bekommt Beschreibung + gefundene Codeblöcke.
    **☁ Mit Claude analysieren** – Claude Code bekommt dasselbe und darf zusätzlich selbst in Mod und
    Vanilla suchen (nur lesend). Kostet Claude-Kontingent, findet aber mehr.
-4. Reiter **Bugreport**: deutsche Zusammenfassung + englischer Discord-Text mit Kopierknopf.
+4. **Fehleranalyse**: deutsche Zusammenfassung + englischer Discord-Text mit Kopierknopf.
 
 Absicherung gegen falsche KI-Aussagen:
 - **Gesicherter Befund** (ohne KI): Der gelesene Screenshot-Text wird mit dem Lokalisierungstext verglichen.
@@ -47,7 +47,7 @@ Absicherung gegen falsche KI-Aussagen:
   Das Urteil (BESTÄTIGT / TEILWEISE / WIDERLEGT) steht oben im deutschen Bugreport.
   Für wichtige Meldungen Prüfer = Claude wählen: ein anderes Modell übersieht andere Dinge.
 
-## Reiter „🌐 Lokalisierung“ – fehlende Texte finden
+## Bereich „🔬 Mod prüfen“, „🌐 Lokalisierung“ – fehlende Texte finden
 
 **▶ Scannen** (je nach Rechner etwa 10–40 s, ohne KI). Klick auf einen Eintrag zeigt Skriptzeile, EN/DE-Einträge und verwandte
 Schlüssel. Mehrere Einträge markieren (Strg/Shift) ergibt einen Sammelbericht.
@@ -88,9 +88,9 @@ Für den Knopf **☁ Mit Claude analysieren** braucht das Werkzeug den Befehl `c
 3. Einmal `claude` starten und im Browser mit deinem Claude-Konto anmelden, dann `/exit`.
 4. Im Werkzeug auf **↻** klicken → „● Claude Code“.
 
-## Reiter „📝 Bugreport“ – fertiger Forumsbeitrag
+## Bereich „🐞 Fall“, „Bericht“ – fertiger Forumsbeitrag
 
-Reihenfolge der Reiter = Ablauf: Fehlersuche/Lokalisierung → Testmod → Bugreport.
+Ablauf: Beschreiben → Suchen → Bericht. Eine Korrektur probierst du dazwischen unter „🧪 Testen“, „Testmod“ aus.
 - Map: Auswahl 1400+ Map, 1400+ Map with borders, 3K Map – oder selbst eintragen.
 - Zuständig: Liste der Entwickler oder „unknown“.
 - Leere Felder zeigen einen grauen Hinweis, was hineingehört.
@@ -119,7 +119,7 @@ Reihenfolge der Reiter = Ablauf: Fehlersuche/Lokalisierung → Testmod → Bugre
 4. **📦 Paket-Ordner**: `bugreports\<Datum>_<Titel>\` mit bugreport.txt, Spielständen, Screenshots, error.log.
    Den Inhalt mit dem Schritt-Knopf einfügen oder ins Discord-Fenster ziehen. Kein Bot, kein fremder Dienst.
 
-## Reiter „🧪 Testmod“ – Korrekturen ausprobieren, ohne Fork zu stören
+## Bereich „🧪 Testen“, „Testmod“ – Korrekturen ausprobieren, ohne Fork zu stören
 - **Vorschläge der KI-Analyse**: Die Analyse schreibt Textänderungen in einem festen Format
   (`DE SCHLÜSSEL: "Text"`). Sie erscheinen hier als Liste. Markieren (Strg/Umschalt für mehrere) →
   „Markierte als Textkorrektur speichern“, oder „In die Felder laden“ zum Nachbessern.
@@ -168,7 +168,7 @@ gelöscht werden.
   ```
 
 ## Weitere Hinweise
-- **Verlauf** und **Debug-Verlauf** (kleine Knöpfe unten rechts): Statusmeldungen und Programmablauf in eigenen Fenstern, 📋 kopiert alles.
+- **Protokoll** (🗒) und **Debug-Verlauf** (🩺), kleine Knöpfe unten rechts: Statusmeldungen und Programmablauf in eigenen Fenstern, 📋 kopiert alles.
 - **Prompt kopieren** speichert den Prompt zusätzlich als TXT in `prompts\` (zum Hineinziehen in die Claude-App).
 - **Oberflächen-Screenshots** (Menüs, Buttons): Das Bildmodell listet alle Beschriftungen unter BEDIENELEMENTE;
   gesucht wird damit auch in `interface\*.gui` der Mod. Fenster, die STNH nicht ändert, liegen nur in Vanilla –

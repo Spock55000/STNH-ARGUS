@@ -288,7 +288,7 @@ Klappt das nicht zuverlässig, **hier aufhören** und das Ergebnis aufschreiben.
 
 ### G376: Der Ergebnis-Kasten verdeckt die ganze KI-Analyse
 
-**baut Claude für Spock** (02.01.2027). Bitte hier nicht bauen.
+**gebaut von Claude für Spock** (02.01.2027, Version 2.10.0). Bitte hier nicht bauen.
 
 Gefunden von Spock am 01.01.2027 in 2.9.0, hoher Bildschirm mit großer Vergrößerung. Ein Fall mit sechs Punkten: Der gelbe Kasten füllt das ganze Feld „KI-Analyse“. Punkt 5 und 6 sind abgeschnitten, und vom Text der Analyse (9.659 Zeichen, sie ist da) ist **keine Zeile zu sehen**. Nichts verrät, dass darunter noch etwas steht.
 
@@ -302,7 +302,7 @@ Ursache am Code: `glance.Box` wird über das Textfeld gepackt und hat keine Höc
 
 ### G377: Gleiche Fehler aus dem Log werden zu einzelnen Punkten, und „(+5)“ auch
 
-**baut Claude für Spock** (02.01.2027). Bitte hier nicht bauen.
+**gebaut von Claude für Spock** (02.01.2027, Version 2.10.0). Bitte hier nicht bauen.
 
 Derselbe Fall, angelegt nach dem Spielen aus dem `error.log`. Es waren **zehn** Meldungen, die sich nur in der Schiffsgröße unterscheiden: `Name list [LITHOID2] failed to generate a ship class name for ship size […]`. Daraus wurden sechs Schritte:
 
@@ -321,7 +321,7 @@ Gewünscht:
 
 ### G378: Drei Programmfehler beim Öffnen von „In mehreren Schritten analysieren“, und ein falscher Rat
 
-**baut Claude für Spock** (02.01.2027). Bitte hier nicht bauen.
+**gebaut von Claude für Spock** (02.01.2027, Version 2.10.0). Bitte hier nicht bauen.
 
 **1. `TypeError: 'dict' object is not callable`**, dreimal in derselben Sekunde (`zoom.clamp`, `places.fit`, `places.settled`). `stages.Window` legt den Stand in `self.state` ab und überdeckt damit `state()` des Fensters. Folge: Größe und Platz des Fensters werden weder begrenzt noch gemerkt. Die Analyse lief danach normal.
 

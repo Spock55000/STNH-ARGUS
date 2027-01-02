@@ -16,7 +16,7 @@ Status: Auftrag, freigegeben von Spock am 01.01.2027.
 
 ### G343: „Nach dem Spielen“ verliert Meldungen
 
-**baut Claude für Spock** (02.01.2027). Bitte hier nicht bauen.
+**gebaut von Claude für Spock** (02.01.2027, Version 2.10.0). Bitte hier nicht bauen.
 
 Spock hat zehn Meldungen zu `LITHOID2` markiert (im Protokoll: „10 markiert“) und auf „→ Entwurf anlegen“ geklickt. Erwartet hat er mehrere Fälle, bekommen hat er einen.
 
@@ -28,7 +28,7 @@ Spock hat zehn Meldungen zu `LITHOID2` markiert (im Protokoll: „10 markiert“
 
 ### G344: Rot und alte Namen
 
-**baut Claude für Spock** (02.01.2027). Bitte hier nicht bauen.
+**gebaut von Claude für Spock** (02.01.2027, Version 2.10.0). Bitte hier nicht bauen.
 
 - **„Mod-Versionen“:** Die Zeile „1 zuerst“ ist noch dunkelrot hinterlegt. Das ist kein Fehler, also bitte eine andere Farbe, die auch für Farbenblinde zu unterscheiden ist.
 - **„Abbrechen“ im Kopf:** Um die runden Ecken ist ein dunkles Viereck zu sehen, weil dahinter der Verlauf des Kopfs liegt. Der Knopf selbst bleibt weinrot.
@@ -47,7 +47,7 @@ Aus Spocks Protokoll: Die Einstellungen brauchen vom Klick bis „offen“ rund 
 
 ### G346: Debug-Verlauf wieder unten
 
-**baut Claude für Spock** (02.01.2027). Bitte hier nicht bauen.
+**gebaut von Claude für Spock** (02.01.2027, Version 2.10.0). Bitte hier nicht bauen.
 
 Er ist nur noch über die Suche und „Problem melden“ zu erreichen. Spock möchte ihn wieder unten in der Leiste haben, ein Symbol genügt. „Protokoll“ daneben ebenfalls als Symbol, beide mit Hinweis.
 

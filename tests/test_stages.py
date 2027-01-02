@@ -32,6 +32,21 @@ class Parts(unittest.TestCase):
         many = stages.points("", "\n".join(f"{n}. Punkt {n}" for n in range(1, 20)))
         self.assertEqual((len(many), "Punkt 19" in many[-1]), (stages.MOST, True))            # nichts fällt weg
 
+    def test_the_same_five_times_is_one_step(self):
+        """Fünf Meldungen mit derselben Ursache und „… (+5)“ wurden sechs Schritte (G377)."""
+        line = "- `Name list [LITHOID2] failed to generate a ship class name for ship size [{}]`\n  Bedeutung: x"
+        desc = "Neu im error.log:\n" + "\n".join(line.format(s) for s in "abcde") + "\n- … (+5)\n- Ganz etwas anderes ist auch noch kaputt"
+        state = stages.fresh(desc, "")
+        self.assertEqual((len(state["steps"]), any("(+" in s["text"] for s in state["steps"])), (6, False))
+        old = {"about": [desc, ""], "steps": [*state["steps"], {"text": "… (+5)", "answer": "", "state": ""}]}
+        self.assertEqual(len(stages.fresh(desc, "", old)["steps"]), 6)                        # Stand von früher
+        got = stages.joined(state["steps"])
+        self.assertEqual((len(got), len(got[0]["parts"])), (2, 5))
+        self.assertTrue(got[0]["text"].endswith("(… = a, b, c, d, e)"))
+        self.assertEqual([set(s) for s in stages.fresh(desc, "", together=True)["steps"]], [{"text", "answer", "state"}] * 2)
+        state["steps"][0]["answer"] = "fertig"
+        self.assertEqual([len(s.get("parts", ())) for s in stages.joined(state["steps"])], [0, 4, 0])      # Ergebnisse gehen nicht verloren
+
     def test_what_is_done_stays(self):
         old = {"about": ["d", "1. a\n2. b"], "steps": [{"text": "a", "answer": "x", "state": stages.DONE}, {"text": "b", "answer": "", "state": ""}]}
         self.assertIs(stages.fresh("d", "1. a\n2. b", old), old)
@@ -117,6 +132,23 @@ class InTheTool(AppCase):
 
     def saved(self):
         return json.loads((self.app.CASES / f"{self.app.case_id()}.json").read_text(encoding="utf-8"))
+
+    def test_same_points_are_offered_together(self):
+        app, got = self.app, []
+        app._case_id = app.case_id()
+        steps = [{"text": f"Der Text zu Schiff nummer_{n} fehlt im Spiel", "answer": "", "state": ""} for n in range(5)]
+        w = stages.Window(app, {"about": ["", ""], "steps": steps + [{"text": "Der Knopf ist zu breit", "answer": "", "state": ""}]}, got.append)
+        self.assertEqual((w.var_same.get(), len(w.rows), w.btn.cget("text")), (True, 2, "▶ 2 Schritte analysieren"))
+        w.var_same.set(False)
+        w.regroup()
+        self.assertEqual(len(w.rows), 6)
+        w.var_same.set(True)
+        w.regroup()
+        w.start()
+        self.assertEqual([set(s) for s in got[0]["steps"]], [{"text", "answer", "state"}] * 2)
+        w = stages.Window(app, {"about": ["", ""], "steps": steps}, got.append)                # alles dasselbe: eine Anfrage
+        w.start()
+        self.assertIsNone(got[1])
 
     def test_all_steps_and_the_summary(self):
         app, w = self.app, self.window()

@@ -117,7 +117,7 @@ Osuman napsautus näyttää vain sen kohdan. Sen yläpuolella oleva **← Kaikki
 
 Osio **🐞 Tapaus**, vaihe **Raportti**. Keskellä kentät ovat neljässä ryhmässä: ”Tapaus”, ”Missä ja milloin”, ”Peli” ja ”Tietokone”. Kapeassa ikkunassa sarakkeita on vähemmän. Oikealla näet, mitä vielä puuttuu, sekä valmiin viestin.
 
-1. **⇦ Tuo vianetsinnästä** hakee otsikon, tapahtuman, ongelman (tekstisi), tallennuksen ja kuvakaappauksen. Varmistetut havainnot jäävät täällä kohtaan **Löydöt**, sillä ne ovat saksaksi.
+1. **⇦ Tuo tapauksesta** hakee otsikon, tapahtuman, ongelman (tekstisi), tallennuksen ja kuvakaappauksen. Varmistetut havainnot jäävät täällä kohtaan **Löydöt**, sillä ne ovat saksaksi.
 2. Täytä kentät englanniksi.
    - **Vian laji** (vapaaehtoinen): teksti, tapahtuma, kaatuminen, tasapaino tai grafiikka. Silloin näkyvät vain tarvittavat kentät, ja **▸ Lisää kenttiä** näyttää loput. Täytetyt kentät pysyvät näkyvissä.
    - **Imperiumi**: ensimmäisen kirjaimen jälkeen tulee ehdotuksia, ensin tapauksistasi, sitten tallennuksistasi ja sitten modin imperiumeista. Voit myös kirjoittaa vapaasti.
@@ -134,7 +134,7 @@ Osio **🐞 Tapaus**, vaihe **Raportti**. Keskellä kentät ovat neljässä ryhm
    - **Mahdollinen syy** vain, jos voit osoittaa sen todeksi. Jos yhtään korjausta ei ole testattu, kirjoita kehittäjälle lyhyt kysymys ja poista rasti kohdasta **Korjaus testattu testimodissa**.
    - Ongelma ja syy näkyvät foorumilla laatikossa (valintaruutu **Ongelma ja syy laatikossa**).
 4. **Tunnisteet** ovat foorumin tagit. Työkalu ehdottaa sopivia vian lajin, tapahtuman, kentän ”Mitä / missä”, syyn ja löydettyjen tiedostojen perusteella. Jos se ei tunnista aihetta, siellä lukee vain ”Bug”. Painikkeella **🏷 Muuta …** valitset itse, ja valintasi säilyy. **Valmis** ottaa käyttöön sen, mikä on rastitettu, myös muuttamattoman ehdotuksen. Esc vain sulkee. Discord sallii viisi tagia viestiä kohti, ja ”Open” lasketaan mukaan.
-5. Liitä mukaan se, mistä on apua: tallennukset, kuvakaappaukset, `error.log` ja **game.log-ote** (rivit, joilla on tapahtumatunnus, automaattisesti). Vianetsinnän kuvat tulevat mukaan itsestään, kun avaat välilehden, myös myöhemmin liitetyt. Jos muutat luetteloa täällä itse, se pysyy sellaisena, ja lisää kuvia haet sitten painikkeella **Vianetsinnästä**. ✕ poistaa kuvan vain raportista, vianetsinnässä se säilyy.
+5. Liitä mukaan se, mistä on apua: tallennukset, kuvakaappaukset, `error.log` ja **game.log-ote** (rivit, joilla on tapahtumatunnus, automaattisesti). Vianetsinnän kuvat tulevat mukaan itsestään, kun avaat välilehden, myös myöhemmin liitetyt. Jos muutat luetteloa täällä itse, se pysyy sellaisena, ja lisää kuvia haet sitten painikkeella **Tapauksesta**. ✕ poistaa kuvan vain raportista, vianetsinnässä se säilyy.
 6. Katso liikennevaloa oikealla viestin yläpuolella. Se ei estä mitään.
    - Oranssi: jotain tarpeellista puuttuu (otsikko, ongelma, modin versio, ”Crash”-tagilla kaatumisraportti), tai mukana on vielä saksankielistä tekstiä.
    - Harmaa: tallennus, kuvakaappaus, toistamisohjeet tai tiivistelmä puuttuu, tai asiasta on jo tapaus.
@@ -385,11 +385,11 @@ Osio **🔄 Versiot** näyttää, mikä kahdessa modin versiossa on erilaista. *
 
 Jos työkalu on käynnissä pelaamisen ajan, se näyttää Stellariksen sulkemisen jälkeen lyhyen yhteenvedon:
 
-- Uudet viestit tiedostossa `error.log`: sellaiset, joita ei ollut missään aiemmassa lokissa. Valitut menevät luonnokseen, ja viisi ensimmäistä on valmiiksi valittu. Aivan ensimmäisellä kerralla vertailua ei vielä ole.
+- Uudet viestit tiedostossa `error.log`: sellaiset, joita ei ollut missään aiemmassa lokissa. Valitut menevät luonnokseen, ja viisi ensimmäistä lajia on valmiiksi valittu. Aivan ensimmäisellä kerralla vertailua ei vielä ole.
 - Viimeisin tallennus ja käynnistyksen jälkeen otetut uudet kuvakaappaukset, pelistä (F11) ja Windowsista. Poista valinta niistä, jotka eivät kuulu asiaan.
 - Jos Stellaris kaatui, se lukee ylimpänä päivämäärän ja kellonajan kanssa. Rastitettuna kaatumisraportti menee luonnokseen.
 - Kannattaako luonnos tehdä? Tutut viestit työkalu selittää yksinkertaisin sanoin, kun napsautat riviä. Se kertoo vain, mitä viesti itse sanoo. Tuntemattomat jäävät ilman selitystä.
-- **→ Luo luonnos** tekee siitä tapauksen Ilmoitukset-välilehdelle. Avoin tapaus pysyy ennallaan.
+- **→ Luo luonnos** tekee siitä tapauksen Ilmoitukset-välilehdelle. Avoin tapaus pysyy ennallaan. Viestit, jotka eroavat vain yhden arvon osalta, ovat luonnoksessa yhdellä rivillä kaikkine arvoineen. Valitse alta **Yksi koontitapaus** tai **Oma tapaus joka syylle**. Painike kertoo, montako luonnosta syntyy.
 
 Kytke pois: valintaruutu **Näytä pelaamisen jälkeen** ikkunassa tai **Yhteenveto pelaamisen jälkeen** kohdassa **⚙ Asetukset**. Aloittelijan tilassa yhteenvetoa ei näytetä. Työkalu ei muuta peliä, se vain katsoo, onko peli käynnissä.
 
@@ -436,7 +436,7 @@ Sama sääntö kaikkialla. Mukana on aina sana tai merkki.
 
 ## 16. Loki ja työkalun ongelmat
 
-Oikealla alhaalla ovat **Loki**, **🛠 Ilmoita ongelmasta** ja versionumero. Debug-lokin avaat kohdasta ”Ilmoita ongelmasta” tai haun kautta:
+Oikealla alhaalla ovat **🗒** (loki), **🩺** (virheenjäljitysloki), **🛠 Ilmoita ongelmasta** ja versionumero. Kun osoitat merkkiä, näet sen nimen:
 
 - **Loki**: kaikki tilaviestit käynnistyksestä lähtien.
 - **Virheenjäljitysloki**: mitä olet tehnyt työkalussa ja mitä taustalla tapahtuu, reaaliajassa ja vain luettavana. ”Näytä” valitsee lajin, esim. tapaus, ja virheet näkyvät aina. Ctrl + F hakee, **📂 Avaa kansio** vie tiedostoihin. Kun vierität ylös, voit lukea rauhassa. Molemmat ikkunat muistavat paikkansa ja avautuvat seuraavalla käynnistyksellä uudelleen, jos ne olivat auki suljettaessa. Valinta ”Virhe” näyttää vain sen, mikä työkalussa meni vikaan, yksityiskohtineen. Virheen jälkeen punainen painike vie suoraan sinne.

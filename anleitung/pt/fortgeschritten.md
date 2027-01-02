@@ -117,7 +117,7 @@ Um clique em um resultado mostra só esse lugar. **← Todas as ocorrências** a
 
 Área **🐞 Caso**, passo **Relatório**. No meio estão os campos em quatro blocos: “Caso”, “Onde e quando”, “Partida” e “PC”. Em uma janela estreita, há menos colunas. À direita você vê o que ainda falta e a postagem pronta.
 
-1. **⇦ Trazer da caça a bugs** traz título, evento, problema (seu texto), save e captura de tela. Os fatos confirmados ficam aqui em **Ocorrências**, porque estão em alemão.
+1. **⇦ Trazer do caso** traz título, evento, problema (seu texto), save e captura de tela. Os fatos confirmados ficam aqui em **Ocorrências**, porque estão em alemão.
 2. Preencha os campos em inglês.
    - **Tipo de bug** (opcional): texto, evento, travamento, balanceamento ou gráfico. Aí aparecem só os campos necessários; **▸ Mais campos** mostra o resto. O que já está preenchido continua visível.
    - **Império**: depois da primeira letra aparecem sugestões, primeiro dos seus casos, depois dos seus saves, depois os impérios do mod. Você também pode escrever livremente.
@@ -134,7 +134,7 @@ Um clique em um resultado mostra só esse lugar. **← Todas as ocorrências** a
    - **Possível causa** só se você puder comprovar. Se nenhuma correção foi testada, escreva uma pergunta curta ao desenvolvedor e desmarque a caixa **Correção testada no mod de teste**.
    - Problema e causa aparecem no fórum como uma caixa (caixa de marcar **Problema e causa em uma caixa**).
 4. **Tags** são as etiquetas no fórum. A ferramenta sugere as adequadas a partir do tipo de bug, evento, “O quê / onde”, causa e arquivos encontrados. Se ela não reconhecer nenhum tema, fica só “Bug”. Com **🏷 Alterar …** você escolhe, e a sua escolha fica. **Concluído** aceita o que está marcado, mesmo a sugestão sem mudanças. Esc só fecha. O Discord permite cinco por postagem, e “Open” conta.
-5. Anexe o que ajuda: saves, capturas de tela, `error.log` e o **Trecho do game.log** (linhas com o ID do evento, automático). As imagens da caça a bugs entram sozinhas quando você abre a aba, também as anexadas depois. Se você mudar a lista aqui, ela fica assim; para pegar mais, use **Da caça a bugs**. ✕ tira uma imagem só do relatório; na caça a bugs ela continua.
+5. Anexe o que ajuda: saves, capturas de tela, `error.log` e o **Trecho do game.log** (linhas com o ID do evento, automático). As imagens da caça a bugs entram sozinhas quando você abre a aba, também as anexadas depois. Se você mudar a lista aqui, ela fica assim; para pegar mais, use **Do caso**. ✕ tira uma imagem só do relatório; na caça a bugs ela continua.
 6. Olhe o semáforo à direita, acima da postagem. Ele não bloqueia nada.
    - Laranja: falta algo necessário (título, problema, versão do mod; em “Crash”, o relatório de falha), ou ainda há texto em alemão.
    - Cinza: faltam save, captura de tela, passos para reproduzir ou o resumo, ou já existe um caso sobre isso.
@@ -385,11 +385,11 @@ A área **🔄 Versões** mostra o que é diferente entre duas edições do mod.
 
 Se a ferramenta estiver aberta enquanto você joga, ela mostra um resumo curto depois que você fecha o Stellaris:
 
-- Mensagens novas no `error.log`: as que não apareciam em nenhum log anterior. As marcadas vão para o rascunho, e as cinco primeiras já vêm marcadas. Na primeira vez ainda não há comparação.
+- Mensagens novas no `error.log`: as que não apareciam em nenhum log anterior. As marcadas vão para o rascunho, e os cinco primeiros tipos já vêm marcados. Na primeira vez ainda não há comparação.
 - Último save e capturas de tela novas desde o início, do jogo (F11) e do Windows. Desmarque o que não tiver a ver.
 - Se o Stellaris travou, isso aparece no topo, com data e hora. Com a caixa marcada, o relatório de falha vai para o rascunho.
 - Vale a pena um rascunho? Ao clicar na linha, a ferramenta explica mensagens conhecidas em palavras simples. Ela só diz o que a própria mensagem diz. As desconhecidas ficam sem explicação.
-- **→ Criar rascunho** transforma isso em um caso em “Relatórios”. O caso aberto fica como está.
+- **→ Criar rascunho** transforma isso em um caso em “Relatórios”. O caso aberto fica como está. Mensagens que diferem em apenas um valor ficam em uma só linha do rascunho, com todos os valores. Abaixo, escolha **Um caso coletivo** ou **Um caso por causa**. O botão diz quantos rascunhos serão criados.
 
 Para desligar: desmarque **Mostrar depois de jogar** na janela ou **Resumo pós-jogo** em **⚙ Configurações**. No modo iniciante, ele não aparece. A ferramenta não muda nada no jogo, só verifica se ele está em execução.
 
@@ -436,7 +436,7 @@ A mesma regra em todo lugar. Há sempre uma palavra ou um sinal.
 
 ## 16. Log e problemas com a ferramenta
 
-Embaixo, à direita, ficam **Log**, **🛠 Informar problema** e o número da versão. Você abre o log de depuração em “Informar problema” ou pela busca:
+Embaixo, à direita, ficam **🗒** (log), **🩺** (log de depuração), **🛠 Informar problema** e o número da versão. Aponte para um símbolo para ver o nome:
 
 - **Log**: todas as mensagens de status desde o início.
 - **Log de depuração**: o que você fez na ferramenta e o que roda em segundo plano, ao vivo e só para leitura. “Mostrar” escolhe um tipo, por ex. caso; os erros aparecem sempre. Ctrl + F busca, **📂 Abrir pasta** leva aos arquivos. Quem rola para cima continua lendo em paz. As duas janelas lembram onde estavam e abrem de novo no próximo início, se estavam abertas ao fechar. A opção “Erro” mostra só o que deu errado na ferramenta, com os detalhes. Depois de um erro, o botão vermelho leva direto para lá.

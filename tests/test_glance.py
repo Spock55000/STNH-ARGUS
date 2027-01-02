@@ -108,13 +108,59 @@ class InTheTool(AppCase):
             app.report_page.from_bugsearch()
         self.assertNotIn("Was machst du jetzt", app.report_page.build().body())
         box.fold()
-        self.assertEqual(box.body.winfo_manager(), "")
+        self.assertEqual((box.view.winfo_manager(), box.hint.cget("text")), ("", "ausklappen"))
+        self.assertTrue(app.cfg[box.OPTION])                                                  # gilt auch nach dem nächsten Start
         for theme in look.THEMES:
             app.cfg["theme"] = theme
             app.apply_theme()
             self.assertEqual(box.head.cget("bg"), glance.COLOURS[glance.YELLOW][int(app.dark)])
         app.new_case()
         self.assertEqual(box.winfo_manager(), "")
+
+    def test_the_analysis_is_always_seen(self):
+        """Zwölf Punkte füllten das ganze Feld, von der Analyse blieb keine Zeile (G376)."""
+        points = [{"text": f"Punkt mit langem Text über eine ganze Zeile hinaus, Nummer {n}, " * 2, "state": "unklar" if n % 3 else "fertig"} for n in range(12)]
+        ai = "\n\n".join(f"═══ Schritt {n} von 12 ═══\n" + "Zeile\n" * 30 for n in range(1, 13))
+        f = self.case(verdict="BESTÄTIGT", analysis=ANALYSIS, ai=ai, stages={"done": True, "steps": points})
+        app, box = self.app, self.app.glance_box
+        app._load_case(f)
+        self.assertEqual(glance.tally(box.data["points"]), "12 Punkte: 4 bestätigt, 8 Beweis fehlt noch")
+        self.assertFalse(box.listed)
+        host, font = box.master, app.tk.call("tk", "scaling")
+        self.addCleanup(app.tk.call, "tk", "scaling", font)
+        for factor in (1, 1.5, 2.5):
+            app.tk.call("tk", "scaling", font * factor)
+            for w, h in ((420, 300), (900, 1400)):
+                for listed in (False, True):
+                    top = gui.tk.Toplevel(app)                # eigenes Fenster in fester Größe, das Werkzeug selbst bleibt unsichtbar
+                    top.geometry(f"{w}x{h}")
+                    text = gui.tk.Text(top, wrap="word")
+                    text.pack(fill="both", expand=True)
+                    text.insert("1.0", ai)
+                    one = glance.Box(app, text)
+                    one.unfolded, one.listed = True, listed
+                    one.show(box.data)
+                    for _ in range(4):
+                        app.update()
+                    with self.subTest(factor=factor, size=(w, h), listed=listed):
+                        self.assertGreaterEqual(text.winfo_height(), h * .5)
+                        self.assertEqual(bool(one.bar.winfo_manager()), one.body.winfo_reqheight() > one.canvas.winfo_height())
+                        self.assertTrue(one.hint.winfo_viewable())
+                        if listed:
+                            one.jump(7)
+                            app.update()
+                            self.assertIsNotNone(text.bbox(one.place(7)))
+                    top.destroy()
+        self.assertTrue(host.winfo_exists())
+
+    def test_the_advice_belongs_to_the_open_case(self):
+        """Der Kasten sah noch den Status des vorigen Falls: Ein Entwurf galt als schon gemeldet, und ein gemeldeter sollte gemeldet werden (G378)."""
+        app = self.app
+        sent, new = (self.case(verdict="BESTÄTIGT", analysis=ANALYSIS, status=s) for s in ("gemeldet", "Entwurf"))
+        said = lambda: "\n".join(str(w.cget("text")) for w in app.glance_box.body.winfo_children() if isinstance(w, gui.tk.Label))
+        for f, reported in ((sent, True), (new, False), (sent, True)):
+            app._load_case(f)
+            self.assertEqual("schon gemeldet" in said(), reported, f.stem)
 
     def test_a_click_says_what_is_missing(self):
         app, page = self.app, self.app.cases_page

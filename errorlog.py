@@ -3,6 +3,8 @@ error.log auswerten (nur lesen, ohne KI).
 
   parse      Log -> Gruppen gleicher Meldungen mit Anzahl, Datei und Zeile
   Stands     merkt sich je Mod-Version, welche Meldungen (oder Scan-Befunde) es gab: Was ist neu, was war schon da?
+  lines      Meldungen, die sich nur in einem Wert unterscheiden, in einer Zeile mit allen Werten
+  causes     was wahrscheinlich dieselbe Ursache hat
   read_logs  aktuelles Log und Sicherungen den Mod-Versionen zuordnen
 
 Eine Gruppe sind alle Meldungen von derselben Stelle der Spiel-Engine (z. B. namelist.cpp:834).
@@ -68,6 +70,71 @@ class Group:
         b = next((i for i in range(max(room, 0)) if any(r[-1 - i] != first[-1 - i] for r in rest)), max(room, 0))
         parts = first[:a] + ["…"] + (first[-b:] if b else [])
         return " ".join(parts) if a + b >= 2 else " ".join(first)
+
+
+# --------------------------------------------------------------------------
+# Gleichartiges zusammenfassen
+# --------------------------------------------------------------------------
+
+COMMON = 4                                       # so viele Wörter müssen mindestens gleich sein, sonst ist es nur Zufall
+EDGE = re.compile(r"(\W*)(.*?)(\W*)", re.S)
+
+
+def alike(texts: list[str]) -> list[tuple[list[int], str, list[str]]]:
+    """Texte, die sich nur in einem einzigen Wort unterscheiden: (Nummern, gemeinsamer Text mit „…“, die Werte). Alle übrigen stehen einzeln da, ohne Werte."""
+    words, used, out = [t.split() for t in texts], set(), []
+    by_size: dict[int, list[int]] = {}
+    for i, w in enumerate(words):
+        by_size.setdefault(len(w), []).append(i)
+    for i, mine in enumerate(words):
+        if i in used:
+            continue
+        where: dict[int, list[int]] = {}
+        if len(mine) > COMMON:
+            for j in by_size[len(mine)]:
+                if j > i and j not in used:
+                    off = [k for k, (a, b) in enumerate(zip(mine, words[j])) if a != b]
+                    if len(off) == 1:
+                        where.setdefault(off[0], []).append(j)
+        if not where:
+            out.append(([i], texts[i], []))
+            continue
+        at = max(where, key=lambda k: len(where[k]))
+        group = [i, *where[at]]
+        used.update(group)
+        parts = [EDGE.fullmatch(words[j][at]).groups() for j in group]
+        a, _, b = parts[0]
+        same = all(x == a and z == b and y for x, y, z in parts)      # Klammern und Anführungszeichen bleiben in der Zeile stehen
+        out.append((group, " ".join([*mine[:at], f"{a}…{b}" if same else "…", *mine[at + 1:]]), list(dict.fromkeys(y if same else words[j][at] for j, (_, y, _) in zip(group, parts)))))
+    return out
+
+
+def lines(entries: list[Entry]) -> list[tuple[list[Entry], str, list[str]]]:
+    """Je Zeile: (Meldungen, gemeinsamer Text, Werte). Nur Meldungen derselben Stelle der Engine kommen zusammen."""
+    by: dict[str, list[Entry]] = {}
+    for e in entries:
+        by.setdefault(e.source, []).append(e)
+    return [([es[i] for i in at], text, values) for es in by.values() for at, text, values in alike([e.text for e in es])]
+
+
+def listed(entries: list[Entry], told=lambda text: "") -> list[str]:
+    """Aufzählung für die Beschreibung eines Falls, mit jedem Wert. told(Meldung): Erklärung, sie steht einmal darunter."""
+    code = lambda t: "`" + t.replace("`", "'").replace("\n", " ")[:600] + "`"
+    return ["- " + code(text) + (f", {len(values)} ×: {', '.join(values)}" if values else "") + (f"\n  {said}" if (said := told(es[0].text)) else "") for es, text, values in lines(entries)]
+
+
+def causes(entries: list[Entry]) -> list[list[Entry]]:
+    """Dieselbe Meldung, nur andere Werte in Klammern (zum Beispiel eine andere Namensliste), hat wahrscheinlich dieselbe Ursache."""
+    out: dict[tuple[str, str], list[Entry]] = {}
+    for es, text, _ in lines(entries):
+        out.setdefault((es[0].source, re.sub(r"\[[^\]\n]*\]", "[…]", text)), []).extend(es)
+    return list(out.values())
+
+
+def shared(entries: list[Entry]) -> str:
+    """Das Gemeinsame für den Titel, leer bei verschiedenen Ursachen."""
+    got = lines(entries)
+    return got[0][1].split("\n")[0] if len(got) == 1 else re.sub(r"\[[^\]\n]*\]", "[…]", got[0][1]).split("\n")[0] if got and len(causes(entries)) == 1 else ""
 
 
 def parse(text: str) -> list[Group]:
@@ -159,9 +226,10 @@ def error_logs(log_dir: Path) -> list[Path]:
 class LogVersions:
     """Mod-Version, mit der ein Log entstanden ist: laut Git-Verlauf, sonst (nur beim aktuellen Log) die installierte."""
 
-    def __init__(self, mod_root: Path, installed: str, played=lambda when: True):
-        """played(Zeitpunkt): War damals diese Fassung eingestellt? Ein Log der anderen gehört nicht in den Vergleich."""
-        self.mod, self.installed, self.played = Path(mod_root), installed, played
+    def __init__(self, mod_root: Path, installed: str, played=lambda when: True, started: str = ""):
+        """played(Zeitpunkt): War damals diese Fassung eingestellt? Ein Log der anderen gehört nicht in den Vergleich.
+        started: Version im Ordner der Mod, als das Spiel startete. Sie gilt für das aktuelle Log, denn eine spätere hat das Spiel nicht geladen."""
+        self.mod, self.installed, self.played, self.started = Path(mod_root), installed, played, started
         self.log = vs.reflog(self.mod)
         self._names: dict[str, str] = {}
 
@@ -169,6 +237,8 @@ class LogVersions:
         when, sha = path.stat().st_mtime, ""
         if not self.played(when):
             return ""
+        if self.started and path.parent.name != "backup":
+            return self.started
         for ts, s in self.log:
             if ts <= when:
                 sha = s

@@ -479,7 +479,7 @@ class Window(tk.Toplevel, stepkeys.StepKeys):
     def close(self):
         self.save()
         if self.file and self.app.mode == "anfaenger":
-            self.app.var_info.set("Vorschlag gespeichert. Du findest ihn unter „Mehr Funktionen …“ im Reiter „Meldungen“.")
+            self.app.var_info.set("Vorschlag gespeichert. Du findest ihn unter „Mehr Funktionen …“ in „Meldungen“.")
         self.destroy()
 
     def _forget(self, e):

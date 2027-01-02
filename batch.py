@@ -51,7 +51,7 @@ def steps_of(c: cs.Case) -> int:
     """Offene Schritte, wenn der Entwurf mehrere Punkte hat (stages.py), sonst 0."""
     try:
         d = json.loads(c.file.read_text(encoding="utf-8"))
-        state = stages.fresh(str(d.get("desc", "")).strip(), str(d.get("task", "")).strip(), d.get("stages"))
+        state = stages.fresh(str(d.get("desc", "")).strip(), str(d.get("task", "")).strip(), d.get("stages"), together=True)
     except (OSError, ValueError, AttributeError, TypeError):
         return 0
     return max(1, len(state["steps"]) - stages.next_step(state)) if len(state["steps"]) > 1 else 0
@@ -314,7 +314,7 @@ class Batch(tk.Toplevel):
             engine, review, ready = self._way(self.todo[self.pos])
             app, state = self.app, None
             if self.steps and ais.local(engine) and not ready:
-                state = stages.fresh(app.txt_desc.get("1.0", "end").strip(), app.var_task.get().strip(), app._stages)
+                state = stages.fresh(app.txt_desc.get("1.0", "end").strip(), app.var_task.get().strip(), app._stages, together=True)
                 state = state if len(state["steps"]) > 1 else None
             app.analyse_bug(engine, review=review, ready=ready, **({"steps": state} if state else {}))
 

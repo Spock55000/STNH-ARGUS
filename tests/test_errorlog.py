@@ -58,6 +58,33 @@ class Identity(unittest.TestCase):
         self.assertFalse(self.same("bad slot file: events/a.txt line: 1", "bad slot file: events/b.txt line: 1"))
 
 
+SHIP = "Name list [{}] failed to generate a ship class name for ship size [{}] even after falling back"
+
+
+class Alike(unittest.TestCase):
+    def test_one_line_with_every_value(self):
+        sizes = ["saber", "sovereign", "steamrunner", "strike", "adv_cruiser", "assault_cruiser", "orbital_cannon", "a", "b", "c"]
+        es = [entry(SHIP.format("LITHOID2", s)) for s in sizes]
+        got = el.listed(es, lambda t: "Bedeutung: x")
+        self.assertEqual(got, [f"- `{SHIP.format('LITHOID2', '…')}`, 10 ×: {', '.join(sizes)}\n  Bedeutung: x"])
+        self.assertEqual(el.shared(es), SHIP.format("LITHOID2", "…"))
+        other = [entry(SHIP.format("AVI3", s)) for s in sizes[:3]]                            # andere Namensliste: eigene Zeile, aber dieselbe Ursache
+        self.assertEqual(([len(x[0]) for x in el.lines(es + other)], [len(x) for x in el.causes(es + other)]), ([10, 3], [13]))
+        self.assertEqual(el.shared(es + other), SHIP.format("…", "…"))
+
+    def test_different_messages_stay_apart(self):
+        es = [entry("Unknown trigger foo_bar in common/a.txt line: 3"), entry("Broken effect new_thing in events/b.txt line: 7"), entry("zu kurz a"), entry("zu kurz b"), entry(SHIP.format("X", "a")), entry(SHIP.format("X", "b"), "other.cpp:1")]
+        self.assertEqual((len(el.lines(es)), len(el.causes(es)), el.shared(es)), (6, 6, ""))
+        self.assertEqual(el.listed(es[:1]), ["- `Unknown trigger foo_bar in common/a.txt line: 3`"])
+
+    def test_the_version_at_the_start_of_the_game_counts(self):
+        with tempfile.TemporaryDirectory() as d:
+            log = Path(d) / "error.log"
+            log.write_text("x", encoding="utf-8")
+            self.assertEqual(el.LogVersions(Path(d), "neu", started="alt").of(log), "alt")
+            self.assertEqual(el.LogVersions(Path(d), "neu", lambda when: False, "alt").of(log), "")
+
+
 class Compare(unittest.TestCase):
     def setUp(self):
         self.tmp = tempfile.TemporaryDirectory()

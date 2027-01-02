@@ -117,7 +117,7 @@ A click on a hit shows only that place. **← All matches** above it (or Esc) ta
 
 Area **🐞 Case**, step **Report**. In the middle are the fields in four blocks: “Case”, “Where and when”, “Game” and “PC”. In a narrow window there are fewer columns. On the right you see what is still missing, and the finished post.
 
-1. **⇦ Take from bug hunting** fetches the title, event, problem (your text), save and screenshot. Verified findings stay under **Matches** here, because they are in German.
+1. **⇦ Take from the case** fetches the title, event, problem (your text), save and screenshot. Verified findings stay under **Matches** here, because they are in German.
 2. Fill in the fields in English.
    - **Kind of bug** (optional): text, event, crash, balance or graphics. Then only the necessary fields are shown, and **▸ More fields** shows the rest. Anything filled in stays visible.
    - **Empire**: after the first letter, suggestions appear, first from your cases, then from your saves, then the mod's empires. You can also write freely.
@@ -134,7 +134,7 @@ Area **🐞 Case**, step **Report**. In the middle are the fields in four blocks
    - Give a **Possible cause** only if you can back it up. If no fix has been tested, write a short question to the developer and remove the tick **Fix tested in the test mod**.
    - In the forum, problem and cause appear as a box (tick **Problem and cause in a box**).
 4. **Tags** are the labels in the forum. The tool suggests suitable ones based on the kind of bug, the event, “What / where”, the cause and the files found. If it recognises no topic, only “Bug” is shown. With **🏷 Change …** you choose them yourself, and your choice stays. **Done** applies whatever is ticked, including an unchanged suggestion. Esc only closes. Discord allows five per post, and “Open” counts too.
-5. Attach whatever helps: saves, screenshots, `error.log` and the **game.log excerpt** (lines with the event ID, automatic). Pictures from bug hunting are added by themselves when you open the tab, including ones attached later. If you change the list here yourself, it stays that way, and you fetch further ones with **From bug hunting**. ✕ only removes a picture from the report; it stays in bug hunting.
+5. Attach whatever helps: saves, screenshots, `error.log` and the **game.log excerpt** (lines with the event ID, automatic). Pictures from bug hunting are added by themselves when you open the tab, including ones attached later. If you change the list here yourself, it stays that way, and you fetch further ones with **From the case**. ✕ only removes a picture from the report; it stays in bug hunting.
 6. Look at the traffic light at the top right above the post. It blocks nothing.
    - Orange: something necessary is missing (title, problem, mod version, the crash report for “Crash”), or there is still German text.
    - Grey: save, screenshot, steps to reproduce or summary are missing, or there is already a case about it.
@@ -385,11 +385,11 @@ The **🔄 Versions** area shows what is different between two versions of the m
 
 If the tool runs alongside while you play, it shows a short overview after you quit Stellaris:
 
-- New messages in `error.log`: ones that weren't in any earlier log. The selected ones go into the draft, and the first five are already selected. The very first time, there is nothing to compare with yet.
+- New messages in `error.log`: ones that weren't in any earlier log. The selected ones go into the draft, and the first five kinds are already selected. The very first time, there is nothing to compare with yet.
 - The last save and new screenshots since the start, from the game (F11) and from Windows. Please deselect anything that doesn't belong.
 - If Stellaris crashed, this is shown at the top, with date and time. With the tick, the crash report goes into the draft.
 - Is a draft worthwhile? The tool explains known messages in simple words when you click the line. It only says what the message itself says. Unknown ones get no explanation.
-- **→ Create draft** turns it into a case in “Reports”. The open case stays as it is.
+- **→ Create draft** turns it into a case in “Reports”. The open case stays as it is. Messages that differ in only one value share one line in the draft, with all values. Below, choose **One collective case** or **One case per cause**. The button says how many drafts will be created.
 
 To switch it off: the tick **Show after playing** in the window or **Overview after playing** under **⚙ Settings**. It doesn't appear in Beginner mode. The tool changes nothing in the game, it only checks whether it is running.
 
@@ -436,7 +436,7 @@ The same rule everywhere. There is always a word or a sign with it.
 
 ## 16. Log and problems with the tool
 
-At the bottom right are **Log**, **🛠 Report a problem** and the version number. You open the debug log from “Report a problem” or via the search:
+At the bottom right are **🗒** (log), **🩺** (debug log), **🛠 Report a problem** and the version number. Point at a symbol to see its name:
 
 - **Log**: all status messages since the start.
 - **Debug log**: what you have operated in the tool and what is running in the background, live and read-only. “Show:” selects a type, e.g. case; errors are always included. Ctrl + F searches, **📂 Open folder** takes you to the files. If you scroll up, you can carry on reading in peace. Both windows remember their position and reopen at the next start if they were open when you quit. The choice “Error” shows only what went wrong in the tool, with the details. After an error the red button takes you straight there.

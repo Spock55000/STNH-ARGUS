@@ -44,6 +44,12 @@ class Sides(unittest.TestCase):
                 self.assertGreaterEqual(contrast(back, p["fg"]), 4.5, name)
                 self.assertGreater(apart(back, p["field"], SEEN), 15, name)
 
+    def test_first_is_not_red(self):
+        """„1 zuerst“ bei „Mod-Versionen“ war dunkelrot hinterlegt (G344)."""
+        for name, p in look.THEMES.items():
+            self.assertGreaterEqual(contrast(look.first(p), p["fg"]), 4.5, name)
+            self.assertGreater(apart(look.first(p), p["field"], SEEN), 12, name)
+
     def test_soft_rows_stay_readable(self):
         for name, p in look.THEMES.items():
             for word in look.PILLS:

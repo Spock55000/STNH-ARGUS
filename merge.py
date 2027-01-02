@@ -171,7 +171,7 @@ def summary(d: dict, before: dict, title: str, others: list[str]) -> str:
         if text := rep.get("txt", {}).get(k):
             out += ["", f"{tr('BUGREPORT')}, {tr(label)}", text]
     out += ["", tr("ANHÄNGE (+ = kommt dazu)")]
-    kinds = [("Bilder in der Fehlersuche", d.get("images", []), before.get("images", []))] + [(label, rep.get(k, []), was.get(k, [])) for k, label in LISTS]
+    kinds = [("Bilder am Fall", d.get("images", []), before.get("images", []))] + [(label, rep.get(k, []), was.get(k, [])) for k, label in LISTS]
     for label, now, old in kinds:
         out.append(f"{tr(label)}: " + (", ".join(("" if p in old else "+ ") + Path(p).name for p in now) or "–"))
     return "\n".join(out + ["", tr("INS ARCHIV"), *(f"• {t}" for t in others)])
@@ -234,7 +234,7 @@ def run(app, main: str, group: list[cs.Case]) -> str:
 class Window(tk.Toplevel):
     def __init__(self, app, group: list[cs.Case]):
         super().__init__(app)
-        self.app, self.group = app, {c.id: c for c in group}
+        self.app, self.members = app, {c.id: c for c in group}
         self.data = {c.id: json.loads(c.file.read_text(encoding="utf-8")) for c in group}
         self.title("Entwürfe zusammenlegen")
         places.remember(app, self, "merge", (int(900 * app.scale), int(640 * app.scale)))
@@ -245,7 +245,7 @@ class Window(tk.Toplevel):
         ttk.Label(f, text="Hauptfall", style="Head.TLabel").pack(anchor="w")
         app._wrapped(ttk.Label(f, style="Muted.TLabel", text="Er behält Titel und Bericht. Von den anderen kommt dazu, was dort noch nicht steht. Sie selbst kommen unverändert ins Archiv.")).pack(fill="x", pady=(0, 4))
         full = lambda i: (sum(bool(str(x).strip()) for x in self.data[i].get("bugreport", {}).get("txt", {}).values()), len(self.data[i].get("desc", "")))
-        self.var_main = tk.StringVar(self, max(self.group, key=full))        # vorgewählt: der mit dem meisten Text im Bericht
+        self.var_main = tk.StringVar(self, max(self.members, key=full))        # vorgewählt: der mit dem meisten Text im Bericht
         for c in group:
             ttk.Radiobutton(f, text=f"{c.day} – {app.label(c, 110)}", value=c.id, variable=self.var_main, command=self.show).pack(anchor="w")
         row = ttk.Frame(f)
@@ -265,9 +265,9 @@ class Window(tk.Toplevel):
 
     def show(self):
         main = self.var_main.get()
-        new = joined(main, self.data, {i: c.title for i, c in self.group.items()}, self.app.files)
+        new = joined(main, self.data, {i: c.title for i, c in self.members.items()}, self.app.files)
         self.txt.configure(state="normal")
-        self.app._set_text(self.txt, summary(new, self.data[main], self.group[main].title, [f"{c.day} – {self.app.label(c)}" for i, c in self.group.items() if i != main]))
+        self.app._set_text(self.txt, summary(new, self.data[main], self.members[main].title, [f"{c.day} – {self.app.label(c)}" for i, c in self.members.items() if i != main]))
         self.txt.configure(state="disabled")
 
     def go(self):
@@ -279,8 +279,8 @@ class Window(tk.Toplevel):
         app.keep_case()                                      # im Hintergrund lässt sich weiter tippen, solange die Vorschau offen ist
         app.refresh_cases()
         now = {c.id: c for c in app.known_cases}
-        group, why = fitting([now[i] for i in self.group if i in now])
-        if len(group) < len(self.group) or why:
+        group, why = fitting([now[i] for i in self.members if i in now])
+        if len(group) < len(self.members) or why:
             self.var_info.set(why or "Einen der Entwürfe gibt es nicht mehr. Bitte schließen und neu markieren.")
             return
         if why := run(app, self.var_main.get(), group):

@@ -74,7 +74,13 @@ SAFE = {"light": ("#0a55b0", "#a83c00", "#6a5800"), "lightgray": ("#083f86", "#7
 # auseinanderzuhalten, tests/test_colours.py rechnet es nach. Davor steht immer − oder +
 SIDES = {"light": ("#b4cbff", "#29a79b"), "lightgray": ("#a2bbf0", "#24a397"), "gray": ("#0b379b", "#29787a"), "black": ("#0e3183", "#116c65"), "blue": ("#033097", "#06706d"),
          "starday": ("#b4cbff", "#29a79b"), "starnight": ("#052d8a", "#087672"), "contrast": ("#022984", "#028074")}
-STOPS = ("Stop.TButton", "SmallStop.TButton", "TouchStop.TButton")
+
+
+def first(p: dict) -> str:
+    """Fläche für „zuerst“: ein Hauch der Farbe für Anklickbares. Rot wäre falsch, denn kaputt ist daran nichts. Das Wort steht immer daneben."""
+    return "#%02x%02x%02x" % mix(rgb(p["field"]), rgb(p["accent"]), .24)
+
+STOPS = ("Stop.TButton", "SmallStop.TButton", "TouchStop.TButton", "SkyStop.TButton")      # SkyStop liegt auf dem Kopf
 CLASSIC, SQUARE, ROUND = "classic", "square", "round"
 FORMS = {CLASSIC: "Klassisch", SQUARE: "Eckig", ROUND: "Rund"}
 FIRST = ("starnight", ROUND)                      # Farbe und Form beim ersten Start und nach „Auf Standard zurücksetzen“
@@ -221,7 +227,7 @@ class Look:
                  "call": (CALL, CALL), "call_lit": (CALL_LIT, CALL_LIT), "call_focus": (CALL, p["fg"]), "stop": (stop()[0], stop()[0]), "stop_lit": (stop()[1], stop()[1]), "stop_focus": (stop()[0], p["fg"]), "on": (p["sel"], p["accent"]), "on_focus": (p["sel"], p["fg"]), "field": (p["field"], p["border"]), "field_focus": (p["field"], p["accent"]),
                  "field_off": (soft, p["border"]), "tab": (p["bg"], p["bg"]), "tab_lit": (p["head"], p["head"]), "tab_on": (p["sel"], p["sel"])}
         wide, high = 2 * border + self.LONG, 2 * border + self.MIDDLE
-        looks |= {"sky_" + n: looks[n] for n in ("button", "button_lit", "button_off", "button_focus", "field", "field_off", "field_focus")}      # dieselben für den Kopf: Um die runden Ecken liegt dort das Blau
+        looks |= {"sky_" + n: looks[n] for n in ("button", "button_lit", "button_off", "button_focus", "stop", "stop_lit", "stop_focus", "field", "field_off", "field_focus")}      # dieselben für den Kopf: Um die runden Ecken liegt dort das Blau
         for name, (fill, edge) in looks.items():
             data = base64.b64encode(box(wide, high, self.radius, line, fill, edge, SKY[1] if name.startswith("sky_") else p["bg"]))
             if name in self.images:
@@ -254,6 +260,7 @@ class Look:
         st.element_create("Look.pick", "image", i["on"], ("focus", i["on_focus"]), **opts)
         st.element_create("Look.field", "image", i["field"], ("disabled", i["field_off"]), ("focus", i["field_focus"]), **inner)
         st.element_create("Sky.button", "image", i["sky_button"], ("disabled", i["sky_button_off"]), ("active", i["sky_button_lit"]), ("focus", i["sky_button_focus"]), **opts)
+        st.element_create("Sky.stop", "image", i["sky_stop"], ("disabled", i["sky_button_off"]), ("active", i["sky_stop_lit"]), ("focus", i["sky_stop_focus"]), **opts)
         st.element_create("Sky.field", "image", i["sky_field"], ("disabled", i["sky_field_off"]), ("focus", i["sky_field_focus"]), **inner)
         for side in self.SIDES:
             flat = side in "ns"
@@ -287,7 +294,7 @@ class Look:
         st.layout("TButton", inside("Look.button", "Button.padding", "Button.label"))
         st.layout("Accent.TButton", inside("Look.call", "Button.padding", "Button.label"))
         for name in STOPS:
-            st.layout(name, inside("Look.stop", "Button.padding", "Button.label"))
+            st.layout(name, inside("Sky.stop" if name.startswith("Sky") else "Look.stop", "Button.padding", "Button.label"))
         for name in ("TouchOn.TButton", "TouchLowOn.TButton"):
             st.layout(name, inside("Look.on", "Button.padding", "Button.label"))
         st.layout("Pick.TButton", inside("Look.pick", "Button.padding", "Button.label"))
@@ -455,6 +462,7 @@ class Look:
             s.configure(name, background=p["bg"], foreground=STOP_INK)
             s.map(name, background=[], foreground=[("disabled", p["muted"])])
         s.configure("SmallStop.TButton", padding=px(7, 1))
+        s.configure("SkyStop.TButton", background=SKY[1])
         s.map("Accent.TButton", foreground=[("disabled", p["muted"])])
         s.map("TouchOn.TButton", background=[])
         s.map("TouchLowOn.TButton", background=[])

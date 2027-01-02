@@ -162,7 +162,7 @@ Ciò che [Caccia ai bug](fortgeschritten.md#2-caccia-ai-bug) dice su descrizione
 
 ### Analizzare
 
-Sopra il risultato c’è un riquadro colorato: che cos’è? Qual è la soluzione? Cosa fai ora? Un clic sulla riga colorata lo richiude. Non entra nella segnalazione bug.
+Sopra il risultato c’è un riquadro colorato: che cos’è? Qual è la soluzione? Cosa fai ora? Un clic sulla riga colorata lo richiude. Non entra nella segnalazione bug. Il riquadro occupa al massimo circa il 40 % dell’altezza, sotto si vede sempre l’analisi. Ciò che non ci sta si può scorrere al suo interno. Con più punti c’è una riga che li riassume, con «▸» davanti. Un clic la espande, un clic su un punto porta al suo posto nell’analisi.
 
 - ✓ Verde: causa trovata e confermata.
 - ◐ Giallo: trovata, alcuni punti sono aperti (sono indicati), vale anche per ogni analisi senza controverifica.
@@ -225,7 +225,7 @@ Se lavori con Claude Code o Codex sullo stesso PC, possono consultare lo strumen
 
 I campi sono spiegati nella [guida per avanzati](fortgeschritten.md#3-segnalazione-bug). A questo livello li compili nella tua lingua e alla fine traduci.
 
-1. **⇦ Prendere da Caccia ai bug** inserisce anche la possibile causa (IA e rilevamenti certi). Controllala: se la spiegazione dell’IA è sbagliata, sostituiscila con il testo provato. Dopo un’analisi IA nella sintesi c’è un suggerimento in inglese, controllalo e adattalo. Lo strumento non sovrascrive il testo che hai scritto tu.
+1. **⇦ Prendere dal caso** inserisce anche la possibile causa (IA e rilevamenti certi). Controllala: se la spiegazione dell’IA è sbagliata, sostituiscila con il testo provato. Dopo un’analisi IA nella sintesi c’è un suggerimento in inglese, controllalo e adattalo. Lo strumento non sovrascrive il testo che hai scritto tu.
 2. **Σ Da tutto il caso …** (accanto a «Problema») prende tutti i giri invece della sola ultima risposta: riassumi in locale o con Claude, leggi e modifica nell’anteprima, spunta, conferma. In basso c’è cosa è stato tralasciato. Dove c’è già qualcosa, la casella è spenta. Ciò che c’era prima sta poi nel log di debug del caso (`bugreport_vorher.json`).
 3. La correzione viene dalla mod di test, vedi la [sezione 7](#7-mod-di-test).
 4. **🌐 Tradurre campi in inglese (locale)**: codice, `Schlüssel` e testi di gioco tra «…» restano invariati. Il tuo titolo resta, quello inglese va nel campo **Titolo nel forum (inglese)**. Vale nel post, i tuoi elenchi continuano a mostrare il tuo. **↶ Annullare traduzione** ripristina la versione tedesca. L’avviso «Ancora in tedesco» mostra i resti. Con **Altra IA** accanto ne usi un’altra già configurata.

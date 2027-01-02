@@ -162,7 +162,7 @@ What [bug hunting](fortgeschritten.md#2-bug-hunting) says about description and 
 
 ### Analysing
 
-A coloured box sits above the result: what is it? What is the fix? What do you do now? A click on the coloured line collapses it. It doesn't go into the bug report.
+A coloured box sits above the result: what is it? What is the fix? What do you do now? A click on the coloured line collapses it. It doesn't go into the bug report. The box takes up about 40% of the height at most, the analysis is always visible below. What doesn't fit can be scrolled inside it. With several points there is a line like “▸ 6 points: 6 still to clarify”. A click unfolds it, a click on a point jumps to its place in the analysis.
 
 - ✓ Green: cause found and confirmed.
 - ◐ Yellow: found, individual points are open (they are listed), including any analysis without cross-check.
@@ -225,7 +225,7 @@ If you work with Claude Code or Codex on the same PC, they can look things up in
 
 The fields are described in the [guide for advanced users](fortgeschritten.md#3-bug-report). At this level you fill them in in your own language and translate at the end.
 
-1. **⇦ Take from bug hunting** additionally enters the possible cause (AI and verified findings). Check it: if the AI explanation is wrong, replace it with the text that is backed up. After an AI analysis, the summary contains an English suggestion; please check and adjust it. The tool doesn't overwrite your own text.
+1. **⇦ Take from the case** additionally enters the possible cause (AI and verified findings). Check it: if the AI explanation is wrong, replace it with the text that is backed up. After an AI analysis, the summary contains an English suggestion; please check and adjust it. The tool doesn't overwrite your own text.
 2. **Σ From the whole case …** (next to “Problem”) takes all rounds instead of just the last answer: summarise locally or with Claude, read and change it in the preview, tick, apply. The bottom shows what was left out. Where something is already filled in, the tick is off. What was there before is then in the case's debug log (`bugreport_vorher.json`).
 3. The fix comes from the test mod, see [section 7](#7-test-mod).
 4. **🌐 Translate fields into English (local)**: code, `Schlüssel` and game texts in “…” stay unchanged. Your title stays, and the English one goes into the field **Title in the forum (English)**. It applies in the post, while your lists keep showing yours. **↶ Undo translation** brings back the original version. The “Still German” warning shows leftovers. With **Other AI** next to it you use another one you have set up.

@@ -162,7 +162,7 @@ O que a [caça a bugs](fortgeschritten.md#2-caça-a-bugs) diz sobre descrição 
 
 ### Analisar
 
-Acima do resultado há uma caixa colorida: O que é? Qual é a correção? O que fazer agora? Um clique na linha colorida a recolhe. Ela não vai para o relatório de bug.
+Acima do resultado há uma caixa colorida: O que é? Qual é a correção? O que fazer agora? Um clique na linha colorida a recolhe. Ela não vai para o relatório de bug. A caixa ocupa no máximo cerca de 40% da altura; abaixo dela a análise sempre fica visível. O que não cabe pode ser rolado dentro dela. Com vários pontos, há uma linha que os resume, com “▸” na frente. Um clique a expande e um clique em um ponto leva ao lugar dele na análise.
 
 - ✓ Verde: causa encontrada e confirmada.
 - ◐ Amarelo: encontrada, mas há pontos em aberto (listados ali), também toda análise sem verificação cruzada.
@@ -225,7 +225,7 @@ Se você trabalha com o Claude Code ou o Codex no mesmo PC, eles podem consultar
 
 Os campos estão no [guia para usuários avançados](fortgeschritten.md#3-relatório-de-bug). Neste nível, você preenche no seu idioma e traduz no final.
 
-1. **⇦ Trazer da caça a bugs** também preenche a possível causa (IA e fatos confirmados). Confira: se a explicação da IA estiver errada, troque pelo texto comprovado. Depois de uma análise de IA, o resumo traz uma sugestão em inglês; confira e ajuste. A ferramenta não sobrescreve o seu próprio texto.
+1. **⇦ Trazer do caso** também preenche a possível causa (IA e fatos confirmados). Confira: se a explicação da IA estiver errada, troque pelo texto comprovado. Depois de uma análise de IA, o resumo traz uma sugestão em inglês; confira e ajuste. A ferramenta não sobrescreve o seu próprio texto.
 2. **Σ Do caso inteiro …** (ao lado de “Problema”) usa todas as rodadas, não só a última resposta: resumir localmente ou com o Claude, ler e alterar na prévia, marcar, aceitar. Embaixo está o que ficou de fora. Onde já há texto, a caixa vem desmarcada. O que estava antes fica no log de depuração do caso (`bugreport_vorher.json`).
 3. A correção vem do mod de teste, veja a [seção 7](#7-mod-de-teste).
 4. **🌐 Traduzir campos p/ inglês (local)**: código, `Schlüssel` e textos do jogo entre “…” ficam sem mudança. O seu título continua, e o inglês vai para o campo **Título no fórum (inglês)**. Ele vale na postagem; as suas listas continuam mostrando o seu. **↶ Desfazer tradução** traz de volta a versão em alemão. O aviso “Ainda em alemão” mostra os restos. Com **Outra IA** ao lado você usa outra que esteja configurada.

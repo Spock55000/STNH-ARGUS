@@ -24,7 +24,7 @@ BEFORE = [
     "Anderen Spielstand wählen …",
     "Ansehen",
     "Anzeigen",
-    "Aus Fehlersuche",
+    "Aus dem Fall",
     "Beschreibung fehlt",
     "Beta",
     "CSV",
@@ -85,7 +85,7 @@ BEFORE = [
     "↺ ungetestet",
     "↺ von vorn",
     "↻",
-    "⇦ Aus Fehlersuche übernehmen",
+    "⇦ Aus dem Fall übernehmen",
     "⌨ Mit Taste F8",
     "⏹ Abbrechen",
     "ⓘ",
@@ -347,6 +347,7 @@ class InTheTool(AppCase):
         names = self.names()
         names |= {i.name for a in areas.AREAS for i in a.items}                  # Testplan und Partien stehen seit 1.316 als Eintrag bei den Bereichen
         names |= {p[0]() if callable(p[0]) else p[0] for p in self.app.case_bar.parts if p}      # seit 2.2 unter „Mehr“
+        names |= {b.log_name for b in self.app.btns_log}                         # seit 2.10 nur noch Zeichen, der Name steht im Hinweis
         self.assertEqual([x for x in BEFORE if x not in names], [])
         self.assertEqual([x for x in STARTS if not any(n.startswith(x) for n in names)], [])
 

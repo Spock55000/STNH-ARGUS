@@ -162,7 +162,7 @@ Ce que dit la [chasse aux bugs](fortgeschritten.md#2-chasse-aux-bugs) sur la des
 
 ### Analyser
 
-Au-dessus du résultat se trouve un encadré coloré : qu’est-ce que c’est ? Quelle est la solution ? Que fais-tu maintenant ? Un clic sur la ligne colorée le replie. Il ne va pas dans le rapport de bug.
+Au-dessus du résultat se trouve un encadré coloré : qu’est-ce que c’est ? Quelle est la solution ? Que fais-tu maintenant ? Un clic sur la ligne colorée le replie. Il ne va pas dans le rapport de bug. L’encadré occupe au plus environ 40 % de la hauteur, l’analyse reste toujours visible en dessous. Ce qui ne tient pas se fait défiler à l’intérieur. Avec plusieurs points, il affiche une ligne qui les résume, avec « ▸ » devant. Un clic la déplie, un clic sur un point mène à son endroit dans l’analyse.
 
 - ✓ Vert : cause trouvée et confirmée.
 - ◐ Jaune : trouvée, certains points restent ouverts (ils sont indiqués), ainsi que toute analyse sans contre-vérification.
@@ -225,7 +225,7 @@ Si tu travailles avec Claude Code ou Codex sur le même PC, ils peuvent consulte
 
 Les champs sont décrits dans le [guide pour utilisateurs avancés](fortgeschritten.md#3-rapport-de-bug). À ce niveau, tu les remplis dans ta langue et tu traduis à la fin.
 
-1. **⇦ Reprendre de la chasse aux bugs** inscrit en plus la cause possible (IA et constats certains). Vérifie-la : si l’explication de l’IA est fausse, remplace-la par le texte prouvé. Après une analyse IA, le résumé contient une proposition en anglais, vérifie-la et adapte-la. L’outil n’écrase pas ton propre texte.
+1. **⇦ Reprendre du cas** inscrit en plus la cause possible (IA et constats certains). Vérifie-la : si l’explication de l’IA est fausse, remplace-la par le texte prouvé. Après une analyse IA, le résumé contient une proposition en anglais, vérifie-la et adapte-la. L’outil n’écrase pas ton propre texte.
 2. **Σ Depuis tout le cas …** (à côté de « Problème ») prend tous les tours au lieu de la seule dernière réponse : résumer en local ou avec Claude, lire et modifier dans l’aperçu, cocher, appliquer. En bas figure ce qui a été laissé de côté. Là où quelque chose est déjà écrit, la case est décochée. Ce qui y était avant se trouve ensuite dans le journal de débogage du cas (`bugreport_vorher.json`).
 3. La correction vient du mod de test, voir la [section 7](#7-mod-de-test).
 4. **🌐 Traduire les champs en anglais (local)** : le code, les `Schlüssel` (clés) et les textes du jeu entre « … » restent inchangés. Ton titre reste, l’anglais va dans le champ **Titre sur le forum (anglais)**. C’est lui qui vaut dans le post, tes listes montrent toujours le tien. **↶ Annuler la traduction** ramène la version allemande. L’avertissement « Encore en allemand » montre les restes. Avec **Autre IA** à côté, tu en prends une autre que tu as configurée.

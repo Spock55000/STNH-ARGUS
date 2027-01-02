@@ -207,21 +207,19 @@ class LogPage:
             refuse.why(app, "Bitte zuerst eine Meldung auswählen.")
             return
         res, n = self.res, sum(e.count for e in es)
-        code = lambda t: "`" + t.replace("`", "'").replace("\n", " ")[:600] + "`"
         refs = list(dict.fromkeys(r for e in es for r in e.refs))
         head = f"Fehlermeldung im error.log ({n} ×):" if len(es) == 1 else f"{len(es)} gleichartige Fehlermeldungen im error.log ({n} ×):"
         app.new_case()                                      # eigener Fall, nichts wird überschrieben
         app._log_ids = {"log " + e.id: e.text.split("\n")[0][:80] for e in es[:300]}
-        app._set_text(app.txt_desc, head + "\n" + "\n".join("- " + code(e.text) for e in es[:5])
-                      + (f"\n- … (+{len(es) - 5})" if len(es) > 5 else ""))
+        app._set_text(app.txt_desc, head + "\n" + "\n".join(el.listed(es)))
         page = app.report_page
-        page.vars["title"].set(f"error.log: {el.Group(g.source, es).label}"[:90])
+        page.vars["title"].set(f"error.log: {el.shared(es) or el.Group(g.source, es).label}"[:90])
         page.vars["what_where"].set("error.log" + (f", {refs[0][0]}" if refs else ""))
         if res.version:
             page.vars["mod_version"].set(res.version)
         page.use_log(res.path)
-        facts = [f"error.log ({res.path.name}, Mod-Version {res.version or 'unbekannt'}) meldet {e.count} × [{e.source}]: {e.text[:400]}"
-                 for e in es[:5]]
+        facts = [f"error.log ({res.path.name}, Mod-Version {res.version or 'unbekannt'}) meldet {sum(e.count for e in some)} × [{g.source}]: {text[:400]}" + (f" (… = {', '.join(values)})" if values else "")
+                 for some, text, values in el.lines(es)]
         if res.base:
             facts.append(f"Mit Mod-Version {res.base} kam diese Meldung " + (
                 "nicht vor." if all(res.is_new(e) for e in es) else "auch schon vor." if not any(res.is_new(e) for e in es) else "teilweise schon vor."))

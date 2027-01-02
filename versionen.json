@@ -1,5 +1,42 @@
 [
  {
+  "version": "2.10.0",
+  "datum": "02.01.2027",
+  "de": [
+   "Der farbige Kasten über der KI-Analyse verdeckt sie nicht mehr: höchstens etwa 40 % der Höhe, Punkte stehen zugeklappt in einer Zeile, und ein Klick auf einen Punkt springt zur Stelle in der Analyse.",
+   "Programmfehler beim Öffnen von „In mehreren Schritten analysieren“ behoben. Das Fenster merkt sich jetzt Größe und Platz.",
+   "Der Rat „schon gemeldet“ passt jetzt immer zum geöffneten Fall, nicht zum vorigen.",
+   "„Nach dem Spielen“: Gleichartige Meldungen stehen in einer Zeile mit allen Werten, „… (+5)“ gibt es nicht mehr. Du wählst, ob ein Sammelfall oder je Ursache ein Fall entsteht.",
+   "Sehen Punkte gleich aus, schlägt „In mehreren Schritten analysieren“ vor, sie zusammen zu untersuchen. Das spart Zeit.",
+   "Holt Fork beim Spielen eine neue Fassung der Mod, gilt im Entwurf die, mit der das Spiel gestartet wurde.",
+   "Debug-Verlauf (🩺) und Protokoll (🗒) stehen wieder unten rechts.",
+   "„Mod-Versionen“: Was zuerst zu testen ist, ist bläulich hinterlegt und nicht mehr rot.",
+   "Um „Abbrechen“ im Kopf ist kein dunkles Viereck mehr, und Hinweise nennen überall die neuen Orte."
+  ],
+  "en": [
+   "The coloured box above the AI analysis no longer covers it: about 40% of the height at most, points are folded into one line, and a click on a point jumps to its place in the analysis.",
+   "Fixed program errors when opening “Analyse in several steps”. The window now remembers its size and place.",
+   "The advice “already reported” now always fits the open case, not the previous one.",
+   "“After playing”: similar messages share one line with all values, “… (+5)” is gone. You choose whether to create one collective case or one case per cause.",
+   "If points look the same, “Analyse in several steps” suggests examining them together. That saves time.",
+   "If Fork fetches a new version of the mod while you play, the draft names the one the game was started with.",
+   "Debug log (🩺) and log (🗒) are back at the bottom right.",
+   "“Mod versions”: what to test first has a bluish background and is no longer red.",
+   "There is no dark square around “Cancel” in the header any more, and hints name the new places everywhere."
+  ],
+  "fi": [
+   "Tekoälyanalyysin yläpuolella oleva värillinen laatikko ei enää peitä sitä: enintään noin 40 % korkeudesta, kohdat ovat yhdellä rivillä, ja kohdan napsautus siirtää sen paikkaan analyysissa.",
+   "Korjattu ohjelmavirheet monivaiheisen analyysin ikkunaa avattaessa. Ikkuna muistaa nyt kokonsa ja paikkansa.",
+   "Neuvo ”jo ilmoitettu” koskee nyt aina avattua tapausta, ei edellistä.",
+   "Pelaamisen jälkeen: samanlaiset viestit ovat yhdellä rivillä kaikkine arvoineen, ”… (+5)” on poistunut. Valitset, syntyykö yksi koontitapaus vai oma tapaus joka syylle.",
+   "Jos kohdat näyttävät samalta, monivaiheinen analyysi ehdottaa niiden tutkimista yhdessä. Se säästää aikaa.",
+   "Jos Fork hakee modista uuden version pelin aikana, luonnoksessa on se versio, jolla peli käynnistettiin.",
+   "Virheenjäljitysloki (🩺) ja loki (🗒) ovat taas oikealla alhaalla.",
+   "Modin versiot: ensin testattava on sinertävällä taustalla eikä enää punaisella.",
+   "Yläpalkin Peruuta-painikkeen ympärillä ei ole enää tummaa neliötä, ja vihjeet kertovat kaikkialla uudet paikat."
+  ]
+ },
+ {
   "version": "2.9.0",
   "datum": "01.01.2027",
   "de": [

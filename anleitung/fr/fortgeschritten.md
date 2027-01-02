@@ -117,7 +117,7 @@ Un clic sur un résultat ne montre que cet endroit. **← Toutes les occurrences
 
 Espace **🐞 Cas**, étape **Rapport**. Au milieu, les champs sont en quatre blocs : « Cas », « Où et quand », « Partie » et « PC ». Dans une fenêtre étroite, il y a moins de colonnes. À droite, tu vois ce qui manque encore et le post terminé.
 
-1. **⇦ Reprendre de la chasse aux bugs** reprend le titre, l’événement, le problème (ton texte), la sauvegarde et la capture d’écran. Les constats certains restent ici sous **Occurrences**, car ils sont en allemand.
+1. **⇦ Reprendre du cas** reprend le titre, l’événement, le problème (ton texte), la sauvegarde et la capture d’écran. Les constats certains restent ici sous **Occurrences**, car ils sont en allemand.
 2. Remplis les champs en anglais.
    - **Genre de bug** (facultatif) : texte, événement, plantage, équilibrage ou graphisme. Seuls les champs nécessaires s’affichent alors, **▸ Plus de champs** montre le reste. Ce qui est rempli reste visible.
    - **Empire** : après la première lettre viennent des propositions, d’abord de tes cas, puis de tes sauvegardes, puis les empires du mod. Tu peux aussi écrire librement.
@@ -134,7 +134,7 @@ Espace **🐞 Cas**, étape **Rapport**. Au milieu, les champs sont en quatre bl
    - **Cause possible** seulement si tu peux la prouver. Si aucune correction n’est testée, écris une courte question au développeur et décoche **Correction testée dans le mod de test**.
    - Le problème et la cause apparaissent sur le forum dans un encadré (case **Problème et cause dans un encadré**).
 4. Les **Tags** sont les mots-clés du forum. L’outil en propose d’après le genre de bug, l’événement, « Quoi / où », la cause et les fichiers trouvés. S’il ne reconnaît aucun sujet, il n’y a que « Bug ». Avec **🏷 Modifier …**, tu choisis toi-même, ton choix reste. **Terminé** applique ce qui est coché, même la proposition inchangée. Échap ferme seulement. Discord en autorise cinq par post, « Open » compte.
-5. Joins ce qui aide : des sauvegardes, des captures d’écran, `error.log` et l’**Extrait de game.log** (les lignes avec l’ID d’événement, automatiquement). Les images de la chasse aux bugs s’ajoutent d’elles-mêmes à l’ouverture de l’onglet, même celles jointes plus tard. Si tu modifies la liste ici toi-même, elle reste telle quelle, et tu en ajoutes d’autres avec **De la chasse aux bugs**. ✕ retire une image du rapport seulement, elle reste dans la chasse aux bugs.
+5. Joins ce qui aide : des sauvegardes, des captures d’écran, `error.log` et l’**Extrait de game.log** (les lignes avec l’ID d’événement, automatiquement). Les images de la chasse aux bugs s’ajoutent d’elles-mêmes à l’ouverture de l’onglet, même celles jointes plus tard. Si tu modifies la liste ici toi-même, elle reste telle quelle, et tu en ajoutes d’autres avec **Du cas**. ✕ retire une image du rapport seulement, elle reste dans la chasse aux bugs.
 6. Regarde le feu tricolore à droite au-dessus du post. Il ne bloque rien.
    - Orange : il manque quelque chose d’indispensable (titre, problème, version du mod, pour « Crash » le rapport de plantage), ou il reste du texte en allemand.
    - Gris : il manque la sauvegarde, la capture d’écran, les étapes pour reproduire ou le résumé, ou il existe déjà un cas à ce sujet.
@@ -385,11 +385,11 @@ L’espace **🔄 Versions** montre ce qui diffère entre deux éditions du mod.
 
 Si l’outil tourne en parallèle pendant que tu joues, il affiche une courte vue d’ensemble après la fermeture de Stellaris :
 
-- Nouveaux messages dans `error.log` : ceux qui n’étaient dans aucun log antérieur. Les sélectionnés vont dans le brouillon, les cinq premiers sont déjà cochés. La toute première fois, il n’y a pas encore de comparaison.
+- Nouveaux messages dans `error.log` : ceux qui n’étaient dans aucun log antérieur. Les sélectionnés vont dans le brouillon, les cinq premiers types sont déjà cochés. La toute première fois, il n’y a pas encore de comparaison.
 - La dernière sauvegarde et les nouvelles captures depuis le démarrage, du jeu (F11) et de Windows. Décoche ce qui n’a rien à voir.
 - Si Stellaris a planté, c’est écrit en haut, avec la date et l’heure. Avec la case, le rapport de plantage va dans le brouillon.
 - Un brouillon vaut-il la peine ? L’outil explique les messages connus en mots simples quand tu cliques sur la ligne. Il ne dit que ce que dit le message lui-même. Les inconnus restent sans explication.
-- **→ Créer un brouillon** en fait un cas dans « Rapports ». Le cas ouvert reste tel quel.
+- **→ Créer un brouillon** en fait un cas dans « Rapports ». Le cas ouvert reste tel quel. Les messages qui ne diffèrent que par une valeur tiennent sur une seule ligne du brouillon, avec toutes les valeurs. En dessous, choisis **Un seul cas groupé** ou **Un cas par cause**. Le bouton indique combien de brouillons seront créés.
 
 Pour désactiver : la case **Afficher après la partie** dans la fenêtre ou **Vue d’ensemble après la partie** dans **⚙ Réglages**. En mode débutant, elle n’apparaît pas. L’outil ne modifie rien dans le jeu, il regarde seulement s’il tourne.
 
@@ -436,7 +436,7 @@ La même règle partout. Il y a toujours un mot ou un signe.
 
 ## 16. Journal et problèmes avec l’outil
 
-En bas à droite se trouvent **Journal**, **🛠 Signaler un problème** et le numéro de version. Tu ouvres l’historique de débogage depuis « Signaler un problème » ou par la recherche :
+En bas à droite se trouvent **🗒** (journal), **🩺** (journal de débogage), **🛠 Signaler un problème** et le numéro de version. Survole un symbole pour voir son nom :
 
 - **Journal** : tous les messages d’état depuis le démarrage.
 - **Journal de débogage** : ce que tu as manipulé dans l’outil et ce qui tourne en arrière-plan, en direct et en lecture seule. « Afficher » choisit un genre, p. ex. les cas ; les erreurs sont toujours incluses. Ctrl + F cherche, **📂 Ouvrir le dossier** mène aux fichiers. Si tu remontes, tu peux lire tranquillement. Les deux fenêtres retiennent leur place et se rouvrent au prochain démarrage si elles étaient ouvertes à la fermeture. Le choix « Erreur » montre seulement ce qui a mal tourné dans l’outil, avec les détails. Après une erreur, le bouton rouge y mène directement.
