@@ -90,6 +90,8 @@ Spock fragt zu Recht, ob jeder die Rolle missbrauchen kann. Nachgesehen: Status 
 
 ### G352: Einstellungen der Galaxie aus dem Spielstand
 
+**baut Claude für Spock** (02.01.2027). Bitte hier nicht bauen.
+
 Spocks Wunsch: Man soll sehen, womit eine Partie gestartet wurde, denn manche Fehler gibt es nur mit bestimmten Einstellungen. **Es steht alles im Spielstand**, ich habe es an zwei Spielständen von Spock nachgesehen (Stellaris 4.6.2):
 
 **1. Vor „Spiel starten“:** Block `galaxy={…}` im `gamestate`. Darin unter anderem `template` (Karte), `shape`, `difficulty`, `aggressiveness`, `scaling`, `crises`, `crisis_type`, `technology`, `traditions`, `growth_scale`, `habitability`, `resource_abundance`, `primitive`, `num_empires`, `num_fallen_empires`, `num_nomad_empires`, `mid_game_start`, `end_game_start`, `victory_year`, `ironman`, `lgate_enabled`, `caravaneers_enabled`, `technology_difficulty_scale`, `difficulty_adjusted_ai_modifiers`. Die zwei Spielstände unterscheiden sich dort in `difficulty` (`grand_admiral` und `ensign`) und `crises` (1 und 0).
