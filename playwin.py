@@ -20,6 +20,8 @@ import analyzerview
 import errorlog
 import faces
 import flow
+import galaxy
+import galaxywin
 import gamelogs
 import logpanel
 import measure
@@ -52,6 +54,7 @@ class Facts:
     more: int = 0                                # so viele andere Partien stecken in denselben Logs
     map: str = ""
     mod: str = ""
+    settings: str = ""                           # Einstellungen der Partie aus dem neuesten Spielstand, siehe galaxy.py
 
     def series(self, what: str) -> list[tuple[int, float]]:
         if what in (NEWYEAR, FIRSTS):                        # der Stotterer verschwände im Mittel des Jahres
@@ -64,7 +67,7 @@ class Facts:
     @property
     def about(self) -> dict[str, str]:
         """Was beim Vergleichen gleich sein sollte."""
-        return {"Mod": self.mod, "Stellaris": self.story.version, "Map": self.map}
+        return {"Mod": self.mod, "Stellaris": self.story.version, "Map": self.map, "Settings": self.settings}
 
 
 def gather(sessions: list[gamelogs.Session], chosen: dict[str, bool]) -> Facts | None:
@@ -118,6 +121,14 @@ def faults(logs: list[gamelogs.Session], g: playlog.Story, most: int = 300) -> l
                 file, line = next(iter(e.refs), ("", 0))
                 found[e.id] = [playlog.played(g, at) if at else None, e.count, e.text.split("\n")[0][:300], file, line]
     return [tuple(x) for x in sorted(found.values(), key=lambda x: (not x[3], -x[1]))[:most]]
+
+
+def newest(folder: Path) -> Path | None:
+    """Der neueste Spielstand einer Partie. Ihr Ordner kann längst gelöscht sein."""
+    try:
+        return max(folder.glob("*.sav"), key=lambda p: p.stat().st_mtime, default=None)
+    except OSError:
+        return None
 
 
 def ticks(top: float, most: int = 4) -> list[float]:
@@ -323,6 +334,12 @@ class Window(tk.Toplevel):
         self.lbl_name.pack(fill="x")
         self.lbl_told = app._wrapped(ttk.Label(r))
         self.lbl_told.pack(fill="x", pady=(2, 6))
+        box = ttk.Frame(r)
+        box.pack(fill="x", pady=(0, 6))
+        self.btn_settings = tip(ttk.Button(box, text="⚙ Einstellungen …", style="Small.TButton", command=self.show_settings, state="disabled"), "Zeigt alle Einstellungen dieser Partie aus ihrem neuesten Spielstand.")
+        self.btn_settings.pack(side="right", anchor="n", padx=(8, 0))
+        self.lbl_settings = app._wrapped(ttk.Label(box, style="Muted.TLabel"))
+        self.lbl_settings.pack(side="left", fill="x", expand=True)
         self.lane = Lane(r, app)
         self.lane.pack(fill="x")
         self.row_ask = ttk.Frame(r)
@@ -424,6 +441,8 @@ class Window(tk.Toplevel):
             self.show([self.kept[self.key(x)] for x in names], names)
             return
         self.lbl_told.configure(text="Lese die Logs …")
+        mod, game = galaxywin.roots(app)
+        saves = {self.key(x): app.save_root / x for x in names if x != gamelogs.NONE}
 
         def work():
             got = {}
@@ -432,6 +451,8 @@ class Window(tk.Toplevel):
                     got[key] = gather(rows, chosen)
                 except (OSError, EOFError, ValueError):      # unvollständig oder gerade gelöscht
                     got[key] = None
+                if got[key] and key in saves and (p := newest(saves[key])):
+                    got[key].settings = galaxy.line(galaxy.of(p, mod, game))
             app.q.put(("callback", lambda: self.winfo_exists() and (self.kept.update(got), want == self.want and self.show([self.kept[self.key(x)] for x in names], names))))
         threading.Thread(target=work, daemon=True).start()
 
@@ -440,6 +461,8 @@ class Window(tk.Toplevel):
         a, b = facts[0], facts[1] if len(facts) > 1 else None
         self.lbl_name.configure(text=tr(names[0]) if names[0] == gamelogs.NONE else names[0])
         self.look(a)
+        self.btn_settings.configure(state="normal" if a and a.settings else "disabled")
+        self.lbl_settings.configure(text=tr("Einstellungen") + ": " + a.settings if a and a.settings else "")
         if not a:
             self.lbl_told.configure(text="In diesen Logs steht nichts aus einer Partie.")
             self.lane.show([], [])
@@ -471,9 +494,10 @@ class Window(tk.Toplevel):
                 return tr("Diese beiden Partien haben keine Spieljahre gemeinsam.")
             k, end = round((v.factor - 1) * 100), round((v.late - 1) * 100)
             n, other = len(v.rows), names[1]
+            differ = [tr("Einstellungen") if x == "Settings" else x for x in v.differ]
             return " ".join((tr(f"{n} gemeinsame Jahre: Kein Unterschied zu „{other}“, der ins Gewicht fällt.") if abs(k) <= 5 else tr(f"{n} gemeinsame Jahre: „{other}“ braucht {k} % länger.") if k > 0 else tr(f"{n} gemeinsame Jahre: „{other}“ braucht {-k} % weniger Zeit."),
                              tr(f"In den letzten zehn davon sind es {end} % mehr.") if end - k > 10 else tr(f"In den letzten zehn davon sind es {-end} % weniger.") if k - end > 10 else "",
-                             tr(f"Achtung: Es unterscheidet sich mehr als eins davon ({', '.join(v.differ)}). Woran es liegt, lässt sich so nicht sagen.") if len(v.differ) > 1 else tr(f"Unterschied: {v.differ[0]}.") if v.differ else "")).strip()
+                             tr(f"Achtung: Es unterscheidet sich mehr als eins davon ({', '.join(differ)}). Woran es liegt, lässt sich so nicht sagen.") if len(v.differ) > 1 else tr(f"Unterschied: {differ[0]}.") if v.differ else "")).strip()
         slow = tempo.drift(a.tempo.years)
         out = [tempo.said(m) for m in a.tempo.marks[:4]] or ([tr(f"Es wird nach und nach langsamer: Ab {slow[0]} dauert ein Jahr mehr als anderthalbmal so lange wie in der schnellsten Zeit, am Ende {num(slow[1])}-mal so lange.")] if slow else []) or ([tr("Kein Jahr fällt deutlich aus der Reihe.")] if a.tempo.years else [])
         if a.tempo.levels and a.tempo.years:
@@ -534,6 +558,10 @@ class Window(tk.Toplevel):
         self.lbl_low.configure(text=why)
         if page:
             analyzerview.show(page)
+
+    def show_settings(self):
+        if self.name and self.name != gamelogs.NONE and (p := newest(self.app.save_root / self.name)):
+            galaxywin.Window(self.app, self, p)
 
     def table(self, a: Facts):
         self.places = []

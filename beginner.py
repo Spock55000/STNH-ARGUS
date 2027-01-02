@@ -214,7 +214,7 @@ class BeginnerPage(ttk.Frame):
         ttk.Label(p, text="So sieht der Beitrag aus", style="Head.TLabel").pack(anchor="w", pady=(10, 2))
         self.txt_prev = app._textbox(p, height=8)
         self.txt_prev.master.pack(fill="both", expand=True)
-        for key in ("empire", "year", "map", "mod_version", "system", "store", "gpu", "ram"):
+        for key in ("empire", "year", "map", "galaxy", "mod_version", "system", "store", "gpu", "ram"):
             r.vars[key].trace_add("write", lambda *_: app.mode == "anfaenger" and self.step == 2 and self._show_report())
 
         # --- 4 Nach Discord

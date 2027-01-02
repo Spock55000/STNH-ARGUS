@@ -60,7 +60,7 @@ def body(r: rp.Report, tags: list[str], link: str = "") -> str:
     system = next((x for x in ("Windows", "Linux", "macOS") if r.system.lower().startswith(x.lower())), r.system)
     summary = ("Unconfirmed suspicion: found automatically, nobody has seen it in the game yet.\n\n" if r.unproven else "") + (r.summary.strip() or r.title.strip())
     fields = (("Mod version", r.mod_version + (f" ({channel})" if channel and r.mod_version else "")), ("Stellaris version", r.game_version.strip().lstrip("vV")), ("Tags", ", ".join(tags)), ("Summary", summary), ("Problem", r.problem),
-              ("What / Where", r.what_where), ("Game mode", MODES.get(r.game_mode, "")), ("OS", system), ("Store", r.store), ("Graphics card", r.gpu), ("RAM", r.ram), ("Map", r.map), ("Empire", r.empire), ("Year", r.year), ("Recent action", r.recent_action), ("Recent event", r.recent_event),
+              ("What / Where", r.what_where), ("Game mode", MODES.get(r.game_mode, "")), ("OS", system), ("Store", r.store), ("Graphics card", r.gpu), ("RAM", r.ram), ("Map", r.map), ("Game settings", r.galaxy), ("Empire", r.empire), ("Year", r.year), ("Recent action", r.recent_action), ("Recent event", r.recent_event),
               ("Cause", ("Assumption by an AI, not verified:\n\n" if r.guessed else "") + r.cause if r.cause.strip() else ""), ("Suggested fix", f"{state}\n\n{r.fix.strip()}" if r.fix.strip() else ""), ("Save game", "" if r.saves or r.save_links else "not available"),
               ("Mod version at the start of the save game", r.save_start_version if r.save_start_version != r.mod_version else ""), ("Discord", forum(link)))
     text = "\n\n".join(f"### {head}\n\n{t}" for head, value in fields if (t := calm(cs.private(value))))

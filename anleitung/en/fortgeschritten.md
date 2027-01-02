@@ -123,6 +123,7 @@ Area **🐞 Case**, step **Report**. In the middle are the fields in four blocks
    - **Empire**: after the first letter, suggestions appear, first from your cases, then from your saves, then the mod's empires. You can also write freely.
    - Plus year, map (1400+ Map, 1400+ Map with borders or 3K Map), “What / where”, “Responsible”, last action and last event.
    - **Save started with** is the mod version with which the campaign was begun. It is read from the beta's .git folder (which holds the mod's history), the last 6 versions.
+   - **Game settings** are read from the save: difficulty, AI aggressiveness and everything that differs from the usual, including the mod’s settings such as “Canon Mode”. **⚙ All …** shows the rest. The names are in English as in the game.
    - **Game mode** is set to singleplayer or multiplayer. The tool reads it from the save, and you can change it.
    - **Operating system** is filled in by the tool itself, e.g. `Windows 11 25H2`, and on Linux also the desktop environment and whether Stellaris runs directly or via Proton. Played on a different PC? Then change it in the field.
    - **Stellaris from** names the shop: Steam, GOG, Microsoft Store / Game Pass or other. If the tool isn't sure, the field stays empty. Only the name of the shop goes into the report, never the folder.
@@ -228,7 +229,7 @@ Do you work on the mod? Choose the “Developer” role at the top right, and **
 
 ### Merging
 
-If several drafts have the same cause, select them and click **⧉ Merge …** (also via right-click). The preview shows what will result, with a + in front of new attachments. At the top you choose the **Main case**, which keeps its title and report. Descriptions, tasks, pictures, saves and files from the others are added, identical ones only once. The others then stay unchanged in the archive, and “Location” shows what they were merged into. A click on “Open case” brings them back. Items in the test plan then point to the main case. An old analysis stays readable.
+If several drafts have the same cause, select them and click **⧉ Merge …** (also via right-click). The preview shows what will result, with a + in front of new attachments. At the top you choose the **Main case**, which keeps its title and report. Descriptions, tasks, pictures, saves and files from the others are added, identical ones only once. The others then stay unchanged in the archive, and “Location” shows what they were merged into. A click on “Open case” brings them back. Items in the test plan then point to the main case. An old analysis stays readable. Whether the cases were played with the same settings is shown by **⚙ Compare settings …** when you right-click several selected cases. That is a hint, not a cause.
 
 ### Archive and deleting
 
@@ -397,7 +398,7 @@ To switch it off: the tick **Show after playing** in the window or **Overview af
 
 Stellaris empties `game.log` and `error.log` at every start. After playing, the tool saves both compressed in the folder `spiellogs`, one folder per game. If it was not running, it catches up at the next start. Under **⚙ Settings** → **Game logs** you switch this off, or on with **Save logs in the background too** even while the tool is closed. There you also read in the backups of the old scripts. The logs stay on your PC because they contain names of other players. **🎮 Games …** in the log errors tab shows for each game which years you played when. If you loaded an older save, the discarded years are dashed and count nowhere. If it was only a quick look at an old state, the tool asks what counts.
 
-Below it you see how many seconds a game year took and from when on it takes longer. That is a hint, not a cause: pauses and a different speed are not in the log. Two games can be put side by side. Dots on the timeline are cases you created while playing, and the messages from `error.log` show the game date. **📊 Open in the log analyzer** opens the game in the browser, with economy, wars, rankings and map. This part is by Grinsel and needs no internet. Population and empires are only included if logging is switched on in the game: Contacts → Adv Diplomacy → Advanced country data logging options.
+Below it you see how many seconds a game year took and from when on it takes longer. That is a hint, not a cause: pauses and a different speed are not in the log. Two games can be put side by side. Dots on the timeline are cases you created while playing, and the messages from `error.log` show the game date. **📊 Open in the log analyzer** opens the game in the browser, with economy, wars, rankings and map. This part is by Grinsel and needs no internet. Population and empires are only included if logging is switched on in the game: Contacts → Adv Diplomacy → Advanced country data logging options. Above it are the game’s settings from its newest save, **⚙ Settings …** shows all of them.
 
 ## 14. Settings
 

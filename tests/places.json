@@ -326,6 +326,22 @@
    "📋 Kopieren"
   ]
  },
+ "galaxywin.Compare": {
+  "place": "Meldungen",
+  "kind": "Fenster",
+  "items": [
+   "Schließen"
+  ]
+ },
+ "galaxywin.Window": {
+  "place": "Fall › Bericht",
+  "kind": "Fenster",
+  "items": [
+   "Schließen",
+   "nur Abweichungen",
+   "📋 Kurz auf Englisch"
+  ]
+ },
  "gamecrash.Window": {
   "place": "Mod prüfen › Log-Fehler",
   "kind": "Fenster",

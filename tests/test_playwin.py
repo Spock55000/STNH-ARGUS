@@ -9,6 +9,7 @@ sys.path[:0] = [str(Path(__file__).resolve().parent.parent), str(Path(__file__).
 
 import gamelogs as gl  # noqa: E402
 import playwin as pw  # noqa: E402
+import test_galaxy  # noqa: E402
 from appcase import AppCase  # noqa: E402
 from test_playlog import line, play  # noqa: E402
 
@@ -90,6 +91,23 @@ class InTheTool(AppCase):
         self.assertIn("braucht 29 % weniger Zeit", w.lbl_marks.cget("text"))
         self.assertIn("Unterschied: Mod", w.lbl_marks.cget("text"))
         w.destroy()
+
+    def test_settings_come_from_the_newest_save(self):
+        self.keep("a_1", play(((2200, 1), (2210, 1))), 2_000_000_000, "aaaa1111")
+        self.keep("b_2", play(((2200, 1), (2215, 1))), 2_000_100_000, "aaaa1111")
+        saves = self.app.app_dir / "saves"
+        test_galaxy.save(saves / "a_1" / "a.sav")
+        test_galaxy.save(saves / "b_2" / "a.sav", galaxy_=test_galaxy.GALAXY.replace("grand_admiral", "ensign"))
+        with mock.patch.dict(self.app.cfg, {"save_root": str(saves)}):
+            w = self.open()
+            self.assertIn("Difficulty Ensign", w.lbl_settings.cget("text"))
+            self.assertEqual(str(w.btn_settings["state"]), "normal")
+            w.other.current(2)
+            w.other.event_generate("<<ComboboxSelected>>")
+            self.until(lambda: len(w.chart.rows) == 2)
+            self.assertIn("Unterschied: Einstellungen", w.lbl_marks.cget("text"))
+            self.assertIn("Settings: Difficulty Ensign", w.english())
+            w.destroy()
 
     def test_only_a_look_is_asked_and_remembered(self):
         self.keep("c_3", play(((2200, 1), (2235, 6)), ((2210, 1), (2210, 2))), 2_000_000_000)

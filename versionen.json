@@ -1,5 +1,24 @@
 [
  {
+  "version": "2.11.0",
+  "datum": "02.01.2027",
+  "de": [
+   "Die Einstellungen der Galaxie kommen aus dem Spielstand in den Bericht: Schwierigkeitsgrad, Aggressivität der KI und alles, was vom Üblichen abweicht, auch die Einstellungen der Mod wie „Canon Mode“ oder „Quadrant Contact Isolation“. Im Fall stehen sie unter „Einstellungen der Partie“, „⚙ Alle …“ zeigt jede.",
+   "„Partien“ zeigt die Einstellungen zu jeder Partie und nennt beim Vergleichen, wenn sie sich unterscheiden.",
+   "„Meldungen“: Ein Rechtsklick auf mehrere Fälle vergleicht ihre Einstellungen. Das ist ein Hinweis, keine Ursache."
+  ],
+  "en": [
+   "The galaxy settings now go from the save into the report: difficulty, AI aggressiveness and everything that differs from the usual, including the mod’s settings such as “Canon Mode” or “Quadrant Contact Isolation”. In the case they are under “Game settings”, “⚙ All …” shows every one.",
+   "“Games” shows the settings of each game and says so when two compared games differ in them.",
+   "“Reports”: a right-click on several cases compares their settings. That is a hint, not a cause."
+  ],
+  "fi": [
+   "Galaksin asetukset tulevat nyt tallennuksesta raporttiin: vaikeustaso, tekoälyn aggressiivisuus ja kaikki tavallisesta poikkeava, myös modin asetukset kuten ”Canon Mode” tai ”Quadrant Contact Isolation”. Tapauksessa ne ovat kohdassa ”Pelin asetukset”, ”⚙ Kaikki …” näyttää jokaisen.",
+   "”Pelit” näyttää kunkin pelin asetukset ja kertoo vertailussa, jos ne eroavat.",
+   "”Ilmoitukset”: usean tapauksen napsautus hiiren oikealla vertaa niiden asetuksia. Se on vihje, ei syy."
+  ]
+ },
+ {
   "version": "2.10.0",
   "datum": "02.01.2027",
   "de": [

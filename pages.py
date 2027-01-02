@@ -26,6 +26,8 @@ import editors
 import english
 import fieldgrid
 import followup
+import galaxy
+import galaxywin
 import gamecrash
 import guard
 import hardware
@@ -89,13 +91,13 @@ class ReportPage(stepkeys.StepKeys):
     # Oberfläche durchgehend deutsch – der Forumsbeitrag wird erst am Ende übersetzt
     FIELDS = [("title", "Titel (kurz)"), ("title_en", "Titel im Forum (englisch)"), ("mod_version", "Mod-Version"), ("game_version", "Spielversion"),
               ("save_start_version", "Spielstand begonnen mit"), ("empire", "Reich"), ("year", "Jahr"),
-              ("map", "Karte"), ("what_where", "Was / Wo"), ("recent_action", "Letzte Aktion"),
+              ("map", "Karte"), ("galaxy", "Einstellungen der Partie"), ("what_where", "Was / Wo"), ("recent_action", "Letzte Aktion"),
               ("recent_event", "Letztes Event"), ("area", "Zuständig"), ("system", "Betriebssystem"), ("store", "Stellaris von"),
               ("game_mode", "Gespielt im"), ("gpu", "Grafikkarte"), ("ram", "Arbeitsspeicher")]
     # Aufteilung: Block -> (Feld, Spalten von dreien)
     BLOCKS = (("Fall", (("title", 3), ("title_en", 3), ("kind", 1), ("tags", 2))),
               ("Wo und wann", (("what_where", 2), ("area", 1), ("recent_action", 2), ("recent_event", 1))),
-              ("Partie", (("empire", 1), ("year", 1), ("map", 1), ("mod_version", 1), ("game_version", 1), ("save_start_version", 1))),
+              ("Partie", (("empire", 1), ("year", 1), ("map", 1), ("mod_version", 1), ("game_version", 1), ("save_start_version", 1), ("galaxy", 3))),
               (PC, (("system", 1), ("store", 1), ("game_mode", 1), ("gpu", 2), ("ram", 1))))
     COMBOS = ("mod_version", "save_start_version", "area", "map", "system", "store", "gpu")
     MAPS = ["1400+ Map", "1400+ Map with borders", "3K Map"]       # frei überschreibbar
@@ -104,6 +106,7 @@ class ReportPage(stepkeys.StepKeys):
         "title_en": "leer = der Titel darüber. Das Forum ist englisch",
         "empire": "Name deines Reichs",
         "map": "wählen oder eintragen",
+        "galaxy": "kommt aus dem Spielstand, z. B. Difficulty Ensign, Canon Mode on",
         "year": "Spieljahr",
         "what_where": "Wo im Spiel? z. B. Event nach Borg-Ende",
         "area": "wer ist zuständig?",
@@ -118,6 +121,7 @@ class ReportPage(stepkeys.StepKeys):
         self.shots: list[Path] = []
         self.shots_own = False                          # hat der Tester die Liste hier selbst geändert? Dann kommt nichts mehr von selbst dazu
         self.save_links: dict[Path, str] = {}           # angehakt: dieser Spielstand wird nicht hochgeladen, der Beitrag verweist auf den Link
+        self._settings_of: Path | None = None           # aus diesem Spielstand stammen die Einstellungen der Partie
         self.known_saves: dict[Path, tuple[cs.Case, str]] = {}      # Spielstand -> gemeldeter Fall mit demselben Inhalt und sein Link
         self.vars: dict[str, tk.StringVar] = {}
         self._parts: list[str] = []
@@ -190,6 +194,8 @@ class ReportPage(stepkeys.StepKeys):
                     w.bind("<<ComboboxSelected>>", lambda e, k=key: self._chosen(k))
                 else:
                     w = ttk.Entry(fr, textvariable=v, width=12)
+                if key == "galaxy":
+                    tip(ttk.Button(fr, text="⚙ Alle …", style="Small.TButton", command=self.show_settings), "Zeigt alle Einstellungen dieser Partie aus dem Spielstand. Im Bericht steht nur, was vom Üblichen abweicht.").pack(side="right", padx=(6, 0))
                 if key == "empire":
                     self.realms = realms.Names(app)
                     self.realm_box = self.realms.attach(w, v)
@@ -845,6 +851,7 @@ class ReportPage(stepkeys.StepKeys):
         if not self.vars["game_version"].get() and info.version:
             self.vars["game_version"].set(info.version.split()[-1])
             self.auto["game_version"] = info.version.split()[-1]
+        self.read_settings(p)
         self.look_for_uploads()
         copy = self.app.files.base in p.parents         # im Fallordner fehlen die älteren Spielstände der Kampagne
         if not copy and (not self.vars["save_start_version"].get() or getattr(self, "_auto_start", False)):
@@ -865,6 +872,27 @@ class ReportPage(stepkeys.StepKeys):
                 self.app.var_info.set("Startversion unbekannt (Kampagne älter als dein Klon) – bitte von Hand.")
         self.app.sync_files()
         self.preview()
+
+    # ---------- Einstellungen der Partie ----------
+    def read_settings(self, p: Path):
+        """Neben dem Fenster lesen und eintragen, sobald es da ist. Eigenes bleibt stehen. Nach einem Wechsel des Spielstands gilt der neue."""
+        now = self.vars["galaxy"].get()
+        if now and (now != self.auto.get("galaxy") or self._settings_of in self.saves):
+            return
+        self._settings_of, mod, game, case = p, *galaxywin.roots(self.app), self.app.case_id(create=False)
+
+        def done(said: str):
+            # inzwischen ein anderer Fall offen, der Spielstand wieder weg, etwas eingetragen oder gemeldet: dann nichts mehr ändern
+            if said and self._settings_of == p and p in self.saves and self.vars["galaxy"].get() == now and case in ("", self.app.case_id(create=False)) and self.status in cs.UNSENT:
+                self.auto["galaxy"] = said
+                self.vars["galaxy"].set(said)
+        threading.Thread(target=lambda: self.app.q.put(("callback", lambda said=galaxy.line(galaxy.of(p, mod, game)): done(said))), daemon=True).start()
+
+    def show_settings(self):
+        if not self.saves:
+            messagebox.showinfo("Einstellungen der Partie", "Häng zuerst einen Spielstand an, dann stehen hier seine Einstellungen.")
+            return None
+        return galaxywin.Window(self.app, self.app, self._own_copy(self.saves[0]))
 
     def add_newest_save(self):
         newest = rp.newest_saves(self.app.save_root, 1)
@@ -934,6 +962,7 @@ class ReportPage(stepkeys.StepKeys):
         self.files.clear()
         self.var_no_crash.set(False)
         self._auto_start = self._auto_mode = self._hw_filled = False
+        self._settings_of = None
         self.hw_own = None
         self.edition = ""
         self.kind, self.unfolded, self.tags = "", False, None
@@ -1031,6 +1060,7 @@ class ReportPage(stepkeys.StepKeys):
                 if isinstance(links, dict) and cs.DISCORD_LINK.fullmatch(str(links.get(p, ""))):
                     self.save_links[f] = links[p]
         if fixed:                                            # ein Spielstand füllt sonst Reich, Jahr und Spielart nach
+            self._settings_of = None                         # und was er gerade noch liest, käme zu spät
             for k, v in ({k: "" for k in self.vars} | {k: v for k, v in d.get("vars", {}).items() if k in self.vars} | dict(zip(("title", "title_en"), cs.titles(d)))).items():
                 if self.vars[k].get() != v:
                     self.vars[k].set(v)

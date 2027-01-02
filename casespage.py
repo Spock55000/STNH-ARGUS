@@ -15,6 +15,7 @@ import devtalk
 import digest
 import flow
 import followup
+import galaxywin
 import glance
 import lang
 import locate
@@ -676,6 +677,8 @@ class CasesPage:
             m.add_command(label=tr(followup.button(sel[0].adds)), command=self.add_more, state="disabled" if busy else "normal")
             m.add_command(label=tr(retested.BUTTON), command=self.tested, state="disabled" if busy else "normal")
         m.add_separator()
+        if len(real := [c for c in sel if not c.kind]) > 1:
+            m.add_command(label=tr("⚙ Einstellungen vergleichen …"), command=lambda: galaxywin.Compare(self.app, real))
         m.add_command(label="⧉ " + tr("Zusammenlegen …") + (f" ({len(sel)})" if len(sel) > 1 else ""), command=self.join, state="normal" if len(sel) > 1 and not busy else "disabled")
         rest = [c for c in sel if not c.archived]
         m.add_command(label=tr("Ins Archiv") + (f" ({len(rest)})" if len(rest) > 1 else ""), command=lambda: self.archive(rest),

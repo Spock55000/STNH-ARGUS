@@ -123,6 +123,7 @@ Obszar **🐞 Przypadek**, krok **Zgłoszenie**. Pośrodku są pola w czterech b
    - **Imperium**: po pierwszej literze pojawiają się propozycje, najpierw z twoich spraw, potem z twoich zapisów, na końcu imperia z moda. Możesz też pisać dowolnie.
    - Do tego rok, mapa (1400+ Map, 1400+ Map with borders lub 3K Map), „Co / gdzie”, „Odpowiedzialny”, ostatnia akcja i ostatnie wydarzenie.
    - **Zapis rozpoczęty na** to wersja moda, na której zaczęła się kampania. Jest czytana z folderu .git bety (tam jest historia moda), 6 ostatnich wersji.
+   - **Ustawienia rozgrywki** narzędzie odczytuje z zapisu: poziom trudności, agresywność AI i wszystko, co odbiega od domyślnych, także ustawienia moda, np. „Canon Mode”. **⚙ Wszystkie …** pokazuje resztę. Nazwy są po angielsku, tak jak w grze.
    - **Tryb gry** to jeden gracz albo wielu graczy. Narzędzie czyta to z zapisu, możesz to zmienić.
    - **System operacyjny** narzędzie wpisuje samo, np. `Windows 11 25H2`, a w systemie Linux także środowisko graficzne i to, czy Stellaris działa bezpośrednio, czy przez Proton. Grasz na innym komputerze? Wtedy zmień to w polu.
    - **Stellaris z** podaje sklep: Steam, GOG, Microsoft Store / Game Pass lub other. Jeśli narzędzie nie ma pewności, pole zostaje puste. Do zgłoszenia trafia tylko nazwa sklepu, nigdy folder.
@@ -228,7 +229,7 @@ Pracujesz nad modem? Wybierz w prawym górnym rogu rolę „Deweloper”, a wted
 
 ### Scalanie
 
-Jeśli kilka szkiców ma tę samą przyczynę, zaznacz je i kliknij **⧉ Scal …** (także prawym przyciskiem). Podgląd pokazuje, co z tego wyjdzie, a + stoi przed nowymi załącznikami. Na górze wybierasz pozycję **Główna sprawa**, która zachowuje tytuł i zgłoszenie. Dochodzą do niej opisy, zadania, obrazy, zapisy i pliki pozostałych, powtórzenia tylko raz. Pozostałe leżą potem bez zmian w archiwum, a w „Położenie” widać, z czym zostały scalone. Kliknięcie „Otwórz sprawę” je przywraca. Punkty w planie testów wskazują potem na główną sprawę. Starą analizę nadal można czytać.
+Jeśli kilka szkiców ma tę samą przyczynę, zaznacz je i kliknij **⧉ Scal …** (także prawym przyciskiem). Podgląd pokazuje, co z tego wyjdzie, a + stoi przed nowymi załącznikami. Na górze wybierasz pozycję **Główna sprawa**, która zachowuje tytuł i zgłoszenie. Dochodzą do niej opisy, zadania, obrazy, zapisy i pliki pozostałych, powtórzenia tylko raz. Pozostałe leżą potem bez zmian w archiwum, a w „Położenie” widać, z czym zostały scalone. Kliknięcie „Otwórz sprawę” je przywraca. Punkty w planie testów wskazują potem na główną sprawę. Starą analizę nadal można czytać. **⚙ Porównaj ustawienia …** po kliknięciu prawym przyciskiem na kilka zaznaczonych przypadków pokazuje, czy grano z tymi samymi ustawieniami. To wskazówka, a nie przyczyna.
 
 ### Archiwum i usuwanie
 
@@ -397,7 +398,7 @@ Wyłączanie: pole **Pokazuj po graniu** w oknie albo **Przegląd po graniu** w 
 
 Stellaris czyści `game.log` i `error.log` przy każdym uruchomieniu. Po graniu narzędzie zabezpiecza oba spakowane w folderze `spiellogs`, po jednym folderze na rozgrywkę. Jeśli nie było uruchomione, nadrobi to przy następnym starcie. W **⚙ Ustawienia** → **Logi gry** możesz to wyłączyć, a opcją **Zabezpieczaj logi także w tle** włączyć także przy zamkniętym narzędziu. Tam też wczytasz kopie zapasowe starych skryptów. Logi zostają na twoim PC, bo są w nich nazwy innych graczy. **🎮 Rozgrywki …** na karcie Błędy z logów pokazuje dla każdej rozgrywki, które lata i kiedy były przez ciebie grane. Jeśli wczytasz starszy zapis, odrzucone lata są narysowane linią przerywaną i nigdzie się nie liczą. Jeśli było to tylko krótkie zajrzenie do starego zapisu, narzędzie pyta, co obowiązuje.
 
-Niżej widać, ile sekund zajął rok w grze i od kiedy trwa dłużej. To wskazówka, a nie przyczyna: pauz i innej prędkości nie ma w logu. Dwie rozgrywki można położyć obok siebie. Punkty na osi czasu to sprawy założone przez ciebie podczas gry, a przy komunikatach z `error.log` stoi data w grze. **📊 Otwórz w analizatorze logów** otwiera rozgrywkę w przeglądarce, z gospodarką, wojnami, rankingami i mapą. Ta część jest autorstwa Grinsela i nie potrzebuje Internetu. Populacja i imperia są tam tylko wtedy, gdy w grze włączone jest zapisywanie: Contacts → Adv Diplomacy → Advanced country data logging options.
+Niżej widać, ile sekund zajął rok w grze i od kiedy trwa dłużej. To wskazówka, a nie przyczyna: pauz i innej prędkości nie ma w logu. Dwie rozgrywki można położyć obok siebie. Punkty na osi czasu to sprawy założone przez ciebie podczas gry, a przy komunikatach z `error.log` stoi data w grze. **📊 Otwórz w analizatorze logów** otwiera rozgrywkę w przeglądarce, z gospodarką, wojnami, rankingami i mapą. Ta część jest autorstwa Grinsela i nie potrzebuje Internetu. Populacja i imperia są tam tylko wtedy, gdy w grze włączone jest zapisywanie: Contacts → Adv Diplomacy → Advanced country data logging options. Powyżej są ustawienia rozgrywki z jej najnowszego zapisu, **⚙ Ustawienia …** pokazuje wszystkie.
 
 ## 14. Ustawienia
 

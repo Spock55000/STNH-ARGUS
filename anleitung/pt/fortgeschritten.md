@@ -123,6 +123,7 @@ Um clique em um resultado mostra só esse lugar. **← Todas as ocorrências** a
    - **Império**: depois da primeira letra aparecem sugestões, primeiro dos seus casos, depois dos seus saves, depois os impérios do mod. Você também pode escrever livremente.
    - Além disso: ano, mapa (1400+ Map, 1400+ Map with borders ou 3K Map), “O quê / onde”, “Responsável”, última ação e último evento.
    - **Save iniciado com** é a versão do mod com que a campanha começou. Ela é lida da pasta .git da beta (onde fica o histórico do mod), as últimas 6 versões.
+   - **Configurações da partida**: a ferramenta lê do save: dificuldade, agressividade da IA e tudo o que foge do padrão, também as configurações do mod como “Canon Mode”. **⚙ Todas …** mostra o resto. Os nomes estão em inglês, como no jogo.
    - **Modo de jogo** é um jogador ou multijogador. A ferramenta lê isso do save, e você pode mudar.
    - **Sistema operacional** é preenchido pela própria ferramenta, por ex. `Windows 11 25H2`; no Linux, também o ambiente gráfico e se o Stellaris roda direto ou pelo Proton. Jogou em outro PC? Então mude no campo.
    - **Stellaris de** indica a loja: Steam, GOG, Microsoft Store / Game Pass ou other. Se a ferramenta não tiver certeza, o campo fica vazio. No relatório vai só o nome da loja, nunca a pasta.
@@ -228,7 +229,7 @@ Você trabalha no mod? Escolha no canto superior direito o papel “Desenvolvedo
 
 ### Unir
 
-Se vários rascunhos tiverem a mesma causa, selecione-os e clique em **⧉ Unir …** (também pelo botão direito). A prévia mostra o resultado, com um + antes dos anexos novos. No topo você escolhe o **Caso principal**, que mantém título e relatório. Descrições, tarefas, imagens, saves e arquivos dos outros são somados, o que é igual só uma vez. Os outros ficam depois, sem mudanças, no arquivo, e em “Local” aparece em qual caso entraram. Um clique em “Abrir caso” os traz de volta. Os pontos do plano de teste passam a apontar para o caso principal. Uma análise antiga continua legível.
+Se vários rascunhos tiverem a mesma causa, selecione-os e clique em **⧉ Unir …** (também pelo botão direito). A prévia mostra o resultado, com um + antes dos anexos novos. No topo você escolhe o **Caso principal**, que mantém título e relatório. Descrições, tarefas, imagens, saves e arquivos dos outros são somados, o que é igual só uma vez. Os outros ficam depois, sem mudanças, no arquivo, e em “Local” aparece em qual caso entraram. Um clique em “Abrir caso” os traz de volta. Os pontos do plano de teste passam a apontar para o caso principal. Uma análise antiga continua legível. **⚙ Comparar configurações …**, com o botão direito em vários casos marcados, mostra se foram jogados com as mesmas configurações. É uma pista, não uma causa.
 
 ### Arquivo e exclusão
 
@@ -397,7 +398,7 @@ Para desligar: desmarque **Mostrar depois de jogar** na janela ou **Resumo pós-
 
 O Stellaris esvazia `game.log` e `error.log` a cada início. Depois do jogo, a ferramenta guarda os dois compactados na pasta `spiellogs`, uma pasta por partida. Se ela não estava rodando, faz isso no próximo início. Em **⚙ Configurações** → **Logs do jogo** você desliga isso, ou com **Guardar os logs também em segundo plano** liga mesmo com a ferramenta fechada. Lá você também importa os backups dos scripts antigos. Os logs ficam no seu PC, porque contêm nomes de outros jogadores. **🎮 Partidas …** na aba Erros do log mostra, para cada partida, quais anos você jogou e quando. Se você carregou um save mais antigo, os anos descartados aparecem tracejados e não contam em lugar nenhum. Se foi só uma olhada rápida em um estado antigo, a ferramenta pergunta o que vale.
 
-Embaixo aparece quantos segundos um ano no jogo levou e a partir de quando passa a demorar mais. É uma pista, não uma causa: pausas e outra velocidade não estão no log. Duas partidas podem ser colocadas lado a lado. Os pontos na linha do tempo são casos que você criou enquanto jogava, e as mensagens do `error.log` trazem a data do jogo. **📊 Abrir no analisador de logs** abre a partida no navegador, com economia, guerras, classificações e mapa. Essa parte é de Grinsel e não precisa de internet. População e impérios só aparecem se o registro estiver ligado no jogo: Contacts → Adv Diplomacy → Advanced country data logging options.
+Embaixo aparece quantos segundos um ano no jogo levou e a partir de quando passa a demorar mais. É uma pista, não uma causa: pausas e outra velocidade não estão no log. Duas partidas podem ser colocadas lado a lado. Os pontos na linha do tempo são casos que você criou enquanto jogava, e as mensagens do `error.log` trazem a data do jogo. **📊 Abrir no analisador de logs** abre a partida no navegador, com economia, guerras, classificações e mapa. Essa parte é de Grinsel e não precisa de internet. População e impérios só aparecem se o registro estiver ligado no jogo: Contacts → Adv Diplomacy → Advanced country data logging options. Acima ficam as configurações da partida a partir do save mais recente, **⚙ Configurações …** mostra todas.
 
 ## 14. Configurações
 

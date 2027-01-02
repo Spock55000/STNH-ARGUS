@@ -90,7 +90,7 @@ Spock fragt zu Recht, ob jeder die Rolle missbrauchen kann. Nachgesehen: Status 
 
 ### G352: Einstellungen der Galaxie aus dem Spielstand
 
-**baut Claude für Spock** (02.01.2027). Bitte hier nicht bauen.
+**gebaut von Claude für Spock** (02.01.2027, Version 2.11.0). Bitte nicht noch einmal bauen. Lesen: `galaxy.py`, Fenster: `galaxywin.py`.
 
 Spocks Wunsch: Man soll sehen, womit eine Partie gestartet wurde, denn manche Fehler gibt es nur mit bestimmten Einstellungen. **Es steht alles im Spielstand**, ich habe es an zwei Spielständen von Spock nachgesehen (Stellaris 4.6.2):
 

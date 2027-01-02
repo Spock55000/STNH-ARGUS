@@ -112,7 +112,7 @@ Ablauf: Beschreiben → Suchen → Bericht. Eine Korrektur probierst du dazwisch
   `faelle\<Datum_Uhrzeit>.json`, ohne Versionen. Die Testmod ist davon getrennt: Änderungen dort gelten sofort.
 1. **⇦ Aus Fehlersuche übernehmen**: Event-ID, Titel, Beschreibung, Ursache, Lösung, Screenshot, neuester
    Spielstand. Versionen werden automatisch eingetragen (Report-Version = Mod-Hash aus dem Hauptmenü,
-   Spielversion aus Stellaris, Reich/Jahr aus dem Spielstand). Savegame-Start-Version und Map merkt sich das Werkzeug.
+   Spielversion aus Stellaris, Reich, Jahr und Einstellungen der Partie aus dem Spielstand). Savegame-Start-Version und Map merkt sich das Werkzeug.
 2. **🌐 Felder ins Englische (lokal)**: übersetzt die Freitexte mit Qwen; Code, Schlüssel, Pfade bleiben gleich.
 3. Rechts: Forum-Titel `[Hash] - Titel` (max. 100 Zeichen), Suchwörter für die Duplikat-Suche, Beitrag.
    Über 1900 Zeichen wird automatisch in mehrere Nachrichten geteilt (je ein 📋-Knopf).

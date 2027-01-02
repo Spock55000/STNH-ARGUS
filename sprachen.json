@@ -18670,5 +18670,137 @@
  "Klick: zu dieser Stelle in der Analyse.": {
   "en": "Click: go to this place in the analysis.",
   "fi": "Napsauta: siirry tähän kohtaan analyysissa."
+ },
+ "Einstellungen der Partie": {
+  "en": "Game settings",
+  "fi": "Pelin asetukset"
+ },
+ "kommt aus dem Spielstand, z. B. Difficulty Ensign, Canon Mode on": {
+  "en": "comes from the save, e.g. Difficulty Ensign, Canon Mode on",
+  "fi": "tulee tallennuksesta, esim. Difficulty Ensign, Canon Mode on"
+ },
+ "⚙ Alle …": {
+  "en": "⚙ All …",
+  "fi": "⚙ Kaikki …"
+ },
+ "⚙ Einstellungen …": {
+  "en": "⚙ Settings …",
+  "fi": "⚙ Asetukset …"
+ },
+ "⚙ Einstellungen vergleichen …": {
+  "en": "⚙ Compare settings …",
+  "fi": "⚙ Vertaa asetuksia …"
+ },
+ "Einstellungen vergleichen": {
+  "en": "Compare settings",
+  "fi": "Vertaa asetuksia"
+ },
+ "Zeigt alle Einstellungen dieser Partie aus dem Spielstand. Im Bericht steht nur, was vom Üblichen abweicht.": {
+  "en": "Shows all settings of this game from the save. The report only names what differs from the usual.",
+  "fi": "Näyttää kaikki tämän pelin asetukset tallennuksesta. Raportissa on vain se, mikä poikkeaa tavallisesta."
+ },
+ "Zeigt alle Einstellungen dieser Partie aus ihrem neuesten Spielstand.": {
+  "en": "Shows all settings of this game from its newest save.",
+  "fi": "Näyttää kaikki tämän pelin asetukset sen uusimmasta tallennuksesta."
+ },
+ "Häng zuerst einen Spielstand an, dann stehen hier seine Einstellungen.": {
+  "en": "Attach a save first, then its settings appear here.",
+  "fi": "Liitä ensin tallennus, sitten sen asetukset näkyvät tässä."
+ },
+ "In diesem Spielstand stehen keine Einstellungen, oder er lässt sich nicht lesen.": {
+  "en": "This save contains no settings, or it cannot be read.",
+  "fi": "Tässä tallennuksessa ei ole asetuksia, tai sitä ei voi lukea."
+ },
+ "Die Namen stehen wie im Spiel auf Englisch da. Was die Einstellungen der Mod bedeuten, liest das Werkzeug aus der Mod selbst.": {
+  "en": "The names are in English as in the game. What the mod’s settings mean is read from the mod itself.",
+  "fi": "Nimet ovat englanniksi kuten pelissä. Modin asetusten merkityksen työkalu lukee modista itsestään."
+ },
+ "Kopiert nur, was vom Üblichen abweicht, so wie es im Bericht steht.": {
+  "en": "Copies only what differs from the usual, just as it stands in the report.",
+  "fi": "Kopioi vain sen, mikä poikkeaa tavallisesta, samoin kuin raportissa."
+ },
+ "nur Abweichungen": {
+  "en": "only differences",
+  "fi": "vain poikkeamat"
+ },
+ "Blendet aus, was der Vorgabe von Spiel und Karte entspricht.": {
+  "en": "Hides what matches the default of game and map.",
+  "fi": "Piilottaa sen, mikä vastaa pelin ja kartan oletusta."
+ },
+ "Einstellung": {
+  "en": "Setting",
+  "fi": "Asetus"
+ },
+ "Wert": {
+  "en": "Value",
+  "fi": "Arvo"
+ },
+ "Abweichung": {
+  "en": "Differs",
+  "fi": "Poikkeaa"
+ },
+ "Woher": {
+  "en": "Where from",
+  "fi": "Mistä"
+ },
+ "Einstellungen der Mod": {
+  "en": "Mod settings",
+  "fi": "Modin asetukset"
+ },
+ "Beim Anlegen der Partie": {
+  "en": "When creating the game",
+  "fi": "Peliä luotaessa"
+ },
+ "Weitere, Bedeutung nicht geklärt": {
+  "en": "Others, meaning not clear",
+  "fi": "Muut, merkitys epäselvä"
+ },
+ "1 Einstellung steht im Bericht.": {
+  "en": "1 setting is in the report.",
+  "fi": "1 asetus on raportissa."
+ },
+ "{} Einstellungen stehen im Bericht.": {
+  "en": "{} settings are in the report.",
+  "fi": "{} asetusta on raportissa."
+ },
+ "Was die Mod einstellt, ließ sich in ihrem Ordner nicht nachlesen.": {
+  "en": "The mod’s own settings could not be looked up in its folder.",
+  "fi": "Modin omia asetuksia ei voitu lukea sen kansiosta."
+ },
+ "Lese die Fälle …": {
+  "en": "Reading the cases …",
+  "fi": "Luetaan tapauksia …"
+ },
+ "Das ist nur ein Hinweis, keine Ursache. Spielst du immer mit denselben Einstellungen, haben sie auch alle Fälle gemeinsam. Auffällig ist, was hier alle haben und sonst nur wenige.": {
+  "en": "This is only a hint, not a cause. If you always play with the same settings, all cases share them anyway. What stands out is what all of these have and few others do.",
+  "fi": "Tämä on vain vihje, ei syy. Jos pelaat aina samoilla asetuksilla, ne ovat kaikille tapauksille yhteisiä. Huomiota herättää se, mikä on näillä kaikilla mutta muuten vain harvoilla."
+ },
+ "In den markierten Fällen": {
+  "en": "In the selected cases",
+  "fi": "Valituissa tapauksissa"
+ },
+ "In allen Fällen": {
+  "en": "In all cases",
+  "fi": "Kaikissa tapauksissa"
+ },
+ "Zum Vergleichen braucht es mindestens zwei Fälle mit Spielstand.": {
+  "en": "Comparing needs at least two cases with a save.",
+  "fi": "Vertailuun tarvitaan vähintään kaksi tapausta, joissa on tallennus."
+ },
+ "Gemeinsame Einstellungen in allen {} Fällen: {}": {
+  "en": "Settings shared by all {} cases: {}",
+  "fi": "Kaikille {} tapaukselle yhteisiä asetuksia: {}"
+ },
+ "Diese Fälle haben keine Einstellung gemeinsam.": {
+  "en": "These cases have no setting in common.",
+  "fi": "Näillä tapauksilla ei ole yhteisiä asetuksia."
+ },
+ "1 Fall ohne Spielstand zählt nicht mit.": {
+  "en": "1 case without a save is not counted.",
+  "fi": "1 tapausta ilman tallennusta ei lasketa mukaan."
+ },
+ "{} Fälle ohne Spielstand zählen nicht mit.": {
+  "en": "{} cases without a save are not counted.",
+  "fi": "{} tapausta ilman tallennusta ei lasketa mukaan."
  }
 }

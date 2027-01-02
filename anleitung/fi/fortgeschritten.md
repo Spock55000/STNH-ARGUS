@@ -123,6 +123,7 @@ Osio **🐞 Tapaus**, vaihe **Raportti**. Keskellä kentät ovat neljässä ryhm
    - **Imperiumi**: ensimmäisen kirjaimen jälkeen tulee ehdotuksia, ensin tapauksistasi, sitten tallennuksistasi ja sitten modin imperiumeista. Voit myös kirjoittaa vapaasti.
    - Lisäksi vuosi, kartta (1400+ Map, 1400+ Map with borders tai 3K Map), ”Mitä / missä”, ”Vastuuhenkilö”, viimeisin toiminto ja viimeisin tapahtuma.
    - **Tallennus aloitettu versiolla** on modin versio, jolla kampanja aloitettiin. Se luetaan betan .git-kansiosta (siellä on modin historia), 6 viimeisintä versiota.
+   - **Pelin asetukset** työkalu lukee tallennuksesta: vaikeustaso, tekoälyn aggressiivisuus ja kaikki tavallisesta poikkeava, myös modin asetukset kuten ”Canon Mode”. **⚙ Kaikki …** näyttää loput. Nimet ovat englanniksi kuten pelissä.
    - **Pelimuoto** on yksinpeli tai moninpeli. Työkalu lukee sen tallennuksesta, ja voit muuttaa sitä.
    - **Käyttöjärjestelmä** täyttyy itsestään, esim. `Windows 11 25H2`. Linuxissa mukaan tulee myös työpöytäympäristö ja se, pyöriikö Stellaris suoraan vai Protonin kautta. Pelasitko toisella koneella? Muuta silloin kenttää.
    - **Stellaris-kauppa** kertoo, mistä peli on: Steam, GOG, Microsoft Store / Game Pass tai other. Jos työkalu ei ole varma, kenttä jää tyhjäksi. Raporttiin tulee vain kaupan nimi, ei koskaan kansiota.
@@ -228,7 +229,7 @@ Työskenteletkö modin parissa? Valitse oikeasta yläkulmasta rooli ”Kehittäj
 
 ### Yhdistäminen
 
-Jos usealla luonnoksella on sama syy, valitse ne ja napsauta **⧉ Yhdistä …** (myös hiiren oikealla). Esikatselu näyttää lopputuloksen, ja uusien liitteiden edessä on +. Ylhäällä valitset **Päätapaus**-kohdan, ja se pitää otsikkonsa ja raporttinsa. Muiden kuvaukset, tehtävät, kuvat, tallennukset ja tiedostot lisätään siihen, samanlaiset vain kerran. Muut jäävät sen jälkeen muuttumattomina arkistoon, ja kohdassa ”Sijainti” lukee, mihin ne yhdistettiin. Napsautus ”Avaa tapaus” hakee ne takaisin. Testaussuunnitelman kohdat osoittavat sen jälkeen päätapaukseen. Vanha analyysi on yhä luettavissa.
+Jos usealla luonnoksella on sama syy, valitse ne ja napsauta **⧉ Yhdistä …** (myös hiiren oikealla). Esikatselu näyttää lopputuloksen, ja uusien liitteiden edessä on +. Ylhäällä valitset **Päätapaus**-kohdan, ja se pitää otsikkonsa ja raporttinsa. Muiden kuvaukset, tehtävät, kuvat, tallennukset ja tiedostot lisätään siihen, samanlaiset vain kerran. Muut jäävät sen jälkeen muuttumattomina arkistoon, ja kohdassa ”Sijainti” lukee, mihin ne yhdistettiin. Napsautus ”Avaa tapaus” hakee ne takaisin. Testaussuunnitelman kohdat osoittavat sen jälkeen päätapaukseen. Vanha analyysi on yhä luettavissa. Pelattiinko tapaukset samoilla asetuksilla, sen näyttää **⚙ Vertaa asetuksia …**, kun napsautat useaa valittua tapausta hiiren oikealla. Se on vihje, ei syy.
 
 ### Arkisto ja poistaminen
 
@@ -397,7 +398,7 @@ Kytke pois: valintaruutu **Näytä pelaamisen jälkeen** ikkunassa tai **Yhteenv
 
 Stellaris tyhjentää `game.log`- ja `error.log`-tiedostot joka käynnistyksessä. Pelaamisen jälkeen työkalu tallentaa molemmat pakattuina kansioon `spiellogs`, yksi kansio peliä kohden. Jos se ei ollut käynnissä, se hoitaa asian seuraavassa käynnistyksessä. Kohdassa **⚙ Asetukset** → **Pelin lokit** kytket tämän pois, tai valinnalla **Tallenna lokit myös taustalla** päälle myös työkalun ollessa suljettu. Siellä luet sisään myös vanhojen skriptien varmuuskopiot. Lokit jäävät koneellesi, koska niissä on muiden pelaajien nimiä. **🎮 Pelit …** Lokivirheet-välilehdellä näyttää jokaisesta pelistä, mitä vuosia pelasit milloin. Jos latasit vanhemman tallennuksen, hylätyt vuodet ovat katkoviivalla, eikä niitä lasketa mihinkään. Jos se oli vain lyhyt vilkaisu vanhaan tilanteeseen, työkalu kysyy, mikä on voimassa.
 
-Sen alla näkyy, montako sekuntia pelivuosi kesti ja mistä alkaen se kestää kauemmin. Se on vihje, ei syy: tauot ja muuttunut nopeus eivät näy lokissa. Kaksi peliä voi asettaa rinnakkain. Aikajanan pisteet ovat tapauksia, jotka loit pelatessasi, ja `error.log`-tiedoston viesteissä on pelin päiväys. **📊 Avaa loki-analysaattorissa** avaa pelin selaimessa: talous, sodat, sijoitukset ja kartta. Tämän osan on tehnyt Grinsel, eikä se tarvitse internetiä. Väestö ja valtakunnat ovat mukana vain, jos kirjaus on pelissä päällä: Contacts → Adv Diplomacy → Advanced country data logging options.
+Sen alla näkyy, montako sekuntia pelivuosi kesti ja mistä alkaen se kestää kauemmin. Se on vihje, ei syy: tauot ja muuttunut nopeus eivät näy lokissa. Kaksi peliä voi asettaa rinnakkain. Aikajanan pisteet ovat tapauksia, jotka loit pelatessasi, ja `error.log`-tiedoston viesteissä on pelin päiväys. **📊 Avaa loki-analysaattorissa** avaa pelin selaimessa: talous, sodat, sijoitukset ja kartta. Tämän osan on tehnyt Grinsel, eikä se tarvitse internetiä. Väestö ja valtakunnat ovat mukana vain, jos kirjaus on pelissä päällä: Contacts → Adv Diplomacy → Advanced country data logging options. Yläpuolella ovat pelin asetukset sen uusimmasta tallennuksesta, **⚙ Asetukset …** näyttää kaikki.
 
 ## 14. Asetukset
 

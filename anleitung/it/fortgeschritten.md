@@ -123,6 +123,7 @@ Area **🐞 Caso**, passo **Segnalazione**. Al centro ci sono i campi in quattro
    - **Impero**: dopo la prima lettera compaiono suggerimenti, prima dai tuoi casi, poi dai tuoi salvataggi, poi gli imperi della mod. Puoi anche scrivere liberamente.
    - Poi anno, mappa (1400+ Map, 1400+ Map with borders o 3K Map), «Cosa / dove», «Responsabile», ultima azione e ultimo evento.
    - **Partita iniziata con** è la versione mod con cui è iniziata la campagna. Viene letta dalla cartella .git della beta (lì c’è la cronologia della mod), le ultime 6 versioni.
+   - **Impostazioni della partita**: lo strumento le legge dal salvataggio: difficoltà, aggressività dell’IA e tutto ciò che si scosta dal solito, anche le impostazioni della mod come «Canon Mode». **⚙ Tutte …** mostra il resto. I nomi sono in inglese come nel gioco.
    - **Modalità di gioco** è giocatore singolo o multigiocatore. Lo strumento lo legge dal salvataggio, puoi cambiarlo.
    - **Sistema operativo** lo compila lo strumento da sé, per es. `Windows 11 25H2`, su Linux anche l’ambiente desktop e se Stellaris gira direttamente o tramite Proton. Hai giocato su un altro PC? Allora cambialo nel campo.
    - **Stellaris del** indica il negozio: Steam, GOG, Microsoft Store / Game Pass o other. Se lo strumento non è sicuro, il campo resta vuoto. Nella segnalazione va solo il nome del negozio, mai la cartella.
@@ -228,7 +229,7 @@ Lavori alla mod? Scegli in alto a destra il ruolo «Sviluppatore»: allora **✅
 
 ### Unire
 
-Se più bozze hanno la stessa causa, selezionale e clicca su **⧉ Unire …** (anche con il clic destro). L’anteprima mostra il risultato, un + precede i nuovi allegati. In alto scegli il **Caso principale**, che mantiene titolo e segnalazione. Si aggiungono le descrizioni, i compiti, le immagini, i salvataggi e i file degli altri, le cose uguali una sola volta. Gli altri restano poi invariati nell’archivio, sotto «Posizione» c’è in quale caso sono confluiti. Un clic su «Aprire caso» li recupera. Le voci del piano di test puntano poi al caso principale. Una vecchia analisi resta leggibile.
+Se più bozze hanno la stessa causa, selezionale e clicca su **⧉ Unire …** (anche con il clic destro). L’anteprima mostra il risultato, un + precede i nuovi allegati. In alto scegli il **Caso principale**, che mantiene titolo e segnalazione. Si aggiungono le descrizioni, i compiti, le immagini, i salvataggi e i file degli altri, le cose uguali una sola volta. Gli altri restano poi invariati nell’archivio, sotto «Posizione» c’è in quale caso sono confluiti. Un clic su «Aprire caso» li recupera. Le voci del piano di test puntano poi al caso principale. Una vecchia analisi resta leggibile. **⚙ Confronta impostazioni …**, con clic destro su più casi selezionati, mostra se sono stati giocati con le stesse impostazioni. È un indizio, non una causa.
 
 ### Archivio ed eliminazione
 
@@ -397,7 +398,7 @@ Per disattivare: la casella **Mostrare dopo il gioco** nella finestra o **Riepil
 
 Stellaris svuota `game.log` e `error.log` a ogni avvio. Dopo il gioco, lo strumento li salva entrambi compressi nella cartella `spiellogs`, una cartella per partita. Se non era in esecuzione, recupera all’avvio successivo. In **⚙ Impostazioni** → **Log di gioco** puoi disattivarlo, oppure con **Salvare i log anche in background** attivarlo anche a strumento chiuso. Lì importi anche i backup dei vecchi script. I log restano sul tuo PC, perché contengono nomi di altri giocatori. **🎮 Partite …** nella scheda Errori di log mostra per ogni partita quali anni hai giocato e quando. Se hai caricato un salvataggio più vecchio, gli anni scartati sono tratteggiati e non contano da nessuna parte. Se era solo una rapida occhiata a un vecchio stato, lo strumento chiede quale vale.
 
-Sotto vedi quanti secondi ha richiesto un anno di gioco e da quando ci vuole di più. È un indizio, non una causa: le pause e una velocità diversa non sono nel log. Due partite si possono affiancare. I punti sulla linea del tempo sono casi che hai creato mentre giocavi, e per i messaggi di `error.log` è indicata la data di gioco. **📊 Aprire nell’analizzatore di log** apre la partita nel browser, con economia, guerre, classifiche e mappa. Questa parte è di Grinsel e non ha bisogno di Internet. Popolazione e imperi ci sono solo se la registrazione è attivata nel gioco: Contacts → Adv Diplomacy → Advanced country data logging options.
+Sotto vedi quanti secondi ha richiesto un anno di gioco e da quando ci vuole di più. È un indizio, non una causa: le pause e una velocità diversa non sono nel log. Due partite si possono affiancare. I punti sulla linea del tempo sono casi che hai creato mentre giocavi, e per i messaggi di `error.log` è indicata la data di gioco. **📊 Aprire nell’analizzatore di log** apre la partita nel browser, con economia, guerre, classifiche e mappa. Questa parte è di Grinsel e non ha bisogno di Internet. Popolazione e imperi ci sono solo se la registrazione è attivata nel gioco: Contacts → Adv Diplomacy → Advanced country data logging options. Sopra ci sono le impostazioni della partita dal suo salvataggio più recente, **⚙ Impostazioni …** le mostra tutte.
 
 ## 14. Impostazioni
 

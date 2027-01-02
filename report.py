@@ -146,6 +146,7 @@ class Report:
     ram: str = ""
     what_where: str = ""
     map: str = ""
+    galaxy: str = ""            # Einstellungen der Partie aus dem Spielstand, nur was vom Üblichen abweicht, siehe galaxy.py
     year: str = ""
     empire: str = ""
     recent_action: str = ""
@@ -194,6 +195,7 @@ class Report:
             line("Crash report", "No crash report was created" if self.no_crash else ""),
             line("Area", self.area),
             line("Empire / Year / Map", " / ".join(x for x in (clean_game_text(self.empire), self.year, self.map) if x)),
+            line("Settings", self.galaxy),
             line("What / Where", self.what_where),
             line("Recent action", self.recent_action),
             line("Recent event", f"`{self.recent_event}`" if self.recent_event and " " not in self.recent_event
